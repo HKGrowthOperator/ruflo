@@ -44,7 +44,8 @@ npm run seed                # Quellen, Kompetenzen, Fragen, Demo-Accounts
 npm run dev                 # http://localhost:3100
 ```
 
-Demo-Accounts: `azubi@coach.local` / `azubi1234` und `admin@coach.local` / `admin1234`.
+Demo-Accounts (nur lokal): `azubi@coach.local` / `azubi1234` und `admin@coach.local` / `admin1234`.
+In Produktion gibt es keine Demo-Accounts; ohne `ADMIN_PASSWORD` entsteht dort auch kein Admin.
 
 ## Skripte
 
@@ -65,7 +66,9 @@ Demo-Accounts: `azubi@coach.local` / `azubi1234` und `admin@coach.local` / `admi
 | `DATABASE_PATH` | Pfad zur SQLite-Datei (Standard `./data/pruefungscoach.db`) |
 | `ANTHROPIC_API_KEY` | aktiviert die KI-Bewertung freier Antworten (serverseitig) |
 | `ANTHROPIC_MODEL` | Bewertungsmodell (Standard `claude-sonnet-5`) |
-| `SESSION_SECRET` | Cookie-Sicherheit in Produktion |
+| `TRUSTED_PROXY_HOPS` | Anzahl eigener Proxys vor der App (Standard 1), für die Anmeldebremse |
+
+Alle weiteren Werte (Admin-Konto, Stripe, E-Mail): [DEPLOYMENT.md](./DEPLOYMENT.md).
 
 ## Architektur
 
@@ -90,7 +93,7 @@ apps/pruefungscoach/
 │   ├── lib/ai/evaluate.ts  Bewertungsagent (Anthropic) + deterministischer Fallback
 │   ├── lib/services/       DB-Orchestrierung (attempts, plan, simulations, stats …)
 │   └── app/                Next.js-Seiten + API-Routen (Zod-validiert)
-└── tests/                  Vitest: 60+ Tests für Kernlogik + Inhaltsqualität
+└── tests/                  Vitest: Tests für Kernlogik, Abläufe mit echter SQLite-Datei und Inhaltsqualität
 ```
 
 ### Lernkreislauf im Code
