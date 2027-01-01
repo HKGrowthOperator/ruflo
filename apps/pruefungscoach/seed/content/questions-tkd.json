@@ -19,15 +19,15 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Von oben nach unten: Rohdecke — Verankerungselement/Dübel — Noniusabhänger (Nonius-Oberteil, Nonius-Unterteil, mit zwei Sicherungselementen/Splinten verbunden) — CD-Grundprofil — Kreuzschnellverbinder — CD-Tragprofil (quer zum Grundprofil) — Gipsplatten-Beplankung, mit Schnellbauschrauben (z. B. TN) am Tragprofil befestigt. Am Rand: UD-Anschlussprofil an der Wand; Fugen verspachtelt.",
+      "model_answer": "Von oben nach unten: Rohdecke — Verankerungselement/Dübel — Noniusabhänger (Nonius-Oberteil, Nonius-Unterteil, mit zwei Sicherungselementen verbunden) — CD-Grundprofil — Kreuzschnellverbinder — CD-Tragprofil (quer zum Grundprofil) — Gipsplatten-Beplankung, mit Schnellbauschrauben (z. B. TN) am Tragprofil befestigt. Am Rand: UD-Anschlussprofil an der Wand; Fugen verspachtelt.",
       "criteria": [
         {
           "id": "K1",
           "text": "Rohdecke mit Verankerung/Dübel als Ausgangspunkt",
           "points": 1.5,
           "required": false,
-          "keywords": ["rohdecke", "dübel", "verankerung"],
-          "synonyms": ["Massivdecke"],
+          "keywords": ["rohdecke", "dübel", "verankerung", "massivdecke"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -35,8 +35,8 @@
           "text": "Noniusabhänger (Ober-/Unterteil) genannt",
           "points": 1.5,
           "required": true,
-          "keywords": ["nonius", "abhänger", "oberteil", "unterteil"],
-          "synonyms": ["Abhängung"],
+          "keywords": ["nonius", "abhänger", "abhängung", "oberteil", "unterteil"],
+          "synonyms": [],
           "misconception_codes": ["F1"]
         },
         {
@@ -45,7 +45,7 @@
           "points": 1.5,
           "required": true,
           "keywords": ["grundprofil"],
-          "synonyms": ["Grundlattung"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
@@ -53,8 +53,8 @@
           "text": "CD-Tragprofil mit Kreuzschnellverbinder",
           "points": 1.5,
           "required": true,
-          "keywords": ["tragprofil", "kreuz", "verbinder"],
-          "synonyms": ["Traglattung"],
+          "keywords": ["tragprofil"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
@@ -62,8 +62,8 @@
           "text": "Beplankung mit Schnellbauschrauben am Tragprofil",
           "points": 1,
           "required": false,
-          "keywords": ["gipsplatte", "schraube", "beplankung"],
-          "synonyms": ["GK-Platte"],
+          "keywords": ["gipsplatte", "beplankung", "schraub", "GK-Platte", "gipskarton"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -71,14 +71,14 @@
           "text": "UD-Randprofil am Wandanschluss",
           "points": 1,
           "required": false,
-          "keywords": ["ud", "randprofil", "wandanschluss"],
-          "synonyms": ["Randanschlussprofil"],
+          "keywords": ["ud profil", "ud rand", "ud anschluss", "randprofil", "wandanschluss", "randanschluss"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Grund- und Tragprofil vertauscht (F2)", "Abhänger vergessen (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-001-A2",
@@ -131,15 +131,15 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Schnellabhänger: nur auf Zug belastbar, Lastklassen 0,15 bzw. 0,25 kN nach DIN 18168-1; der Abhängedraht muss mindestens 10 mm durch die Feder des Unterteils geführt werden. Noniusabhänger: drucksteif und höher belastbar (Lastklasse 0,40 kN), exakte Höhenjustierung über die Lochraster von Justierstab und Abhänger; Ober- und Unterteil sind grundsätzlich mit zwei Sicherungselementen (Klammern/Splinten) zu verbinden. Nonius ist zu wählen bei höheren Lasten (z. B. dickere Beplankung), größeren Abhängehöhen und wenn drucksteife Abhängung gefordert ist (z. B. Brandschutzdecken).",
+      "model_answer": "Schnellabhänger: nur auf Zug belastbar, Lastklassen 0,15 bzw. 0,25 kN nach DIN 18168-1; der Abhängedraht muss mindestens 10 mm durch die Feder des Unterteils geführt werden. Noniusabhänger: drucksteif und höher belastbar (Lastklasse 0,40 kN), exakte Höhenjustierung über die Lochraster von Justierstab und Abhänger; Ober- und Unterteil sind grundsätzlich mit zwei Sicherungselementen (Noniusklammern) zu verbinden. Nonius ist zu wählen bei höheren Lasten (z. B. dickere Beplankung), größeren Abhängehöhen und wenn drucksteife Abhängung gefordert ist (z. B. Brandschutzdecken).",
       "criteria": [
         {
           "id": "K1",
           "text": "Schnellabhänger: nur Zug, Lastklassen 0,15/0,25 kN",
           "points": 2,
           "required": true,
-          "keywords": ["zug", "0,15", "0,25", "schnellabhänger"],
-          "synonyms": ["nicht drucksteif"],
+          "keywords": ["auf zug", "nur zug", "zugbelast", "zugkräfte", "0,15", "0,25", "nicht drucksteif"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
@@ -147,23 +147,23 @@
           "text": "Nonius: drucksteif, Lastklasse 0,40 kN",
           "points": 2,
           "required": true,
-          "keywords": ["drucksteif", "0,4", "nonius"],
-          "synonyms": ["druckfest"],
+          "keywords": ["drucksteif", "druckfest", "0,4", "druckkräfte", "zug und druck"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
           "id": "K3",
-          "text": "Einsatz: höhere Lasten/größere Abhängehöhen, zwei Sicherungselemente",
+          "text": "Einsatz Nonius: höhere Lasten, größere Abhängehöhen oder geforderte drucksteife Abhängung",
           "points": 1,
           "required": false,
-          "keywords": ["sicherung", "abhängehöhe", "last", "zwei"],
-          "synonyms": ["Splinte"],
+          "keywords": ["abhängehöhe", "höheren last", "höhere last", "größere last", "größeren last", "schwere", "dickere", "brandschutz"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
-      "typical_errors": ["Lastklassen vertauscht (F2)", "Sicherungselemente vergessen (F10)"],
+      "typical_errors": ["Lastklassen vertauscht (F2)", "Nur die Belastbarkeit, keinen Einsatzbereich genannt (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-002-A2",
@@ -181,20 +181,20 @@
       "prompt": "Wie werden Nonius-Oberteil und Nonius-Unterteil (Justierstab) miteinander verbunden?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Grundsätzlich mit zwei Sicherungselementen (Noniusklammern/Splinten)", "correct": true, "explanation": "Beide Teile müssen immer mit zwei Sicherungsklammern verbunden werden." },
-        { "id": "b", "text": "Mit einem einzelnen Sicherungsstift, ein zweiter ist nur bei Brandschutzdecken nötig", "correct": false, "error_code": "F5" },
-        { "id": "c", "text": "Durch Einhängen ohne Sicherung — das Eigengewicht hält die Teile zusammen", "correct": false, "error_code": "F16", "explanation": "Ohne Sicherung kann sich die Verbindung lösen — Absturzgefahr der Decke." },
+        { "id": "a", "text": "Mit zwei Sicherungselementen (Noniusklammern)", "correct": true, "explanation": "Justierstab und Unterteil werden mit zwei Sicherungsklammern verbunden. Ausnahme: Manche Hersteller lassen statt der zwei Klammern einen speziellen Nonius-Splint mit gebogenem Schenkel zu." },
+        { "id": "b", "text": "Mit nur einer Noniusklammer, die zweite ist Reserve", "correct": false, "error_code": "F5" },
+        { "id": "c", "text": "Durch Einhängen ohne Sicherung, das Eigengewicht hält", "correct": false, "error_code": "F16", "explanation": "Ohne Sicherung kann sich die Verbindung lösen — Absturzgefahr der Decke." },
         { "id": "d", "text": "Mit einer Schnellbauschraube durch beide Teile", "correct": false, "error_code": "F2" },
         { "id": "e", "text": "Mit Montagekleber", "correct": false, "error_code": "F12" }
       ],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Grundsätzlich mit zwei Sicherungselementen (Noniusklammern/Splinten).",
+      "model_answer": "Mit zwei Sicherungselementen (Noniusklammern).",
       "criteria": [],
       "typical_errors": ["Nur ein Sicherungselement angenommen (F5)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-003-A1",
@@ -222,8 +222,8 @@
           "text": "Platte über Schrauben in das Tragprofil",
           "points": 1.5,
           "required": true,
-          "keywords": ["schraube", "tragprofil", "platte"],
-          "synonyms": ["Beplankung hängt am Tragprofil"],
+          "keywords": ["schraub", "tragprofil"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -231,8 +231,8 @@
           "text": "Tragprofil über Verbinder in das Grundprofil",
           "points": 1.5,
           "required": true,
-          "keywords": ["verbinder", "grundprofil", "kreuz"],
-          "synonyms": ["Kreuzschnellverbinder"],
+          "keywords": ["verbinder", "grundprofil"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
@@ -240,8 +240,8 @@
           "text": "Grundprofil in die Abhänger",
           "points": 1.5,
           "required": true,
-          "keywords": ["abhänger"],
-          "synonyms": ["Abhängung"],
+          "keywords": ["abhänger", "abhängung", "nonius"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -249,14 +249,14 @@
           "text": "Abhänger über Verankerung/Dübel in die Rohdecke; zulässige Belastbarkeit einhalten",
           "points": 1.5,
           "required": true,
-          "keywords": ["verankerung", "dübel", "rohdecke", "belastbarkeit"],
-          "synonyms": ["Anker in der Massivdecke"],
+          "keywords": ["verankerung", "dübel", "anker"],
+          "synonyms": [],
           "misconception_codes": ["F16"]
         }
       ],
       "typical_errors": ["Lastweg über das UD-Randprofil beschrieben (F2)", "Ein Glied der Kette ausgelassen (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-003-A2",
@@ -274,7 +274,7 @@
       "prompt": "Welche Bauteile leiten bei einer rein abgehängten Unterdecke (Randprofil nicht tragend) die Deckenlast unmittelbar in die Rohdecke ein?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Die Verankerungselemente (Dübel) der Abhänger", "correct": true, "explanation": "Verankerung und Abhänger stellen die Verbindung zur Rohdecke her." },
+        { "id": "a", "text": "Die Dübel der Abhänger", "correct": true, "explanation": "Die Verankerungselemente (Dübel) der Abhänger stellen die Verbindung zur Rohdecke her." },
         { "id": "b", "text": "Die UD-Randprofile an den Wänden", "correct": false, "error_code": "F2", "explanation": "Das Randprofil ist hier nicht tragend ausgeführt." },
         { "id": "c", "text": "Die CD-Tragprofile", "correct": false, "error_code": "F3", "explanation": "Tragprofile geben die Last erst an Grundprofile und Abhänger weiter." },
         { "id": "d", "text": "Die Kreuzschnellverbinder", "correct": false, "error_code": "F3" },
@@ -287,7 +287,7 @@
       "criteria": [],
       "typical_errors": ["Randprofil als Lastabtrag angenommen (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-004-A1",
@@ -315,8 +315,8 @@
           "text": "Abhängerabstand max. 900 mm (bei Zusatzlast 750 mm)",
           "points": 1.5,
           "required": false,
-          "keywords": ["abhänger", "900", "90"],
-          "synonyms": ["0,9 m"],
+          "keywords": ["900", "90 cm", "90cm", "90 100", "90 bis", "0,9"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
@@ -324,8 +324,8 @@
           "text": "Grundprofilabstand max. 1000 mm",
           "points": 1.5,
           "required": false,
-          "keywords": ["grundprofil", "1000", "100"],
-          "synonyms": ["1 m"],
+          "keywords": ["1000", "100 cm", "100cm", "1 m ", "1 meter", "1,0"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
@@ -333,8 +333,8 @@
           "text": "Tragprofilabstand max. 500 mm (Brandschutz z. T. 400 mm)",
           "points": 1.5,
           "required": false,
-          "keywords": ["tragprofil", "500", "400"],
-          "synonyms": ["50 cm"],
+          "keywords": ["500", "50 cm", "50cm", "420", "42 cm", "400"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
@@ -342,14 +342,14 @@
           "text": "Rand-/Wandabstände genannt (1. Tragprofil 15 cm, 1. Grundprofil 50 cm, 1. Abhänger ca. 25 cm)",
           "points": 1.5,
           "required": false,
-          "keywords": ["wand", "rand", "15", "50", "25"],
-          "synonyms": ["Abstand zur Wand"],
+          "keywords": ["15 cm", "15cm", "150", "25 cm", "25cm", "250", "wandabstand", "randabstand"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Abstandstypen vermischt (F2)", "Nur zwei Typen genannt (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-004-A2",
@@ -369,7 +369,7 @@
       "choices": [
         { "id": "a", "text": "5 cm", "correct": false, "error_code": "F12" },
         { "id": "b", "text": "15 cm", "correct": true, "explanation": "Das erste Tragprofil sitzt ca. 15 cm vor der Wand, damit der Plattenrand sicher gehalten wird." },
-        { "id": "c", "text": "30 cm", "correct": false, "error_code": "F2", "explanation": "Das ist der Richtwert für den Wandabstand der Abhänger, nicht des Tragprofils." },
+        { "id": "c", "text": "30 cm", "correct": false, "error_code": "F2", "explanation": "Zu weit weg: Der Plattenrand würde zwischen Wand und erstem Tragprofil durchhängen." },
         { "id": "d", "text": "50 cm", "correct": false, "error_code": "F2", "explanation": "Das ist der Richtwert für das erste Grundprofil." },
         { "id": "e", "text": "62,5 cm", "correct": false, "error_code": "F2", "explanation": "Das ist das Achsmaß der CW-Ständer in der Wand." }
       ],
@@ -380,7 +380,7 @@
       "criteria": [],
       "typical_errors": ["Mit Grundprofil-Wandabstand verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-005-A1",
@@ -395,45 +395,45 @@
       "exam_relevance": 4,
       "time_seconds": 120,
       "points": 4,
-      "prompt": "Geben Sie die Regel-Schraubenabstände für die Beplankung einer Unterdecke an: einlagige Beplankung sowie erste und zweite Lage bei zweilagiger Beplankung.",
+      "prompt": "Geben Sie die größten zulässigen Schraubenabstände (Schnellbauschrauben) für die Beplankung einer Unterdecke mit 1,25 m breiten Gipsplatten an: einlagige Beplankung sowie erste und zweite Lage bei zweilagiger Beplankung.",
       "context": null,
       "choices": [],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Einlagige Deckenbeplankung: Schraubenabstand 15 cm. Zweilagige Deckenbeplankung: 1. Lage 50 cm, 2. Lage 15 cm. (Zum Vergleich Wand: 75 cm / 25 cm — Deckenabstände sind wegen der hängenden Last enger.)",
+      "model_answer": "Einlagige Deckenbeplankung: höchstens 17 cm (in der Praxis oft 15 cm). Zweilagige Deckenbeplankung: 1. Lage höchstens 50 cm, 2. Lage höchstens 17 cm. (Zum Vergleich Wand: 75 cm / 25 cm. An der Decke sind die Abstände wegen der hängenden Last enger.)",
       "criteria": [
         {
           "id": "K1",
-          "text": "Einlagig: 15 cm",
+          "text": "Einlagig: höchstens 17 cm (15 cm ebenfalls richtig)",
           "points": 1.5,
           "required": true,
-          "keywords": ["15"],
-          "synonyms": ["150 mm"],
+          "keywords": ["17", "15"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
           "id": "K2",
-          "text": "Zweilagig 1. Lage: 50 cm",
+          "text": "Zweilagig 1. Lage: höchstens 50 cm",
           "points": 1.5,
           "required": false,
           "keywords": ["50"],
-          "synonyms": ["500 mm"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
           "id": "K3",
-          "text": "Zweilagig 2. Lage: 15 cm",
+          "text": "Zweilagig 2. Lage: höchstens 17 cm (15 cm ebenfalls richtig)",
           "points": 1,
           "required": false,
-          "keywords": ["15", "zweite"],
-          "synonyms": ["wie einlagig"],
+          "keywords": ["lage 17", "lage 15", "lage höchstens 17", "lage höchstens 15", "lage max 17", "lage max 15", "lage alle 17", "lage alle 15", "lage auch", "lage wieder", "lage ebenfalls", "wie einlagig"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Wandwerte 75/25 cm angegeben (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-005-A2",
@@ -448,11 +448,11 @@
       "exam_relevance": 5,
       "time_seconds": 90,
       "points": 2,
-      "prompt": "In welcher Angabe ist die Verschraubung einer einlagigen Deckenbeplankung FEHLERHAFT ausgeführt?",
-      "context": "Angelehnt an die gebundene Prüfungsaufgabe 'In welchem Bild ist die Verschraubung richtig und vollständig angeordnet?' (IHK Winter 2023/24).",
+      "prompt": "Welche Ausführung ist bei der Verschraubung einer einlagigen Deckenbeplankung FEHLERHAFT?",
+      "context": null,
       "choices": [
         { "id": "a", "text": "Die Schrauben sitzen 5 mm neben der geschnittenen Plattenkante.", "correct": true, "explanation": "Fehler: Zu geschnittenen Kanten sind mindestens 1,5 cm Abstand einzuhalten, sonst bricht die Kante aus." },
-        { "id": "b", "text": "Der Schraubenabstand beträgt 15 cm.", "correct": false, "error_code": "F12", "explanation": "Das ist der korrekte Regelabstand an der Decke." },
+        { "id": "b", "text": "Der Schraubenabstand beträgt 15 cm.", "correct": false, "error_code": "F12", "explanation": "Korrekt: An der Decke sind bei Gipsplatten höchstens 17 cm zulässig, 15 cm liegt darunter." },
         { "id": "c", "text": "Die Schrauben sitzen 1 cm neben der kartonummantelten Kante.", "correct": false, "error_code": "F12", "explanation": "1 cm ist an kartonummantelten Kanten zulässig." },
         { "id": "d", "text": "Die Schraubenköpfe sind bündig versenkt, ohne den Karton zu durchreißen.", "correct": false, "error_code": "F12", "explanation": "Das ist die korrekte Ausführung." },
         { "id": "e", "text": "Die Plattenstöße liegen auf den Tragprofilen.", "correct": false, "error_code": "F12", "explanation": "Stöße müssen auf Profilen liegen — korrekt." }
@@ -464,7 +464,7 @@
       "criteria": [],
       "typical_errors": ["Kantenabstände nicht gekannt (F1)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-006-A1",
@@ -484,21 +484,20 @@
       "choices": [],
       "number_answer": null,
       "ordering_solution": [
-        "Deckenhöhe festlegen, ausnivellieren und an den Wänden anreißen (Laser/Schnurschlag)",
-        "UD-Randanschlussprofile an den Wänden befestigen",
-        "Achsen der Grundprofile und Dübelabstände an der Rohdecke anreißen",
-        "Abhänger mit Verankerungselementen (Dübeln) an der Rohdecke befestigen",
+        "Deckenhöhe an den Wänden und Achsen der Grundprofile an der Rohdecke anreißen",
+        "UD-Randprofile an den Wänden und Abhänger an der Rohdecke andübeln",
         "CD-Grundprofile an den Abhängern befestigen und grob in der Höhe justieren",
-        "Kreuzschnellverbinder aufstecken, CD-Tragprofile montieren und planeben feinjustieren",
+        "Kreuzschnellverbinder aufstecken und CD-Tragprofile einhängen",
+        "Unterkonstruktion mit Richtscheit oder Laser planeben feinjustieren",
         "Gipsplatten mit den Tragprofilen verschrauben",
         "Fugen verspachteln"
       ],
       "matching_pairs": null,
-      "model_answer": "Nivellieren/Anreißen, UD-Randprofile, Achsen und Dübelpunkte anreißen, Abhänger dübeln, Grundprofile einhängen und grob justieren, Tragprofile mit Kreuzverbindern montieren und feinjustieren, beplanken, verspachteln.",
+      "model_answer": "Deckenhöhe und Achsen anreißen, UD-Randprofile und Abhänger andübeln, Grundprofile befestigen und grob justieren, Tragprofile mit Kreuzschnellverbindern einhängen, feinjustieren, beplanken, verspachteln.",
       "criteria": [],
       "typical_errors": ["Beplankung vor der Feinjustierung (F4)", "Abhänger nach den Grundprofilen gesetzt (F4)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-006-A2",
@@ -526,8 +525,8 @@
           "text": "Arbeitsvorbereitung: Pläne prüfen / Materialbedarf ermitteln",
           "points": 1.5,
           "required": true,
-          "keywords": ["plan", "materialbedarf", "prüfen"],
-          "synonyms": ["Zeichnung lesen"],
+          "keywords": ["pläne", "zeichnung", "details prüfen", "material", "leistungsverzeichnis", "aufmaß"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -535,8 +534,8 @@
           "text": "Arbeitsvorbereitung: Werkzeuge festlegen / Baustelle einrichten / Normen beachten",
           "points": 1,
           "required": false,
-          "keywords": ["werkzeug", "baustelle", "norm"],
-          "synonyms": ["Geräte bereitstellen"],
+          "keywords": ["werkzeug", "baustelle", "gerüst", "geräte", "maschinen", "norm"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -544,8 +543,8 @@
           "text": "Qualitätssicherung: Ebenheit/Höhenlage kontrollieren",
           "points": 1.5,
           "required": true,
-          "keywords": ["ebenheit", "höhe", "nivell", "kontroll"],
-          "synonyms": ["mit dem Laser prüfen"],
+          "keywords": ["ebenheit", "eben ist", "planeben", "höhenlage", "deckenhöhe kontroll", "nivell", "richtscheit", "wasserwaage"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -553,14 +552,14 @@
           "text": "Qualitätssicherung: Befestigungen/Verschraubung prüfen",
           "points": 1,
           "required": false,
-          "keywords": ["befestigung", "schraube", "sicherung"],
-          "synonyms": ["Abhänger kontrollieren"],
+          "keywords": ["befestigung", "schrauben", "verschraub", "sicherungen", "abhänger kontroll", "abhänger prüf"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Nur Durchführungsschritte ohne QS (F13)", "Keine Begründungen (F13)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-007-A1",
@@ -612,15 +611,15 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Selbstständig: Die Unterdecke erfüllt die Feuerwiderstandsklasse allein, ohne Mitwirkung der Rohdecke. Sie ist notwendig, wenn die Rohdecke die geforderten Brandschutzanforderungen nicht erfüllen kann — z. B. bei Holzbalkendecken mit Anforderung F 30-A/F 90-A — oder zum Schutz von Einbauten im Zwischendeckenbereich. In Verbindung mit der Rohdecke: Die Klassifizierung gilt nur für das Gesamtsystem aus Rohdecke und Unterdecke; die Unterdecke schützt die Rohdecke und beide zusammen erreichen die geforderte Klasse.",
+      "model_answer": "Selbstständig: Die Unterdecke erfüllt die Feuerwiderstandsklasse allein, ohne Mitwirkung der Rohdecke. Sie ist notwendig, wenn die Rohdecke die geforderten Brandschutzanforderungen nicht erfüllen kann — z. B. bei Holzbalkendecken mit Anforderung F 30 oder F 90 — oder zum Schutz von Einbauten im Zwischendeckenbereich. In Verbindung mit der Rohdecke: Die Klassifizierung gilt nur für das Gesamtsystem aus Rohdecke und Unterdecke; die Unterdecke schützt die Rohdecke und beide zusammen erreichen die geforderte Klasse.",
       "criteria": [
         {
           "id": "K1",
           "text": "Selbstständig: Unterdecke erfüllt die Klasse allein, ohne Rohdecke",
           "points": 2,
           "required": true,
-          "keywords": ["allein", "ohne", "selbstständig", "rohdecke"],
-          "synonyms": ["unabhängig von der Rohdecke"],
+          "keywords": ["allein", "unabhängig", "ohne bezug", "ohne mitwirkung", "ohne rohdecke", "ohne die rohdecke", "ohne hilfe", "eigenständig"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
@@ -628,8 +627,8 @@
           "text": "In Verbindung: Klassifizierung gilt für das Gesamtsystem Rohdecke + Unterdecke",
           "points": 2,
           "required": true,
-          "keywords": ["gesamt", "verbindung", "zusammen", "system"],
-          "synonyms": ["beide zusammen"],
+          "keywords": ["gesamt", "zusammen", "gemeinsam", "beide", "system"],
+          "synonyms": [],
           "misconception_codes": ["F3"]
         },
         {
@@ -637,14 +636,14 @@
           "text": "Anwendungsfall: Rohdecke kann Anforderung nicht erfüllen (z. B. Holzbalkendecke) / Schutz von Einbauten",
           "points": 1,
           "required": false,
-          "keywords": ["holzbalken", "einbauten", "nicht erfüllen"],
-          "synonyms": ["alte Holzdecke"],
+          "keywords": ["holzbalken", "holzdecke", "einbauten", "installation", "nicht erfüll"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Beide Begriffe gleichgesetzt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-008-A1",
@@ -665,15 +664,15 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Brandbeanspruchung von unten: Der Brand wird im Raum unterhalb der Decke angenommen und wirkt von unten auf die Unterdecke. Die Konstruktion muss 90 Minuten lang den Raumabschluss (E) und die Wärmedämmung (I) sicherstellen und in dieser Zeit die darüberliegende Konstruktion schützen. Für Brandlast aus dem Deckenhohlraum (von oben) ist sie damit nicht nachgewiesen. In Verbindung mit der Rohdecke: Die Feuerwiderstandsklasse EI 90 gilt für das Gesamtsystem aus Holzbalkendecke und Unterdecke — die Unterdecke allein erreicht die Klasse nicht, sie schützt die brennbare Holzbalkendecke, sodass beide gemeinsam 90 Minuten standhalten. Alle Systemdetails (Plattentyp DF 20 mm, Mineralwollauflage, Noniusabhänger) sind genau wie geprüft auszuführen.",
+      "model_answer": "Brandbeanspruchung von unten: Der Brand wird im Raum unterhalb der Decke angenommen und wirkt von unten auf die Unterdecke. Die Konstruktion muss 90 Minuten lang den Raumabschluss (E) und die Wärmedämmung (I) sicherstellen und in dieser Zeit die darüberliegende Konstruktion schützen. Für Brandlast aus dem Deckenhohlraum (von oben) ist sie damit nicht nachgewiesen. In Verbindung mit der Rohdecke: Die Feuerwiderstandsklasse EI 90 gilt für das Gesamtsystem aus Holzbalkendecke und Unterdecke — die Unterdecke ist allein nicht für EI 90 nachgewiesen, sie schützt die brennbare Holzbalkendecke, sodass beide gemeinsam 90 Minuten standhalten. Alle Systemdetails (Plattentyp DF 20 mm, Mineralwollauflage, Noniusabhänger) sind genau wie geprüft auszuführen.",
       "criteria": [
         {
           "id": "K1",
           "text": "Von unten: Brand wirkt aus dem darunterliegenden Raum auf die Unterdecke",
           "points": 2,
           "required": true,
-          "keywords": ["unten", "raum", "darunter"],
-          "synonyms": ["Feuer im Raum unter der Decke"],
+          "keywords": ["darunter", "unterhalb", "raum unter", "unter der decke", "unteren raum", "feuer von unten", "feuer kommt", "brand im raum"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
@@ -681,8 +680,8 @@
           "text": "90 Minuten Raumabschluss (E) und Wärmedämmung (I) gefordert",
           "points": 2,
           "required": false,
-          "keywords": ["90", "raumabschluss", "wärmedämmung"],
-          "synonyms": ["hält 90 Minuten"],
+          "keywords": ["raumabschluss", "wärmedämmung", "90 min", "feuerwiderstand", "eineinhalb"],
+          "synonyms": [],
           "misconception_codes": ["F1"]
         },
         {
@@ -690,14 +689,14 @@
           "text": "In Verbindung: Klassifizierung gilt für Gesamtsystem, Unterdecke schützt die Holzbalkendecke",
           "points": 2,
           "required": true,
-          "keywords": ["gesamt", "verbindung", "schützt", "holzbalken"],
-          "synonyms": ["nur zusammen mit der Rohdecke"],
+          "keywords": ["gesamt", "zusammen", "gemeinsam", "schützt", "beide"],
+          "synonyms": [],
           "misconception_codes": ["F3"]
         }
       ],
       "typical_errors": ["Schutzrichtung falsch beschrieben (F2)", "Gesamtsystem-Gedanke fehlt (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-008-A2",
@@ -749,15 +748,15 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "E steht für den Raumabschluss (Étanchéité): Das Bauteil verhindert den Durchtritt von Feuer und Rauch. I steht für die Wärmedämmung im Brandfall (Isolation): Die feuerabgewandte Seite darf sich nicht unzulässig erwärmen. 90 ist die Feuerwiderstandsdauer in Minuten, in der beide Kriterien unter Normbrandbedingungen erfüllt bleiben.",
+      "model_answer": "E steht für den Raumabschluss (Étanchéité): Das Bauteil verhindert den Durchtritt von Flammen und heißen Gasen. I steht für die Wärmedämmung im Brandfall (Isolation): Die feuerabgewandte Seite darf sich nicht unzulässig erwärmen. 90 ist die Feuerwiderstandsdauer in Minuten, in der beide Kriterien unter Normbrandbedingungen erfüllt bleiben.",
       "criteria": [
         {
           "id": "K1",
-          "text": "E = Raumabschluss (kein Feuer-/Rauchdurchtritt)",
+          "text": "E = Raumabschluss (kein Durchtritt von Flammen und heißen Gasen)",
           "points": 1.5,
           "required": true,
-          "keywords": ["raumabschluss", "feuer", "rauch"],
-          "synonyms": ["dicht gegen Flammen"],
+          "keywords": ["raumabschluss", "raumabschließ", "flammen", "heiße gase", "heißen gase", "rauch"],
+          "synonyms": [],
           "misconception_codes": ["F1"]
         },
         {
@@ -765,8 +764,8 @@
           "text": "I = Wärmedämmung/Isolation (Temperaturbegrenzung auf der abgewandten Seite)",
           "points": 1.5,
           "required": true,
-          "keywords": ["wärmedämmung", "isolation", "temperatur"],
-          "synonyms": ["Rückseite bleibt kühl"],
+          "keywords": ["wärmedämm", "isolation", "isolier", "hitze", "temperatur"],
+          "synonyms": [],
           "misconception_codes": ["F1"]
         },
         {
@@ -774,14 +773,14 @@
           "text": "90 = Feuerwiderstandsdauer in Minuten",
           "points": 1,
           "required": true,
-          "keywords": ["90", "minuten", "dauer"],
-          "synonyms": ["eineinhalb Stunden"],
+          "keywords": ["minuten", "90 min", "eineinhalb", "1,5 stunden", "1,5 h"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         }
       ],
       "typical_errors": ["90 als Plattendicke oder Wanddicke gedeutet (F2)", "E und I vertauscht (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-009-A2",
@@ -799,7 +798,7 @@
       "prompt": "Wofür steht das 'I' in der Klassifizierung EI 30?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Wärmedämmung im Brandfall (Isolation)", "correct": true, "explanation": "I = Wärmedämmung, E = Raumabschluss." },
+        { "id": "a", "text": "Wärmedämmung im Brandfall", "correct": true, "explanation": "I = Wärmedämmung, E = Raumabschluss." },
         { "id": "b", "text": "Raumabschluss", "correct": false, "error_code": "F2", "explanation": "Der Raumabschluss ist das 'E'." },
         { "id": "c", "text": "Installation", "correct": false, "error_code": "F1" },
         { "id": "d", "text": "Intensität der Beflammung", "correct": false, "error_code": "F12" },
@@ -812,7 +811,7 @@
       "criteria": [],
       "typical_errors": ["E und I vertauscht (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-010-A1",
@@ -828,20 +827,20 @@
       "time_seconds": 900,
       "points": 10,
       "prompt": "Bestimmen Sie mithilfe der Tabellenangaben: 1. Um welche Deckenbauart handelt es sich bei der Rohdecke? (2 P.) 2. Welcher Achsabstand der Tragprofile ist einzuhalten? (2 P.) 3. Unter welchen Bedingungen ist die Dämmstoffauflage MW 60 mm zulässig? (6 P.)",
-      "context": "Projekt Ausbau einer Lagerhalle (IHK Winter 2023/24), Pos. 03: Unterdecke auf Metallunterkonstruktion CD 27+27, Beplankung Gipsvliesplatte, Dämmstoffauflage MW 60 mm, Brandschutz in Verbindung mit Rohdecke EI 60. Rohdecke: Holzbalkendecke, Achsabstand der Balken 80 cm. Tabelle 'Feuerwiderstandsklassen von Gipsvlies-Unterdecken nach Rohdeckenbauart (BA I bis BA IV)': Rohdeckenbauarten Massiv = BA I-III, Holz = BA IV; Achsabstand Tragprofile in allen Zeilen ≤ 400 mm; Fußnote zur Mineralwolleauflage: 'Mineralwolle nach DIN 18165, Schmelzpunkt > 1000 °C, Rohdichte ≥ 40 kg/m³, Dicke ≥ 50 mm'.",
+      "context": "Projekt Ausbau einer Lagerhalle (IHK Winter 2023/24), Pos. 03: Unterdecke auf Metallunterkonstruktion CD 27+27, Beplankung Gipsvliesplatte, Dämmstoffauflage MW 60 mm, Brandschutz in Verbindung mit Rohdecke EI 60. Rohdecke: Holzbalkendecke, Achsabstand der Balken 80 cm. Tabelle 'Feuerwiderstandsklassen von Gipsvlies-Unterdecken nach Rohdeckenbauart (BA I bis BA IV)': Rohdeckenbauarten Massiv = BA I-III, Holz = BA IV; Achsabstand Tragprofile in allen Zeilen ≤ 400 mm; Fußnote zur Mineralwolleauflage: 'Mineralwolle nach DIN 18165, Schmelzpunkt > 1000 °C, Rohdichte ≥ 40 kg/m³, Dicke ≥ 50 mm' (DIN 18165 ist zurückgezogen, heute gilt DIN EN 13162).",
       "choices": [],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "1. Die Rohdecke ist eine Holzbalkendecke, also Deckenbauart BA IV (Holz). 2. Der Achsabstand der Tragprofile beträgt laut Tabelle maximal 400 mm. 3. Die Dämmstoffauflage ist nur zulässig, wenn die Mineralwolle den Systemvorgaben entspricht: Mineralwolle nach DIN 18165, Schmelzpunkt > 1000 °C, Rohdichte ≥ 40 kg/m³, Dicke ≥ 50 mm (die geplante Auflage MW 60 mm erfüllt die Mindestdicke).",
+      "model_answer": "1. Die Rohdecke ist eine Holzbalkendecke, also Deckenbauart BA IV (Holz). 2. Der Achsabstand der Tragprofile beträgt laut Tabelle maximal 400 mm. 3. Die Dämmstoffauflage ist nur zulässig, wenn die Mineralwolle den Systemvorgaben entspricht: Mineralwolle nach DIN 18165 (heute DIN EN 13162), Schmelzpunkt > 1000 °C, Rohdichte ≥ 40 kg/m³, Dicke ≥ 50 mm (die geplante Auflage MW 60 mm erfüllt die Mindestdicke).",
       "criteria": [
         {
           "id": "K1",
           "text": "Rohdeckenbauart: Holzbalkendecke = BA IV",
           "points": 2,
           "required": true,
-          "keywords": ["ba iv", "bauart iv", "holz"],
-          "synonyms": ["Bauart 4"],
+          "keywords": ["ba iv", "ba 4", "bauart iv", "bauart 4", "holzbalken"],
+          "synonyms": [],
           "misconception_codes": ["F7"]
         },
         {
@@ -849,17 +848,17 @@
           "text": "Achsabstand Tragprofile ≤ 400 mm",
           "points": 2,
           "required": true,
-          "keywords": ["400"],
-          "synonyms": ["40 cm"],
+          "keywords": ["400", "40 cm"],
+          "synonyms": [],
           "misconception_codes": ["F7"]
         },
         {
           "id": "K3",
-          "text": "Mineralwolle nach DIN 18165 (systemgeprüfte Qualität)",
+          "text": "Mineralwolle nach DIN 18165 (heute DIN EN 13162)",
           "points": 1.5,
           "required": false,
-          "keywords": ["18165", "din"],
-          "synonyms": ["genormte Mineralwolle"],
+          "keywords": ["18165", "13162", "genormte mineralwolle"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -868,7 +867,7 @@
           "points": 1.5,
           "required": false,
           "keywords": ["1000", "schmelzpunkt"],
-          "synonyms": ["hoher Schmelzpunkt"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -876,8 +875,8 @@
           "text": "Rohdichte ≥ 40 kg/m³",
           "points": 1.5,
           "required": false,
-          "keywords": ["40", "rohdichte"],
-          "synonyms": ["40 Kilo je Kubikmeter"],
+          "keywords": ["40 kg", "40kg", "rohdichte"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -885,14 +884,14 @@
           "text": "Dicke ≥ 50 mm (60 mm erfüllt die Bedingung)",
           "points": 1.5,
           "required": false,
-          "keywords": ["50", "dicke"],
-          "synonyms": ["mindestens 5 cm"],
+          "keywords": ["50 mm", "50mm", "5 cm", "mindestdicke"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Massivbauart gewählt (F7)", "Bedingungen der Fußnote unvollständig (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-010-A2",
@@ -920,8 +919,8 @@
           "text": "Zusatzlast und verändertes Brandverhalten (Wärmestau) genannt",
           "points": 2,
           "required": true,
-          "keywords": ["last", "wärme", "hitzestau", "brandverhalten"],
-          "synonyms": ["staut die Hitze"],
+          "keywords": ["zusatzlast", "zusätzliche last", "belast", "gewicht", "schwerer", "wärmestau", "hitzestau", "staut", "brandverhalten"],
+          "synonyms": [],
           "misconception_codes": ["F3"]
         },
         {
@@ -929,14 +928,14 @@
           "text": "Prüfzeugnisse gelten nur für die geprüfte Ausführung — Klassifizierung sonst ungültig",
           "points": 2,
           "required": true,
-          "keywords": ["prüfzeugnis", "geprüft", "klassifizier", "gültig"],
-          "synonyms": ["nur wie zugelassen"],
+          "keywords": ["geprüft", "klassifizier", "gültig", "gelten nur", "gilt nur", "verliert", "erlischt", "zulassung"],
+          "synonyms": [],
           "misconception_codes": ["F6", "F16"]
         }
       ],
       "typical_errors": ["Auflage als unkritisch eingestuft (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-011-A1",
@@ -964,8 +963,8 @@
           "text": "Ummantelung der Leuchte (z. B. Calciumsilikatplatten) zur Erhaltung des Brandschutzes",
           "points": 2,
           "required": true,
-          "keywords": ["ummantel", "calciumsilikat", "brandschutz", "gehäuse"],
-          "synonyms": ["Brandschutzhaube"],
+          "keywords": ["ummantel", "calciumsilikat", "gehäuse", "kasten", "brandschutzhaube", "abdeckhaube", "bekleid", "einhaus"],
+          "synonyms": [],
           "misconception_codes": ["F5"]
         },
         {
@@ -973,8 +972,8 @@
           "text": "Einbaubereich als Schwachstelle (Dichtigkeit) / Wärmeabstrahlung der Leuchte beachten",
           "points": 1,
           "required": false,
-          "keywords": ["schwachstelle", "dicht", "wärme"],
-          "synonyms": ["Loch in der Decke"],
+          "keywords": ["schwachstelle", "dichtigkeit", "undicht", "wärme", "hitze", "loch in"],
+          "synonyms": [],
           "misconception_codes": ["F3"]
         },
         {
@@ -982,14 +981,14 @@
           "text": "Bei zu hoher Last: eigene/zusätzliche Aufhängekonstruktion, konstruktive Trennung",
           "points": 1,
           "required": false,
-          "keywords": ["aufhäng", "trenn", "last"],
-          "synonyms": ["separat abhängen"],
+          "keywords": ["aufhäng", "trennen", "getrennt", "separat", "eigene abhäng", "extra abhäng", "zusätzlich abhäng", "gewicht"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Leuchte ohne Ummantelung eingeplant (F5)", "Last der Leuchte der Beplankung zugemutet (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-011-A2",
@@ -1041,15 +1040,15 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "1. Wenn der Rohbau (die Rohdecke) eine Dehnfuge hat, muss an entsprechender Stelle in der Unterdecke ebenfalls eine Bewegungsfuge angeordnet werden (Bauwerksfuge übernehmen). 2. Bei großen Deckenfeldern ist — wie bei Trockenbauwänden — mindestens alle 15 m eine Bewegungsfuge vorzusehen. Bei Brandschutzanforderungen ist die Fuge zu hinterlegen (z. B. mit Plattenstreifen), damit der Raumabschluss erhalten bleibt.",
+      "model_answer": "1. Wenn der Rohbau (die Rohdecke) eine Dehnfuge hat, muss an entsprechender Stelle in der Unterdecke ebenfalls eine Bewegungsfuge angeordnet werden (Bauwerksfuge übernehmen). 2. Bei großen Deckenfeldern ist — wie bei Trockenbauwänden — mindestens alle 15 m eine Bewegungsfuge vorzusehen, ebenso bei stark eingeengten Deckenflächen. Bei Brandschutzanforderungen ist die Fuge zu hinterlegen (z. B. mit Plattenstreifen), damit der Raumabschluss erhalten bleibt.",
       "criteria": [
         {
           "id": "K1",
           "text": "Bauwerks-/Rohdeckenfugen müssen in der Unterdecke übernommen werden",
           "points": 1.5,
           "required": true,
-          "keywords": ["bauwerksfuge", "rohdecke", "übernehmen", "gleiche stelle"],
-          "synonyms": ["Fuge im Rohbau fortführen"],
+          "keywords": ["bauwerksfuge", "rohdecke", "rohbau", "gebäudefuge", "übernehmen", "übernommen", "gleiche stelle", "gleicher stelle"],
+          "synonyms": [],
           "misconception_codes": ["F5"]
         },
         {
@@ -1057,8 +1056,8 @@
           "text": "Große Deckenfelder: mindestens alle 15 m eine Bewegungsfuge",
           "points": 1.5,
           "required": true,
-          "keywords": ["15"],
-          "synonyms": ["alle fünfzehn Meter"],
+          "keywords": ["15", "fünfzehn"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
@@ -1066,14 +1065,14 @@
           "text": "Bei Brandschutz: Fuge hinterlegen",
           "points": 1,
           "required": false,
-          "keywords": ["hinterleg", "brandschutz", "streifen"],
-          "synonyms": ["mit Plattenstreifen hinterfüttern"],
+          "keywords": ["hinterleg", "hinterfütter", "plattenstreifen"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Bauwerksfuge überbaut (F16)", "Brandschutz-Hinterlegung vergessen (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKD-012-A2",
@@ -1101,8 +1100,8 @@
           "text": "Aussparung mit Revisionsklappe als Zugang (bei Systemdecken dagegen Elemente herausnehmbar)",
           "points": 1,
           "required": false,
-          "keywords": ["revisionsklappe", "aussparung", "zugang"],
-          "synonyms": ["Revisionsöffnung"],
+          "keywords": ["revision", "aussparung", "klappe"],
+          "synonyms": [],
           "misconception_codes": ["F1"]
         },
         {
@@ -1110,8 +1109,8 @@
           "text": "Bauphysikalische Funktion (v. a. Brandschutz) darf nicht beeinträchtigt werden — klassifizierter, geprüfter Verschluss",
           "points": 2,
           "required": true,
-          "keywords": ["brandschutz", "beeinträchtig", "geprüft", "zugelassen", "klassifiziert"],
-          "synonyms": ["gleiche Feuerwiderstandsklasse"],
+          "keywords": ["geprüft", "zugelassen", "beeinträcht", "klassifiziert", "feuerwiderstand"],
+          "synonyms": [],
           "misconception_codes": ["F16"]
         },
         {
@@ -1119,14 +1118,14 @@
           "text": "Einbau nach Herstellervorgabe/Zulassung, Lage planen",
           "points": 1,
           "required": false,
-          "keywords": ["hersteller", "zulassung", "lage", "planen"],
-          "synonyms": ["nach Einbauanleitung"],
+          "keywords": ["hersteller", "zulassung", "anleitung", "prüfzeugnis", "richtigen stelle"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Einfaches Loch mit Kunststoffklappe geplant (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     }
   ]
 }

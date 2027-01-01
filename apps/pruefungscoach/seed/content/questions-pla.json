@@ -2,6 +2,7 @@
   "questions": [
     {
       "id": "Q-PLA-001-A1",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 1,
       "exam_part": "tk",
@@ -22,8 +23,8 @@
           "text": "Maximale Wandhöhe genannt",
           "points": 2,
           "required": false,
-          "keywords": ["wandhöhe", "höhe"],
-          "synonyms": ["zulässige Höhe der Wand"],
+          "keywords": ["wandhöhe", "maximale höhe", "zulässige höhe"],
+          "synonyms": ["max. Höhe", "Höhe der Wand", "maximal zulässige Höhe"],
           "misconception_codes": []
         },
         {
@@ -31,8 +32,8 @@
           "text": "Dämmstoffdicke genannt",
           "points": 2,
           "required": false,
-          "keywords": ["dämmstoffdicke", "dämmdicke"],
-          "synonyms": ["Dicke der Mineralwolle"],
+          "keywords": ["dämmstoffdicke", "dämmdicke", "dämmschichtdicke"],
+          "synonyms": ["Dicke der Dämmung", "Dicke der Mineralwolle", "Dicke des Dämmstoffs", "Dämmstärke"],
           "misconception_codes": []
         },
         {
@@ -41,7 +42,7 @@
           "points": 2,
           "required": false,
           "keywords": ["rohdichte"],
-          "synonyms": ["kg/m³ der Dämmung"],
+          "synonyms": ["kg/m³", "Dichte der Mineralwolle", "Dichte der Dämmung"],
           "misconception_codes": []
         },
         {
@@ -50,7 +51,7 @@
           "points": 2,
           "required": false,
           "keywords": ["plattenart", "plattentyp"],
-          "synonyms": ["Art der Beplankung"],
+          "synonyms": ["Art der Platte", "Art der Gipsplatte", "Art der Beplankung", "Feuerschutzplatte", "GKF"],
           "misconception_codes": []
         },
         {
@@ -58,8 +59,8 @@
           "text": "Beplankungsdicke / Lagenzahl genannt",
           "points": 2,
           "required": false,
-          "keywords": ["beplankungsdicke", "lagen"],
-          "synonyms": ["Dicke der Beplankung"],
+          "keywords": ["beplankungsdicke", "plattendicke", "anzahl der lagen"],
+          "synonyms": ["Dicke der Beplankung", "Dicke der Platten", "Lagenzahl", "wie viele Lagen", "doppelt beplankt", "zweilagig"],
           "misconception_codes": []
         }
       ],
@@ -67,6 +68,7 @@
     },
     {
       "id": "Q-PLA-001-A2",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 5,
       "exam_part": "tk",
@@ -80,7 +82,7 @@
       "points": 2,
       "prompt": "In der Leistungsbeschreibung steht: \"Montagewand CW 100/150 – EI 90 – Schalldämmung R'w 55 dB\". Welche Anforderungsarten werden hier an die Wand gestellt?",
       "choices": [
-        { "id": "a", "text": "Brandschutz (EI 90) und Schallschutz (R'w 55 dB)", "correct": true },
+        { "id": "a", "text": "Brandschutz und Schallschutz", "correct": true, "explanation": "EI 90 = Brandschutz, R'w 55 dB = Schallschutz." },
         { "id": "b", "text": "Wärmeschutz und Feuchteschutz", "correct": false, "error_code": "F2" },
         { "id": "c", "text": "Nur Brandschutz", "correct": false, "error_code": "F10", "explanation": "Die Schallschutzanforderung R'w 55 dB wurde übersehen." },
         { "id": "d", "text": "Nur Schallschutz", "correct": false, "error_code": "F10" },
@@ -168,6 +170,7 @@
     },
     {
       "id": "Q-PLA-003-A1",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 1,
       "exam_part": "tk",
@@ -188,8 +191,8 @@
           "text": "E = Raumabschluss erläutert",
           "points": 1.5,
           "required": true,
-          "keywords": ["raumabschluss", "feuer", "rauch"],
-          "synonyms": ["hält Feuer und Rauch zurück"],
+          "keywords": ["raumabschluss", "raumabschließend", "rauch"],
+          "synonyms": ["lässt kein Feuer durch", "Durchtritt von Feuer", "hält Flammen zurück"],
           "misconception_codes": ["F1"]
         },
         {
@@ -197,8 +200,8 @@
           "text": "I = Wärmedämmung/Isolation im Brandfall erläutert",
           "points": 1.5,
           "required": true,
-          "keywords": ["wärmedämmung", "isolation", "temperatur"],
-          "synonyms": ["begrenzter Temperaturanstieg auf der Rückseite"],
+          "keywords": ["wärmedämm", "isolation", "temperatur"],
+          "synonyms": ["isolierend", "Hitze", "Wärmedurchgang", "Hitzeschutz"],
           "misconception_codes": ["F1"]
         },
         {
@@ -206,8 +209,8 @@
           "text": "90 = Feuerwiderstandsdauer 90 Minuten",
           "points": 1,
           "required": false,
-          "keywords": ["90", "minuten", "feuerwiderstandsdauer"],
-          "synonyms": ["eineinhalb Stunden"],
+          "keywords": ["minuten", "feuerwiderstandsdauer"],
+          "synonyms": ["90 min", "eineinhalb Stunden"],
           "misconception_codes": []
         },
         {
@@ -215,8 +218,8 @@
           "text": "Brandbeanspruchung von unten: Feuer wirkt aus dem Raum unterhalb auf die Deckenunterseite",
           "points": 3,
           "required": false,
-          "keywords": ["unten", "unterseite", "raum darunter"],
-          "synonyms": ["Brand im Raum unter der Decke"],
+          "keywords": ["unterseite", "unterhalb", "darunter"],
+          "synonyms": ["Raum unter", "unteren Raum", "Feuer von unten", "Brand von unten", "Flammen von unten", "unter der Decke", "nach oben"],
           "misconception_codes": ["F3"]
         },
         {
@@ -224,8 +227,8 @@
           "text": "In Verbindung mit der Rohdecke: Klassifizierung gilt nur für das Gesamtsystem aus Unter- und Rohdecke",
           "points": 3,
           "required": false,
-          "keywords": ["rohdecke", "gesamtsystem", "zusammen"],
-          "synonyms": ["Unterdecke allein nicht klassifiziert", "nur gemeinsam EI 90"],
+          "keywords": ["gesamtsystem", "gemeinsam", "zusammen"],
+          "synonyms": ["allein nicht", "alleine nicht", "nicht allein", "nicht selbstständig", "nur mit der Rohdecke", "beide Decken"],
           "misconception_codes": ["F3"]
         }
       ],
@@ -303,6 +306,7 @@
     },
     {
       "id": "Q-PLA-004-A2",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 5,
       "exam_part": "tk",
@@ -316,11 +320,11 @@
       "points": 2,
       "prompt": "Beim Kontrollieren einer Maßkette stellen Sie fest: Die Summe der Einzelmaße weicht vom angegebenen Gesamtmaß ab. Wie verhalten Sie sich richtig?",
       "choices": [
-        { "id": "a", "text": "Den Widerspruch vor Arbeitsbeginn klären (Bauleitung/Planer), keinesfalls Maße aus der Zeichnung abgreifen.", "correct": true },
-        { "id": "b", "text": "Das fehlende Maß mit dem Lineal aus der Zeichnung abmessen und über den Maßstab umrechnen.", "correct": false, "error_code": "F7", "explanation": "Maße dürfen nie aus der Zeichnung abgegriffen werden – Zeichnungen sind nicht maßverbindlich." },
+        { "id": "a", "text": "Den Widerspruch vor Arbeitsbeginn mit Bauleitung oder Planer klären.", "correct": true },
+        { "id": "b", "text": "Das fehlende Maß aus der Zeichnung abmessen und umrechnen.", "correct": false, "error_code": "F7", "explanation": "Maße dürfen nie aus der Zeichnung abgegriffen werden – Zeichnungen sind nicht maßverbindlich." },
         { "id": "c", "text": "Das Gesamtmaß ignorieren und nur mit den Einzelmaßen arbeiten.", "correct": false, "error_code": "F5" },
         { "id": "d", "text": "Die Differenz gleichmäßig auf alle Einzelmaße verteilen.", "correct": false, "error_code": "F8" },
-        { "id": "e", "text": "Einfach weiterbauen – kleine Abweichungen sind normal.", "correct": false, "error_code": "F12" }
+        { "id": "e", "text": "Weiterbauen, denn kleine Abweichungen sind auf Plänen normal.", "correct": false, "error_code": "F12" }
       ],
       "model_answer": "Bei Widersprüchen in der Bemaßung wird nicht gemessen, geschätzt oder gemittelt, sondern der Widerspruch vor Arbeitsbeginn mit Bauleitung/Planer geklärt. Maße aus der Zeichnung abzugreifen ist unzulässig.",
       "typical_errors": ["Maß mit Lineal abgegriffen und hochgerechnet (F7)"]
@@ -374,6 +378,7 @@
     },
     {
       "id": "Q-PLA-005-A3",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 5,
       "exam_part": "tk",
@@ -387,16 +392,17 @@
       "points": 1,
       "prompt": "Im Grundriss steht an mehreren Fenstern die Angabe \"BRH 80\". Was bedeutet sie?",
       "choices": [
-        { "id": "a", "text": "Brüstungshöhe 80 cm (Unterkante der Fensteröffnung über dem Fußboden)", "correct": true },
+        { "id": "a", "text": "Brüstungshöhe 80 cm", "correct": true, "explanation": "Unterkante der Fensteröffnung 80 cm über dem Fußboden." },
         { "id": "b", "text": "Breite der Rohbauöffnung 80 cm", "correct": false, "error_code": "F1" },
         { "id": "c", "text": "Brandschutzhöhe 80 cm", "correct": false, "error_code": "F1" },
-        { "id": "d", "text": "Bodenaufbauhöhe der Rohdecke 80 mm", "correct": false, "error_code": "F2" },
+        { "id": "d", "text": "Bodenaufbauhöhe 80 cm", "correct": false, "error_code": "F2" },
         { "id": "e", "text": "Bewehrungsraster-Höhe 80 cm", "correct": false, "error_code": "F12" }
       ],
       "model_answer": "BRH = Brüstungshöhe. BRH 80 bedeutet: Die Unterkante der Fensteröffnung liegt 80 cm über dem Fußboden."
     },
     {
       "id": "Q-PLA-006-A1",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 5,
       "exam_part": "tk",
@@ -410,16 +416,17 @@
       "points": 1,
       "prompt": "Wozu dient die Legende eines Grundrisses (z. B. mit den Einträgen \"Montagewand\" und \"Mauerwerk\")?",
       "choices": [
-        { "id": "a", "text": "Sie erklärt die verwendeten Darstellungen und Schraffuren, damit Bauteile eindeutig zugeordnet werden können.", "correct": true },
+        { "id": "a", "text": "Sie erklärt die verwendeten Schraffuren und Darstellungen.", "correct": true },
         { "id": "b", "text": "Sie gibt den Maßstab der Zeichnung an.", "correct": false, "error_code": "F2", "explanation": "Der Maßstab steht im Schriftfeld/Plankopf." },
-        { "id": "c", "text": "Sie listet die Materialkosten der Positionen auf.", "correct": false, "error_code": "F12" },
+        { "id": "c", "text": "Sie listet die Materialkosten der einzelnen Positionen auf.", "correct": false, "error_code": "F12" },
         { "id": "d", "text": "Sie zeigt die Nordrichtung des Gebäudes.", "correct": false, "error_code": "F2" },
-        { "id": "e", "text": "Sie ersetzt die Leistungsbeschreibung.", "correct": false, "error_code": "F3" }
+        { "id": "e", "text": "Sie ersetzt die Leistungsbeschreibung des Projekts.", "correct": false, "error_code": "F3" }
       ],
       "model_answer": "Die Legende erklärt die Zeichnungsdarstellungen (Schraffuren, Signaturen), z. B. welche Wände Montagewände und welche Mauerwerk sind. So lassen sich die Positionen der Leistungsbeschreibung den Bauteilen im Plan zuordnen."
     },
     {
       "id": "Q-PLA-006-A2",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 5,
       "exam_part": "tk",
@@ -433,11 +440,11 @@
       "points": 2,
       "prompt": "Im Grundriss (M 1:100) ist ein Wandanschluss mit \"Detail A\" markiert; das Detail A ist daneben im Maßstab 1:25 dargestellt. Warum wird so gearbeitet?",
       "choices": [
-        { "id": "a", "text": "Konstruktionsdetails sind im Maßstab 1:100 nicht erkennbar; das Detail wird deshalb vergrößert (z. B. 1:25 oder 1:10) dargestellt.", "correct": true },
-        { "id": "b", "text": "Das ist ein Zeichenfehler – ein Plan darf nur einen Maßstab haben.", "correct": false, "error_code": "F12" },
-        { "id": "c", "text": "1:25 bedeutet, das Detail ist 25 cm breit.", "correct": false, "error_code": "F8" },
+        { "id": "a", "text": "Das Detail wird vergrößert, weil es in 1:100 nicht erkennbar ist.", "correct": true },
+        { "id": "b", "text": "Das ist ein Zeichenfehler, ein Plan darf nur einen Maßstab haben.", "correct": false, "error_code": "F12" },
+        { "id": "c", "text": "Die Angabe 1:25 bedeutet, dass das Detail 25 cm breit ist.", "correct": false, "error_code": "F8" },
         { "id": "d", "text": "Das Detail A zeigt den wichtigsten Raum des Gebäudes.", "correct": false, "error_code": "F7" },
-        { "id": "e", "text": "Details sind nur für den Statiker bestimmt.", "correct": false, "error_code": "F3" }
+        { "id": "e", "text": "Das Detail ist verkleinert und nur für den Statiker bestimmt.", "correct": false, "error_code": "F3" }
       ],
       "model_answer": "Anschluss- und Konstruktionsdetails (Profillagen, Beplankung, Dichtungen) sind im Übersichtsmaßstab 1:100 nicht darstellbar. Sie werden daher als Detail in einem größeren Maßstab (z. B. 1:25, 1:10 oder 1:2) herausgezeichnet."
     },
@@ -489,6 +496,7 @@
     },
     {
       "id": "Q-PLA-008-A1",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -500,20 +508,20 @@
       "exam_relevance": 5,
       "time_seconds": 240,
       "points": 6,
-      "prompt": "Bringen Sie die sechs Bausteine eines IHK-gerechten Arbeitsablaufplans in die richtige Reihenfolge.",
+      "prompt": "Bringen Sie die fünf zeitlich aufeinanderfolgenden Bausteine eines IHK-gerechten Arbeitsablaufplans in die richtige Reihenfolge.",
       "ordering_solution": [
         "Projektbeschreibung / Ausgangssituation",
         "Arbeitsvorbereitung (Pläne prüfen, Materialbedarf, Werkzeuge, Baustelle einrichten)",
         "Durchführung (chronologische, detaillierte Arbeitsschritte)",
         "Qualitätssicherung (Maße, Ebenheit, Lot, Befestigungen prüfen)",
-        "Arbeitsschutz und Sicherheit (PSA, Gefahrenquellen, Vorschriften)",
         "Abschlussarbeiten (Reinigung, Entsorgung, Übergabe)"
       ],
-      "model_answer": "1. Projektbeschreibung/Ausgangssituation, 2. Arbeitsvorbereitung, 3. Durchführung (Kernteil, chronologisch, von unten nach oben / von innen nach außen), 4. Qualitätssicherung, 5. Arbeitsschutz und Sicherheit, 6. Abschlussarbeiten. Typische Fehler: falsche Reihenfolge, keine Normen, keine Begründungen, keine Qualitätssicherung.",
+      "model_answer": "1. Projektbeschreibung/Ausgangssituation, 2. Arbeitsvorbereitung, 3. Durchführung (Kernteil, chronologisch), 4. Qualitätssicherung, 5. Abschlussarbeiten. Dazu gehört immer ein Abschnitt Arbeitsschutz und Sicherheit (PSA, Gefahrenquellen, Vorschriften): Er gilt für alle Phasen und hat deshalb keinen festen Platz in der zeitlichen Folge.",
       "typical_errors": ["Qualitätssicherung ganz weggelassen (F5)", "Durchführung nicht chronologisch (F4)"]
     },
     {
       "id": "Q-PLA-008-A2",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 1,
       "exam_part": "tk",
@@ -534,8 +542,8 @@
           "text": "Vorbereitung: Untergrund/Dielung prüfen und Rieselschutz verlegen",
           "points": 2,
           "required": false,
-          "keywords": ["untergrund", "rieselschutz", "dielung"],
-          "synonyms": ["Tragfähigkeit prüfen", "Abdeckung gegen Durchrieseln"],
+          "keywords": ["untergrund", "tragfähig", "rieselschutz"],
+          "synonyms": ["Dielen prüfen", "lose Dielen", "Dielung prüfen", "Schutz gegen Durchrieseln"],
           "misconception_codes": ["F5"]
         },
         {
@@ -543,8 +551,8 @@
           "text": "Ausgleichsschüttung ca. 5 cm einbringen und eben abziehen",
           "points": 2,
           "required": false,
-          "keywords": ["schüttung", "ausgleich", "abziehen"],
-          "synonyms": ["nivellieren der Schüttung"],
+          "keywords": ["abzieh", "abgezogen", "nivellier"],
+          "synonyms": ["Schüttung einbringen", "Schüttung eingebracht", "Schüttung auftragen", "Schüttung einbauen", "Schüttung verteilen", "Schüttung ausgleichen", "Trockenschüttung"],
           "misconception_codes": []
         },
         {
@@ -552,8 +560,8 @@
           "text": "Randdämmstreifen anbringen / Elemente mit versetzten Fugen verlegen",
           "points": 2,
           "required": true,
-          "keywords": ["randdämmstreifen", "versetzt", "verlegen"],
-          "synonyms": ["Fugenversatz der Elemente", "Entkopplung zur Wand"],
+          "keywords": ["randdämmstreifen", "versetzt", "fugenversatz"],
+          "synonyms": ["Randstreifen", "Dämmstreifen", "Versatz", "im Verband"],
           "misconception_codes": ["F16"]
         },
         {
@@ -561,18 +569,27 @@
           "text": "Falz verkleben und mit Schrauben/Klammern fixieren (Rückseite nicht durchstoßen)",
           "points": 2,
           "required": false,
-          "keywords": ["verkleb", "falz", "fixier", "klammer"],
-          "synonyms": ["Stufenfalz mit Kleber", "zugfeste Verbindung"],
+          "keywords": ["verkleb", "falz", "klammer"],
+          "synonyms": ["kleben", "Kleber", "verschraub", "Schnellbauschrauben"],
           "misconception_codes": []
         },
         {
           "id": "K5",
           "text": "Qualitätssicherung: Ebenheit prüfen, Kleber ca. 24 h aushärten lassen, Laufinseln",
-          "points": 2,
+          "points": 1,
           "required": false,
-          "keywords": ["ebenheit", "24", "aushärt", "laufinsel"],
-          "synonyms": ["erst nach einem Tag belasten"],
+          "keywords": ["ebenheit", "aushärt", "laufinsel"],
+          "synonyms": ["24 Stunden", "24 h", "einen Tag", "Höhe prüfen", "Höhenlage", "abbinden", "trocknen lassen"],
           "misconception_codes": []
+        },
+        {
+          "id": "K6",
+          "text": "Werkzeuge genannt (z. B. Abziehlehre, Wasserwaage/Laser, Schrauber, Säge)",
+          "points": 1,
+          "required": false,
+          "keywords": ["wasserwaage", "laser", "schrauber", "säge"],
+          "synonyms": ["Abziehlehre", "Abziehlatte", "Richtlatte", "Richtscheit", "Klammergerät", "Zollstock"],
+          "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Reihenfolge falsch: Elemente vor der Schüttung verlegt (F4)", "Randdämmstreifen vergessen (F5)", "Nur Stichpunkte ohne Material/Werkzeug (F10)"]
@@ -605,6 +622,7 @@
     },
     {
       "id": "Q-PLA-009-A2",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -618,10 +636,10 @@
       "points": 2,
       "prompt": "Warum wird die Dampfsperre bzw. Dampfbremse raumseitig (auf der warmen Innenseite) vor der Beplankung angebracht?",
       "choices": [
-        { "id": "a", "text": "Luftdichte Schichten gehören immer auf die Innenseite: Sie verhindern, dass warme, feuchte Raumluft in die Konstruktion strömt und dort Tauwasser ausfällt.", "correct": true },
+        { "id": "a", "text": "Sie hält warme, feuchte Raumluft von der Konstruktion fern.", "correct": true, "explanation": "So kann in der kalten Konstruktion kein Tauwasser ausfallen. Luftdichte Schichten gehören auf die Innenseite." },
         { "id": "b", "text": "Sie schützt die Konstruktion vor Regen und Schnee von außen.", "correct": false, "error_code": "F2", "explanation": "Das ist Aufgabe der winddichten Schicht/Unterspannbahn auf der Außenseite." },
         { "id": "c", "text": "Die Lage ist egal, Hauptsache die Folie ist eingebaut.", "correct": false, "error_code": "F5" },
-        { "id": "d", "text": "Sie dient nur als Untergrund für den Kleber der Beplankung.", "correct": false, "error_code": "F3" },
+        { "id": "d", "text": "Sie dient nur als Untergrund für den Kleber der Platten.", "correct": false, "error_code": "F3" },
         { "id": "e", "text": "Sie verbessert in erster Linie den Schallschutz der Wand.", "correct": false, "error_code": "F2" }
       ],
       "model_answer": "Luftdichte Schichten (Dampfbremse/Dampfsperre) liegen immer auf der Innenseite der Dämmung. Sie verhindern das Durchströmen warmer Raumluft und den Feuchtetransport von innen nach außen und damit Kondensation, Schimmel und Energieverluste. Winddichte Schichten liegen dagegen außen.",
@@ -652,6 +670,7 @@
     },
     {
       "id": "Q-PLA-010-A2",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 1,
       "exam_part": "tk",
@@ -663,15 +682,15 @@
       "exam_relevance": 4,
       "time_seconds": 240,
       "points": 2,
-      "prompt": "Ein dreieckiges, rechtwinkliges Grundstück hat eine Fläche von 600 m² und eine Breite (Grundseite) von 30 m. Berechnen Sie die zugehörige Höhe des Dreiecks – sie ist die längste Kathete des Grundstücks (in m).",
+      "prompt": "Ein Grundstück hat die Form eines rechtwinkligen Dreiecks. Es hat eine Fläche von 600 m² und eine Breite (kurze Seite am rechten Winkel) von 30 m. Wie lang ist die längste Seite des Grundstücks (in m)?",
       "number_answer": {
-        "value": 40,
+        "value": 50,
         "unit": "m",
         "tolerance": 0,
-        "solution_path": "A = (g · h) ÷ 2 → h = 2 · A ÷ g = 2 · 600 m² ÷ 30 m = 40 m."
+        "solution_path": "A = (g · h) ÷ 2 → h = 2 · A ÷ g = 2 · 600 m² ÷ 30 m = 40 m (zweite Seite am rechten Winkel). Längste Seite (Hypotenuse): c = √(30² + 40²) = √2 500 = 50 m."
       },
-      "model_answer": "Dreiecksfläche A = g·h/2. Nach h umgestellt: h = 2·A/g = 2·600/30 = 40 m.",
-      "typical_errors": ["Faktor 2 vergessen: 600/30 = 20 m (F8)", "Formel für Rechteck verwendet (F8)"]
+      "model_answer": "A = g·h/2, also h = 2·A/g = 2·600/30 = 40 m. Die längste Seite liegt dem rechten Winkel gegenüber: c = √(30² + 40²) = √2 500 = 50 m.",
+      "typical_errors": ["Nach der Höhe 40 m aufgehört, Satz des Pythagoras vergessen (F8)", "Faktor 2 vergessen: 600/30 = 20 m (F8)", "Formel für Rechteck verwendet (F8)"]
     },
     {
       "id": "Q-PLA-011-A1",
@@ -722,6 +741,7 @@
     },
     {
       "id": "Q-PLA-011-A3",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 1,
       "exam_part": "tk",
@@ -733,26 +753,26 @@
       "exam_relevance": 5,
       "time_seconds": 900,
       "points": 10,
-      "prompt": "Für die Unterdecke im Nebenraum (Pos.-Nr. 04) soll der Materialbedarf mit der Formelsammlung ermittelt werden. Beschreiben Sie das Vorgehen: Ordnen Sie zu, welche Baustoffe über die Fläche und welche über den Umfang berechnet werden, und erläutern Sie den Rechenweg mit den zugehörigen Einheiten.",
-      "context": "Projekt \"Ausbau einer Lagerhalle\": Unterdecke auf Metallunterkonstruktion CD 27+27/40, Beplankung 1 × 25 mm Gipsvliesplatte. Das Aufmaß der Unterdecke ergab eine Fläche von 49,91 m² und einen Umfang von 28,34 m. Zu ermitteln sind u. a.: Gipsvliesplatten, UD-Profil, CD-Profile, Abhänger (Nonius), Verbinder, Schrauben, Fugenfüller.",
-      "model_answer": "Über die FLÄCHE (49,91 m²) werden alle flächenbezogenen Baustoffe berechnet: Gipsvliesplatten (m²), CD-Profile (m/m²), Abhänger mit Nonius-Ober-/Unterteil und Klammern (St/m²), CD-Verbinder und Kreuz-/Schnellverbinder (St/m²), Schrauben (St/m²) und Fugenfüller (kg/m²). Über den UMFANG (28,34 m) wird das UD-Profil als Randanschlussprofil samt seiner Befestigung (Dübel/Schrauben je m) berechnet. Rechenweg: Menge = Aufmaßwert (m² bzw. m) × Verbrauchswert aus der Formelsammlung (z. B. m/m², St/m², kg/m²); Ergebnisse mit Einheit (m², m, Stück, kg) angeben und sinnvoll auf handelsübliche Gebinde aufrunden.",
+      "prompt": "Für die Unterdecke im Nebenraum (Pos.-Nr. 04) soll der Materialbedarf ermittelt werden. 1. Nennen Sie drei Baustoffe außer den Platten, deren Menge Sie aus den 49,91 m² ermitteln. (3 P.) 2. Nennen Sie den Baustoff, dessen Menge Sie aus den 28,34 m ermitteln. (3 P.) 3. Beschreiben Sie den Rechenweg. (2 P.) 4. In welchen Einheiten geben Sie die Ergebnisse an und wie runden Sie? (2 P.)",
+      "context": "Projekt \"Ausbau einer Lagerhalle\": abgehängte Unterdecke auf Metallunterkonstruktion CD 27+27/40, Beplankung 1 × 25 mm Gipsvliesplatte. Das Aufmaß der Unterdecke ergab eine Fläche von 49,91 m² und einen Umfang von 28,34 m.",
+      "model_answer": "1. Über die Fläche (49,91 m²) werden berechnet: CD-Profile (m/m²), Abhänger mit Nonius-Ober- und Unterteil (Stück/m²), Kreuzschnellverbinder und CD-Profilverbinder (Stück/m²), Schrauben (Stück/m²) und Fugenfüller (kg/m²), ebenso die Gipsvliesplatten. 2. Über den Umfang (28,34 m) wird das UD-Profil als Randprofil samt seiner Befestigung berechnet. 3. Rechenweg: Menge = Aufmaß (m² bzw. m) × Verbrauchswert aus der Formelsammlung, dazu der Verschnitt. 4. Ergebnisse mit Einheit (m, Stück, kg, m²) angeben und auf ganze Stück bzw. handelsübliche Gebinde aufrunden.",
       "criteria": [
         {
           "id": "K1",
-          "text": "Flächenbezogene Baustoffe korrekt zugeordnet (Platten, CD-Profile, Abhänger, Schrauben, Fugenfüller über 49,91 m²)",
+          "text": "Flächenbezogene Baustoffe genannt (z. B. CD-Profile, Abhänger, Verbinder, Schrauben, Fugenfüller)",
           "points": 3,
           "required": true,
-          "keywords": ["fläche", "platten", "cd", "abhänger"],
-          "synonyms": ["über die m² berechnet"],
+          "keywords": ["cd-profil", "abhänger", "schrauben", "fugenfüller"],
+          "synonyms": ["Nonius", "Tragprofil", "Grundprofil", "Kreuzverbinder", "Kreuzschnellverbinder", "Spachtel", "Mineralwolle"],
           "misconception_codes": ["F8"]
         },
         {
           "id": "K2",
-          "text": "Umfangsbezogener Baustoff korrekt zugeordnet (UD-Profil als Randprofil über 28,34 m)",
+          "text": "Umfangsbezogener Baustoff genannt (UD-Profil als Randprofil)",
           "points": 3,
           "required": true,
-          "keywords": ["umfang", "ud", "randprofil"],
-          "synonyms": ["über die laufenden Meter des Randes"],
+          "keywords": ["ud", "randprofil", "randanschluss"],
+          "synonyms": ["Wandanschlussprofil", "Randwinkel"],
           "misconception_codes": ["F8"]
         },
         {
@@ -760,17 +780,17 @@
           "text": "Rechenweg: Aufmaßwert × Verbrauchswert aus der Formelsammlung",
           "points": 2,
           "required": false,
-          "keywords": ["verbrauchswert", "formelsammlung", "multipli"],
-          "synonyms": ["Menge je m² mal Fläche"],
+          "keywords": ["verbrauch", "multipli"],
+          "synonyms": ["mal den", "mal die", "mal Verbrauch", "Fläche mal", "Umfang mal", "m² mal", "Bedarf je", "Bedarf pro", "Menge je", "Menge pro", "malnehmen"],
           "misconception_codes": []
         },
         {
           "id": "K4",
-          "text": "Einheiten der Ergebnisse benannt (m², m, Stück, kg) und Aufrunden erwähnt",
+          "text": "Einheiten der Ergebnisse benannt (m, Stück, kg) und Aufrunden erwähnt",
           "points": 2,
           "required": false,
-          "keywords": ["einheit", "stück", "kg", "aufrund"],
-          "synonyms": ["Ergebnis inkl. Einheit"],
+          "keywords": ["stück", "kg", "aufrund"],
+          "synonyms": ["Stk", "aufgerundet", "Kilogramm", "ganze Gebinde", "Gebinde"],
           "misconception_codes": ["F14"]
         }
       ],
@@ -847,6 +867,7 @@
     },
     {
       "id": "Q-PLA-013-A2",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 5,
       "exam_part": "tk",
@@ -860,10 +881,10 @@
       "points": 2,
       "prompt": "Ein Auszubildender notiert als Ergebnis einer Flächenberechnung: \"A = 192 m\". Was ist an diesem Ergebnis zu beanstanden?",
       "choices": [
-        { "id": "a", "text": "Die Einheit ist falsch: Flächen werden in m² angegeben, m ist eine Längeneinheit.", "correct": true },
-        { "id": "b", "text": "Nichts – die Einheit spielt keine Rolle, wenn der Zahlenwert stimmt.", "correct": false, "error_code": "F14", "explanation": "Ohne korrekte Einheit ist das Ergebnis in der Prüfung falsch bzw. unvollständig." },
+        { "id": "a", "text": "Die Einheit ist falsch, eine Fläche hat die Einheit m².", "correct": true },
+        { "id": "b", "text": "Nichts, die Einheit spielt beim richtigen Zahlenwert keine Rolle.", "correct": false, "error_code": "F14", "explanation": "Ohne korrekte Einheit ist das Ergebnis in der Prüfung falsch bzw. unvollständig." },
         { "id": "c", "text": "Der Zahlenwert muss grundsätzlich falsch sein.", "correct": false, "error_code": "F12" },
-        { "id": "d", "text": "Bei rechteckigen Räumen darf die Fläche in m angegeben werden.", "correct": false, "error_code": "F6" },
+        { "id": "d", "text": "Nichts, bei rechteckigen Räumen darf die Fläche in m stehen.", "correct": false, "error_code": "F6" },
         { "id": "e", "text": "Es fehlt nur das Komma im Zahlenwert.", "correct": false, "error_code": "F12" }
       ],
       "model_answer": "Flächen haben die Einheit m² (Länge × Breite = m × m). \"192 m\" wäre eine Länge. In der Prüfung gehört zu jedem Ergebnis die richtige Einheit – fehlende oder falsche Einheiten kosten Punkte.",

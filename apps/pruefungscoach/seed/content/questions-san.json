@@ -13,7 +13,7 @@
       "exam_relevance": 5,
       "time_seconds": 150,
       "points": 4,
-      "prompt": "Sie sollen im Altbau Trockenbauplatten direkt auf eine Bestandswand ansetzen (Trockenputz). Nennen Sie vier Anforderungen, die der Untergrund erfüllen muss.",
+      "prompt": "Sie sollen im Altbau Gipsplatten mit Ansetzbinder direkt auf eine Bestandswand ansetzen. Nennen Sie vier Anforderungen, die der Untergrund erfüllen muss.",
       "context": null,
       "choices": [],
       "number_answer": null,
@@ -26,8 +26,8 @@
           "text": "Fest/tragfähig/haftfähig genannt",
           "points": 1,
           "required": true,
-          "keywords": ["tragfähig", "fest", "haftfähig"],
-          "synonyms": ["muss die Last aufnehmen können"],
+          "keywords": ["tragfähig", "haftfähig", "ausreichend fest"],
+          "synonyms": ["ist fest", "muss fest", "fest sein", "fest und", "stabil", "griffig"],
           "misconception_codes": ["F5"]
         },
         {
@@ -45,7 +45,7 @@
           "points": 1,
           "required": false,
           "keywords": ["trocken", "frostfrei", "feucht"],
-          "synonyms": ["keine Feuchtigkeit im Untergrund"],
+          "synonyms": ["keine Nässe"],
           "misconception_codes": []
         },
         {
@@ -54,13 +54,13 @@
           "points": 1,
           "required": false,
           "keywords": ["sauber", "staubfrei", "fettfrei", "saugend"],
-          "synonyms": ["gereinigter Untergrund"],
+          "synonyms": ["gereinigt", "staub- und fettfrei", "ohne Staub"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Nur 'Wand muss sauber sein' ohne Tragfähigkeit (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-001-A2",
@@ -88,8 +88,8 @@
           "text": "Losen/beschädigten Putz entfernen, da nicht tragfähig",
           "points": 1.5,
           "required": true,
-          "keywords": ["putz", "entfern", "abschlag", "lose"],
-          "synonyms": ["beschädigten Kalkputz abnehmen"],
+          "keywords": ["entfern", "abschlag", "abgeschlagen", "lose"],
+          "synonyms": ["abklopfen", "Putz abnehmen", "Putz runter", "neu verputzen"],
           "misconception_codes": ["F16"]
         },
         {
@@ -97,8 +97,8 @@
           "text": "Tragfähigkeit und Ebenheit prüfen",
           "points": 1,
           "required": false,
-          "keywords": ["tragfähig", "ebenheit", "prüf"],
-          "synonyms": ["Untergrundprüfung durchführen"],
+          "keywords": ["tragfähig", "ebenheit der", "ebenheit prüf"],
+          "synonyms": ["auf Ebenheit", "Untergrund prüfen", "Richtlatte"],
           "misconception_codes": []
         },
         {
@@ -106,8 +106,8 @@
           "text": "Konsequenz: Konstruktion mit Unterkonstruktion wählen bzw. Unebenheiten ausgleichen",
           "points": 1,
           "required": false,
-          "keywords": ["unterkonstruktion", "ausgleich", "vorsatzschale"],
-          "synonyms": ["nicht direkt ansetzen"],
+          "keywords": ["unterkonstruktion", "ausgleich", "ausgeglichen", "vorsatzschale"],
+          "synonyms": ["nivellier", "Ausgleichsmasse"],
           "misconception_codes": []
         },
         {
@@ -115,14 +115,14 @@
           "text": "Feuchte kontrollieren",
           "points": 0.5,
           "required": false,
-          "keywords": ["feucht", "trocken"],
-          "synonyms": ["Feuchtemessung"],
+          "keywords": ["feucht"],
+          "synonyms": ["Nässe", "ist trocken", "trocken sein"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Direkt auf beschädigten Putz beplankt (F16)", "Nur Wand betrachtet, Boden vergessen (F5)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-002-A1",
@@ -168,8 +168,8 @@
           "text": "Bewegungen von Bauteilen untereinander",
           "points": 1,
           "required": false,
-          "keywords": ["bewegung", "bauteil", "kreuzung"],
-          "synonyms": ["Anschlüsse bewegen sich gegeneinander"],
+          "keywords": ["bewegung", "kreuzung"],
+          "synonyms": ["bewegen sich", "Setzung", "Gebäude arbeitet"],
           "misconception_codes": []
         },
         {
@@ -184,7 +184,7 @@
       ],
       "typical_errors": ["Nur 'schlechte Verarbeitung' als Ursache (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-002-A2",
@@ -205,7 +205,7 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Schadensbild: gerader Anschlussriss entlang des Wand-Decken-Anschlusses. Ursache: Bewegungen bzw. Durchbiegung der Massivdecke; der starre, angespachtelte Anschluss kann diese Verformungen nicht spannungsfrei aufnehmen — es kommt zum Riss. Maßnahme: Anschluss als bewegungsfähige Fuge instand setzen, z. B. Anschlussfuge mit dauerelastischem Dichtstoff, Trennstreifen oder gleitender Anschluss; einfaches Zuspachteln würde den Riss nur kurzfristig schließen. Kontrolle: Anschluss nach einiger Zeit (und nach Lastwechseln) auf erneute Rissbildung prüfen.",
+      "model_answer": "Schadensbild: gerader Anschlussriss entlang des Wand-Decken-Anschlusses. Ursache: Bewegungen bzw. Durchbiegung der Massivdecke; der starre, angespachtelte Anschluss kann diese Verformungen nicht spannungsfrei aufnehmen — es kommt zum Riss. Maßnahme: bewegungsfähigen Anschluss herstellen: bei größerer Deckendurchbiegung (über ca. 10 mm) gleitender Anschluss, bei geringen Bewegungen Trennstreifen oder Anschlussfuge mit elastischem Dichtstoff; einfaches Zuspachteln würde den Riss nur kurzfristig schließen. Kontrolle: Anschluss nach einiger Zeit (und nach Lastwechseln) auf erneute Rissbildung prüfen.",
       "criteria": [
         {
           "id": "K1",
@@ -221,8 +221,8 @@
           "text": "Ursache: Deckendurchbiegung/Bauteilbewegung bei starrem Anschluss",
           "points": 2,
           "required": true,
-          "keywords": ["durchbieg", "bewegung", "starr"],
-          "synonyms": ["Decke arbeitet, starrer Anschluss reißt"],
+          "keywords": ["durchbieg", "bewegung", "verformung"],
+          "synonyms": ["Decke arbeitet", "Decke bewegt", "Decke senkt"],
           "misconception_codes": ["F3"]
         },
         {
@@ -230,8 +230,8 @@
           "text": "Maßnahme: bewegungsfähiger Anschluss (Dichtstofffuge, Trennstreifen, gleitender Anschluss) statt erneutem starren Zuspachteln",
           "points": 2,
           "required": true,
-          "keywords": ["gleitend", "dichtstoff", "trennstreifen", "fuge"],
-          "synonyms": ["elastische Anschlussfuge herstellen"],
+          "keywords": ["gleitend", "dichtstoff", "trennstreifen", "elastisch"],
+          "synonyms": ["Bewegungsfuge", "Acryl", "Gleitanschluss"],
           "misconception_codes": ["F6"]
         },
         {
@@ -239,14 +239,14 @@
           "text": "Kontrolle auf erneute Rissbildung",
           "points": 1,
           "required": false,
-          "keywords": ["kontroll", "prüf", "beobacht"],
-          "synonyms": ["nach einiger Zeit nachsehen"],
+          "keywords": ["erneute riss", "kontrollier", "beobacht"],
+          "synonyms": ["nach einiger Zeit", "überprüf", "neue Risse"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Nur zuspachteln als Maßnahme — Ursache bleibt bestehen (F6)", "Kontrolle vergessen (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-002-A3",
@@ -291,7 +291,7 @@
       "exam_relevance": 4,
       "time_seconds": 240,
       "points": 5,
-      "prompt": "Ordnen Sie den Fugenausbildungsarten die richtige Beschreibung zu.",
+      "prompt": "Ordnen Sie den Fugenarten (Gruppen A bis G der Fugenausbildung im Trockenbau) die richtige Beschreibung zu.",
       "context": null,
       "choices": [],
       "number_answer": null,
@@ -307,7 +307,7 @@
       "criteria": [],
       "typical_errors": ["Schattenfuge (D) mit Dichtstofffuge (C) verwechselt (F2)", "Feldfuge und Anschlussfuge verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-003-A2",
@@ -328,7 +328,7 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Gleitende Anschlüsse sind auszuführen, wenn Bewegungen der Rohbaukonstruktion zu erwarten sind, z. B. durch Schwinden, Kriechen, variable Verkehrslasten oder kontrollierte Setzungen (insbesondere Deckendurchbiegung). Der gleitende Anschluss kann diese Verformungen in horizontaler und/oder vertikaler Richtung aufnehmen, ohne Spannungen in die Trockenbaukonstruktion einzutragen — Risse werden vermieden.",
+      "model_answer": "Gleitende Anschlüsse sind auszuführen, wenn Bewegungen der Rohbaukonstruktion zu erwarten sind, z. B. durch Schwinden, Kriechen, variable Verkehrslasten oder kontrollierte Setzungen (insbesondere Deckendurchbiegung), als Richtwert bei mehr als 10 mm Verformung. Der gleitende Anschluss kann diese Verformungen in horizontaler und/oder vertikaler Richtung aufnehmen, ohne Spannungen in die Trockenbaukonstruktion einzutragen — Risse werden vermieden.",
       "criteria": [
         {
           "id": "K1",
@@ -351,7 +351,7 @@
       ],
       "typical_errors": ["Gleitender Anschluss nur als 'optische Fuge' verstanden (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-004-A1",
@@ -379,8 +379,8 @@
           "text": "Schaden dokumentieren und Feuchte messen",
           "points": 1.5,
           "required": false,
-          "keywords": ["dokument", "messen", "feuchtemess", "aufnehmen"],
-          "synonyms": ["Schadensaufnahme"],
+          "keywords": ["dokument", "feuchtemess", "feuchtegehalt"],
+          "synonyms": ["Schadensaufnahme", "Feuchte messen", "Fotos", "Messgerät"],
           "misconception_codes": []
         },
         {
@@ -389,7 +389,7 @@
           "points": 2.5,
           "required": true,
           "keywords": ["aufsteigend", "eindringend", "tauwasser", "leckage"],
-          "synonyms": ["fehlende Horizontalsperre", "defekte Leitung"],
+          "synonyms": ["Horizontalsperre", "Rohrbruch", "defekte Leitung", "undicht", "Kondens", "von außen"],
           "misconception_codes": ["F3"]
         },
         {
@@ -397,8 +397,8 @@
           "text": "Ursache vor der Instandsetzung beseitigen",
           "points": 2,
           "required": true,
-          "keywords": ["ursache", "beseitig", "zuerst"],
-          "synonyms": ["erst die Quelle abstellen, dann sanieren"],
+          "keywords": ["ursache beseitig", "ursache beheb", "zuerst die ursache"],
+          "synonyms": ["Ursache abstellen", "erst die Ursache", "Leckage reparieren", "Abdichtung instand"],
           "misconception_codes": ["F16"]
         },
         {
@@ -406,8 +406,8 @@
           "text": "Austrocknung und fachgerechter Neuaufbau",
           "points": 1,
           "required": false,
-          "keywords": ["austrockn", "aufbau", "putz entfern"],
-          "synonyms": ["Wand trocknen lassen"],
+          "keywords": ["austrockn", "putz entfern", "trocknen"],
+          "synonyms": ["neu verputzen", "Putz abschlagen", "Sanierputz"],
           "misconception_codes": []
         },
         {
@@ -415,14 +415,14 @@
           "text": "Kontrolle durch Nachmessung/Beobachtung",
           "points": 1,
           "required": false,
-          "keywords": ["kontroll", "nachmess", "beobacht"],
-          "synonyms": ["Erfolg überprüfen"],
+          "keywords": ["messung wiederhol", "nachmess", "kontrollieren", "beobacht"],
+          "synonyms": ["erneut messen", "nochmal messen", "Nachkontrolle"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Sofort überbauen ohne Ursachenklärung (F16)", "Nur eine Ursache in Betracht gezogen (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-004-A2",
@@ -480,8 +480,8 @@
           "text": "Warme feuchte Luft gelangt an kalte Oberflächen bzw. durch Leckagen in die Konstruktion",
           "points": 1.5,
           "required": true,
-          "keywords": ["warm", "luft", "leckage", "konvektion", "kalt"],
-          "synonyms": ["Raumluft strömt durch Undichtheiten"],
+          "keywords": ["kühlt", "abkühl", "wasserdampf", "undicht"],
+          "synonyms": ["feuchte Luft", "Leckage", "Luftfeuchtigkeit", "trifft auf"],
           "misconception_codes": ["F3"]
         },
         {
@@ -489,8 +489,8 @@
           "text": "Unterschreitung der Taupunkttemperatur → Kondensation/Tauwasser",
           "points": 1.5,
           "required": true,
-          "keywords": ["taupunkt", "kondens", "tauwasser"],
-          "synonyms": ["Wasserdampf fällt als Wasser aus"],
+          "keywords": ["taupunkt", "kondens"],
+          "synonyms": ["Wasser schlägt sich", "zu Wasser", "beschlägt"],
           "misconception_codes": ["F16"]
         },
         {
@@ -498,14 +498,14 @@
           "text": "Dauerhafte Feuchte führt zu Schimmel/Bauschäden",
           "points": 1,
           "required": false,
-          "keywords": ["schimmel", "bauschaden", "dauerhaft"],
-          "synonyms": ["Pilzbefall an der Konstruktion"],
+          "keywords": ["pilz", "bauschäd", "dauerhaft"],
+          "synonyms": ["Nährboden", "Holz fault", "bleibt feucht", "durchfeucht"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Schimmel allein auf 'schlechtes Lüften' geschoben, Konstruktionsmängel übersehen (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-005-A2",
@@ -551,8 +551,8 @@
           "text": "Maßnahme: Dämmung tauschen, Anschlüsse/Durchdringungen luftdicht verkleben, Installationsebene",
           "points": 2,
           "required": false,
-          "keywords": ["verkleb", "austausch", "installationsebene", "manschette"],
-          "synonyms": ["Ursache beseitigen und neu abdichten"],
+          "keywords": ["verkleben", "austausch", "installationsebene", "manschette"],
+          "synonyms": ["Dämmung erneuern", "neu abdichten", "ausgetauscht", "abkleben"],
           "misconception_codes": ["F6"]
         },
         {
@@ -567,7 +567,7 @@
       ],
       "typical_errors": ["Nur Schimmel entfernt, Leckagen bleiben (F6)", "Schaden dem Nutzerverhalten zugeschrieben (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-006-A1",
@@ -626,8 +626,8 @@
           "text": "Arbeiten sofort einstellen, Material nicht weiter bearbeiten",
           "points": 2,
           "required": true,
-          "keywords": ["einstell", "stopp", "nicht bearbeit"],
-          "synonyms": ["sofort aufhören"],
+          "keywords": ["einstell", "stopp", "nicht weiter", "eingestellt"],
+          "synonyms": ["sofort aufhören", "unterbrechen", "nicht bearbeiten"],
           "misconception_codes": ["F16"]
         },
         {
@@ -644,8 +644,8 @@
           "text": "Melden (Vorgesetzter/Bauleitung) und fachkundige Beprobung veranlassen",
           "points": 1.5,
           "required": true,
-          "keywords": ["meld", "inform", "beprob", "analyse"],
-          "synonyms": ["Bauleiter Bescheid geben, Probe nehmen lassen"],
+          "keywords": ["inform", "beprob", "analys", "vorgesetzt"],
+          "synonyms": ["Bauleit", "Bescheid", "melde", "Probe nehmen"],
           "misconception_codes": []
         },
         {
@@ -660,7 +660,7 @@
       ],
       "typical_errors": ["Material selbst ausgebaut und in den Bauschutt geworfen (F16)", "Meldung an Vorgesetzte vergessen (F5)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-007-A1",
@@ -728,8 +728,8 @@
           "text": "Staubentwicklung minimieren",
           "points": 1,
           "required": false,
-          "keywords": ["staub", "absaug", "minimier"],
-          "synonyms": ["staubarm arbeiten"],
+          "keywords": ["absaug", "minimier", "staubarm"],
+          "synonyms": ["Entstauber", "Sauger", "befeuchten", "nass arbeiten"],
           "misconception_codes": []
         },
         {
@@ -737,8 +737,8 @@
           "text": "Gefahrenquellen/Arbeitsbereich sichern, Geräte prüfen",
           "points": 0.75,
           "required": false,
-          "keywords": ["gefahr", "sicher", "geräte", "prüf"],
-          "synonyms": ["Baustelle absichern"],
+          "keywords": ["gefahrenquelle", "absperr", "kennzeichn", "geräte vor"],
+          "synonyms": ["Geräte prüfen", "Baustelle absichern", "Bereich sichern", "sichern"],
           "misconception_codes": []
         },
         {
@@ -753,7 +753,7 @@
       ],
       "typical_errors": ["Nur 'Handschuhe anziehen' als einzige Maßnahme (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-007-A3",
@@ -874,8 +874,8 @@
           "text": "Schadstelle prüfen (Leitungen/Ursache) und rechteckig ausschneiden",
           "points": 1,
           "required": false,
-          "keywords": ["ausschneid", "rechteckig", "prüf"],
-          "synonyms": ["Loch sauber ausschneiden"],
+          "keywords": ["ausschneid", "rechteckig", "schadstelle prüf"],
+          "synonyms": ["ausgeschnitten", "Leitungen"],
           "misconception_codes": []
         },
         {
@@ -883,8 +883,8 @@
           "text": "Hinterlegstreifen/Traglatte im Hohlraum befestigen",
           "points": 1.5,
           "required": true,
-          "keywords": ["hinterleg", "traglatte", "streifen"],
-          "synonyms": ["Latte hinter die Platte schrauben"],
+          "keywords": ["hinterleg", "traglatte", "holzlatte"],
+          "synonyms": ["Latte hinter", "Plattenstreifen", "Profil hinter", "Streifen hinter"],
           "misconception_codes": ["F4"]
         },
         {
@@ -892,8 +892,8 @@
           "text": "Passstück einsetzen und verschrauben",
           "points": 1.5,
           "required": false,
-          "keywords": ["passstück", "einsetz", "verschraub"],
-          "synonyms": ["zugeschnittenes Plattenstück montieren"],
+          "keywords": ["passstück", "plattenstück", "einsetz"],
+          "synonyms": ["eingesetzt", "Ersatzstück", "neues Stück"],
           "misconception_codes": []
         },
         {
@@ -917,7 +917,7 @@
       ],
       "typical_errors": ["Loch nur mit Spachtelmasse gefüllt, ohne Hinterlegung (F4)", "Bewehrungsstreifen weggelassen — erneute Rissbildung (F5)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-009-A2",
@@ -954,8 +954,8 @@
           "text": "Fuge öffnen, Altmaterial entfernen, neu verspachteln mit Bewehrungsstreifen",
           "points": 1,
           "required": false,
-          "keywords": ["öffnen", "entfern", "verspachtel", "bewehrungsstreifen"],
-          "synonyms": ["Fuge auskratzen und neu spachteln"],
+          "keywords": ["öffnen", "entfern", "neu verspachtel", "einbett"],
+          "synonyms": ["auskratz", "aufschneid", "neu spachteln", "einlegen"],
           "misconception_codes": []
         },
         {
@@ -963,14 +963,14 @@
           "text": "Funktion Bewehrungsstreifen: nimmt Zugspannungen im Fugenbereich auf",
           "points": 1.5,
           "required": false,
-          "keywords": ["zugspannung", "aufnehm"],
-          "synonyms": ["verhindert erneutes Aufreißen"],
+          "keywords": ["zugspannung", "spannungen auf", "zugkräfte"],
+          "synonyms": ["verhindert Risse", "verhindert erneut", "überbrückt"],
           "misconception_codes": ["F3"]
         }
       ],
       "typical_errors": ["Riss nur überspachtelt ohne Ursachenklärung (F6)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-010-A1",
@@ -1030,8 +1030,8 @@
           "text": "Fehler benannt: fehlende Manschette an der Durchdringung, fehlende Dichtungsbänder in den Ecken",
           "points": 1.5,
           "required": true,
-          "keywords": ["manschette", "dichtungsband", "fehl"],
-          "synonyms": ["Durchdringung nicht eingebunden"],
+          "keywords": ["fehlt", "fehlende", "fehlen die"],
+          "synonyms": ["nicht eingebunden", "keine Manschette", "ohne Manschette", "vergessen"],
           "misconception_codes": ["F5"]
         },
         {
@@ -1039,8 +1039,8 @@
           "text": "Folge: Wasser hinterläuft die Abdichtung, Durchfeuchtung/Schimmel",
           "points": 1.5,
           "required": true,
-          "keywords": ["hinterlauf", "durchfeucht", "schimmel", "wasser"],
-          "synonyms": ["Feuchte gelangt in die Konstruktion"],
+          "keywords": ["hinterlauf", "hinterläuft", "durchfeucht", "schimmel"],
+          "synonyms": ["Wasser dringt", "dringt Wasser", "Wasser gelangt", "Feuchteschaden", "quellen"],
           "misconception_codes": ["F16"]
         },
         {
@@ -1048,8 +1048,8 @@
           "text": "Maßnahme: Manschette/Dichtbänder nachrüsten und in die Abdichtung einbinden, Abdichtung neu aufbauen",
           "points": 1.5,
           "required": false,
-          "keywords": ["nachrüst", "einbind", "neu", "manschette"],
-          "synonyms": ["Fehlstellen fachgerecht nacharbeiten"],
+          "keywords": ["nachrüst", "einbinden", "einarbeit", "neu aufbau"],
+          "synonyms": ["nachträglich", "Manschette einbauen", "Dichtband einbauen", "neu abdichten"],
           "misconception_codes": []
         },
         {
@@ -1057,14 +1057,14 @@
           "text": "Kontrolle: Sichtprüfung auf lückenlose Abdichtung vor Belagsarbeiten",
           "points": 0.5,
           "required": false,
-          "keywords": ["kontroll", "sichtprüf", "lückenlos"],
-          "synonyms": ["vor dem Fliesen prüfen"],
+          "keywords": ["sichtprüf", "lückenlos", "dichtheit"],
+          "synonyms": ["vor dem Fliesen", "Abdichtung prüfen"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Silikonfuge als Ersatz für Manschette angesehen (F6)", "Folgen auf 'optischen Mangel' reduziert (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-010-A3",
@@ -1085,15 +1085,15 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "a) Gewählt wird eine Metallständerwand als Doppelständerwerk (z. B. 2× CW 75, Installationswand): Die zwei getrennten Profilreihen minimieren die Schallübertragung durch Entkopplung (Schlafzimmer!) und der Zwischenraum bietet Platz für die Abwasserleitungen. Für Waschtisch und Wandhänge-WC werden Sanitär-Traversen bzw. Tragständer/UA-Profile eingebaut, da die Gipsplatte allein die hohen Lasten und Hebelkräfte nicht aufnehmen kann; die Ständerreihen werden mit Gipsplatten-Laschen verbunden. Dämmung: weiche Mineralwolle zur Erhöhung der Schallabsorption. b) Badseite: doppelt beplankt mit imprägnierten Gipsplatten (grün) wegen der Feuchtebeanspruchung; doppelte Beplankung für Schallschutz, Stabilität und rissarme Fliesenuntergründe. c) Im Spritzwasser- und Bodenbereich Abdichtung im Verbund gegen nicht drückendes Wasser: Grundierung, Dichtungsbänder in Ecken und Anschlüssen, Manschetten an Durchdringungen, zweilagige dünnschichtige Abdichtung, elastische Verfugung der rissanfälligen Ecken. d) Ablauf: Untergrund/Bestand prüfen → Wand anreißen, UW-/CW-Profile mit Anschlussdichtung montieren → Traversen und Installationen einbauen (Druckprobe der Leitungen) → Dämmung einbauen → beidseitig doppelt beplanken (Stöße versetzt) → verspachteln → grundieren und abdichten (wie c) → Kontrolle: Ebenheit, lückenlose Abdichtung → Fliesen. Arbeitsschutz: PSA tragen, Staub minimieren, elektrische Geräte prüfen.",
+      "model_answer": "a) Gewählt wird eine Metallständerwand als Doppelständerwerk (z. B. 2× CW 75, Installationswand): Die zwei getrennten Profilreihen minimieren die Schallübertragung durch Entkopplung (Schlafzimmer!) und der Zwischenraum bietet Platz für die Abwasserleitungen. Für Waschtisch und Wandhänge-WC werden Sanitär-Traversen bzw. Tragständer/UA-Profile eingebaut, da die Gipsplatte allein die hohen Lasten und Hebelkräfte nicht aufnehmen kann; die Ständerreihen werden mit Gipsplatten-Laschen verbunden. Dämmung: weiche Mineralwolle zur Erhöhung der Schallabsorption. b) Badseite: doppelt beplankt mit imprägnierten Gipsplatten (Typ H2, meist grüner Karton) wegen der Feuchtebeanspruchung; doppelte Beplankung für Schallschutz, Stabilität und rissarme Fliesenuntergründe. c) Im Spritzwasser- und Bodenbereich Abdichtung im Verbund gegen nicht drückendes Wasser: Grundierung, Dichtungsbänder in Ecken und Anschlüssen, Manschetten an Durchdringungen, zweilagige dünnschichtige Abdichtung, elastische Verfugung der rissanfälligen Ecken. d) Ablauf: Untergrund/Bestand prüfen → Wand anreißen, UW-/CW-Profile mit Anschlussdichtung montieren → Traversen und Installationen einbauen (Druckprobe der Leitungen) → Dämmung einbauen → beidseitig doppelt beplanken (Stöße versetzt) → verspachteln → grundieren und abdichten (wie c) → Kontrolle: Ebenheit, lückenlose Abdichtung → Fliesen. Arbeitsschutz: PSA tragen, Staub minimieren, elektrische Geräte prüfen.",
       "criteria": [
         {
           "id": "K1",
           "text": "Doppelständer-/Installationswand gewählt und mit Rohrführung begründet",
           "points": 2,
           "required": true,
-          "keywords": ["doppelständer", "installationswand", "rohr", "abwasser"],
-          "synonyms": ["zwei Ständerreihen für die Leitungen"],
+          "keywords": ["doppelständer", "installationswand"],
+          "synonyms": ["zwei Ständerreihen", "zweireihig", "2x CW"],
           "misconception_codes": ["F2"]
         },
         {
@@ -1101,8 +1101,8 @@
           "text": "Traversen/Tragständer für Waschtisch und WC vorgesehen",
           "points": 1.5,
           "required": true,
-          "keywords": ["traverse", "tragständer", "ua"],
-          "synonyms": ["Sanitärtraversen für schwere Lasten"],
+          "keywords": ["traverse", "tragständer", "ua profil"],
+          "synonyms": ["WC-Tragegestell", "Montagegestell", "UA-Ständer"],
           "misconception_codes": ["F16"]
         },
         {
@@ -1110,8 +1110,8 @@
           "text": "Imprägnierte Platten (grün) für die Badseite bestimmt",
           "points": 1.5,
           "required": true,
-          "keywords": ["imprägniert", "grün", "feucht"],
-          "synonyms": ["Feuchtraumplatten"],
+          "keywords": ["imprägniert", "grüne", "feuchtraumplatte"],
+          "synonyms": ["GKBI", "GKFI", "Typ H", "H2"],
           "misconception_codes": ["F2"]
         },
         {
@@ -1119,8 +1119,8 @@
           "text": "Mineralwolldämmung für den Schallschutz begründet",
           "points": 1,
           "required": false,
-          "keywords": ["mineralwolle", "schall", "dämm"],
-          "synonyms": ["weiche Dämmung erhöht Schallabsorption"],
+          "keywords": ["mineralwolle", "dämmung einbau", "schallabsorption"],
+          "synonyms": ["Hohlraumdämmung", "Dämmwolle"],
           "misconception_codes": []
         },
         {
@@ -1128,8 +1128,8 @@
           "text": "Verbundabdichtung mit Dichtungsbändern und Manschetten im Spritzwasserbereich beschrieben",
           "points": 2,
           "required": true,
-          "keywords": ["abdicht", "dichtungsband", "manschette", "spritzwasser"],
-          "synonyms": ["Sperrschicht im Nassbereich"],
+          "keywords": ["dichtungsband", "dichtungsbänd", "manschette", "abdichtung im verbund"],
+          "synonyms": ["Dichtband", "Verbundabdichtung", "Dichtschlämme", "Flüssigabdichtung"],
           "misconception_codes": ["F16"]
         },
         {
@@ -1137,8 +1137,8 @@
           "text": "Arbeitsablauf in richtiger Reihenfolge inklusive Untergrund-/Bestandsprüfung",
           "points": 2,
           "required": false,
-          "keywords": ["untergrund", "reihenfolge", "prüf", "ablauf"],
-          "synonyms": ["erst prüfen, dann bauen"],
+          "keywords": ["bestand prüf", "untergrund prüf", "anreißen", "cw profil"],
+          "synonyms": ["zuerst", "danach", "anschließend", "anzeichnen"],
           "misconception_codes": ["F4"]
         },
         {
@@ -1146,8 +1146,8 @@
           "text": "Qualitätssicherung (Ebenheit, lückenlose Abdichtung, Dichtheit der Leitungen)",
           "points": 1,
           "required": false,
-          "keywords": ["kontroll", "ebenheit", "dichtheit", "lückenlos"],
-          "synonyms": ["Druckprobe, Abdichtung prüfen"],
+          "keywords": ["druckprobe", "ebenheit", "lückenlos"],
+          "synonyms": ["Dichtheit", "Sichtprüfung", "Abdichtung prüfen"],
           "misconception_codes": []
         },
         {
@@ -1155,14 +1155,14 @@
           "text": "Arbeitsschutz (PSA, Staubminimierung)",
           "points": 1,
           "required": false,
-          "keywords": ["psa", "arbeitsschutz", "staub"],
-          "synonyms": ["Schutzausrüstung tragen"],
+          "keywords": ["psa", "schutzbrille", "handschuh", "staub"],
+          "synonyms": ["Schutzausrüstung", "Helm", "Atemschutz"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Einfachständerwand ohne Platz für Abwasserrohre gewählt (F2)", "Waschtisch direkt an Gipsplatte befestigt (F16)", "Abdichtung vergessen (F5)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-011-A1",
@@ -1183,15 +1183,15 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "WC-Seite: imprägnierte Gipsplatten (Feuchtraumplatten, z. B. Typ H2/DFH2, grüner Karton) — Begründung: Im WC-Bereich herrscht erhöhte Luftfeuchte/Spritzwasserbeanspruchung; imprägnierte Platten haben eine verzögerte Wasseraufnahme. Flurseite: Feuerschutzplatten (Typ DF/GKF) — Begründung: Die Wand muss die Feuerwiderstandsklasse EI 90 erfüllen; Feuerschutzplatten mit Glasfaser-Kernarmierung sichern den Gefügezusammenhalt im Brandfall. (Ideal ist eine Platte, die beide Anforderungen kombiniert, z. B. imprägnierte Feuerschutzplatte DFH2 auf der WC-Seite.)",
+      "model_answer": "WC-Seite: imprägnierte Feuerschutzplatten (Typ DFH2/GKFI). Begründung: Im WC-Bereich ist mit erhöhter Luftfeuchte und Spritzwasser zu rechnen; imprägnierte Platten haben eine verzögerte Wasseraufnahme. Weil die ganze Wand EI 90 erfüllen muss, genügt eine nur imprägnierte Platte ohne Feuerschutz (Typ H2/GKBI) nicht. Flurseite: Feuerschutzplatten (Typ DF/GKF). Begründung: Die Wand muss die Feuerwiderstandsklasse EI 90 erfüllen; Feuerschutzplatten mit Glasfaserarmierung im Gipskern sichern den Gefügezusammenhalt im Brandfall.",
       "criteria": [
         {
           "id": "K1",
-          "text": "WC-Seite: imprägnierte Platte (H/grün) gewählt",
+          "text": "WC-Seite: imprägnierte Platte gewählt (wegen EI 90 als Feuerschutzplatte DFH2/GKFI)",
           "points": 1.5,
           "required": true,
-          "keywords": ["imprägniert", "grün", "feuchtraumplatte"],
-          "synonyms": ["Feuchtraumplatte"],
+          "keywords": ["imprägniert", "grüne", "feuchtraumplatte", "gkfi"],
+          "synonyms": ["DFH2", "H2", "GKBI"],
           "misconception_codes": ["F2"]
         },
         {
@@ -1199,8 +1199,8 @@
           "text": "Begründung Feuchtebeanspruchung im WC",
           "points": 1.5,
           "required": false,
-          "keywords": ["feucht", "spritzwasser", "wasseraufnahme"],
-          "synonyms": ["hohe Luftfeuchte im Sanitärraum"],
+          "keywords": ["feuchte", "feuchtigkeit", "spritzwasser", "wasseraufnahme"],
+          "synonyms": ["Nassraum", "nass wird"],
           "misconception_codes": []
         },
         {
@@ -1208,8 +1208,8 @@
           "text": "Flurseite: Feuerschutzplatte (DF/GKF) gewählt",
           "points": 1.5,
           "required": true,
-          "keywords": ["feuerschutzplatte", "df", "gkf"],
-          "synonyms": ["Brandschutzplatte"],
+          "keywords": ["feuerschutzplatte", "gkf", "typ df"],
+          "synonyms": ["Brandschutzplatte", "Feuerschutz"],
           "misconception_codes": ["F2"]
         },
         {
@@ -1217,14 +1217,14 @@
           "text": "Begründung Brandschutzanforderung EI 90 (Flur als Rettungsweg)",
           "points": 1.5,
           "required": false,
-          "keywords": ["ei 90", "brandschutz", "feuerwiderstand", "rettungsweg"],
-          "synonyms": ["Wand muss 90 Minuten standhalten"],
+          "keywords": ["brandschutz", "feuerwiderstand", "rettungsweg", "brandfall"],
+          "synonyms": ["90 Minuten", "Fluchtweg"],
           "misconception_codes": ["F3"]
         }
       ],
-      "typical_errors": ["Standardplatte Typ A trotz EI-90-Anforderung gewählt (F5)", "Plattenart ohne Begründung genannt (F13)"],
+      "typical_errors": ["Standardplatte Typ A trotz EI-90-Anforderung gewählt (F5)", "WC-Seite nur imprägniert (H2) statt imprägnierter Feuerschutzplatte (DFH2) (F5)", "Plattenart ohne Begründung genannt (F13)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-011-A2",
@@ -1243,7 +1243,7 @@
       "context": null,
       "choices": [
         { "id": "a", "text": "Standardplatten Typ A", "correct": false, "error_code": "F5" },
-        { "id": "b", "text": "Imprägnierte Platten (grüner Karton)", "correct": true },
+        { "id": "b", "text": "Imprägnierte Platten (Typ H)", "correct": true },
         { "id": "c", "text": "Perforierte Akustikplatten", "correct": false, "error_code": "F2" },
         { "id": "d", "text": "Mineralplatten für Unterdecken", "correct": false, "error_code": "F2" }
       ],
@@ -1254,7 +1254,7 @@
       "criteria": [],
       "typical_errors": ["Standardplatte im Feuchtraum (F5)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-012-A1",
@@ -1282,8 +1282,8 @@
           "text": "Keine Baufeuchte / geringeres Schimmelrisiko",
           "points": 1,
           "required": false,
-          "keywords": ["feucht", "trocken", "schimmel"],
-          "synonyms": ["bringt kein Wasser ins Haus"],
+          "keywords": ["feucht", "schimmel", "nässe"],
+          "synonyms": ["kein Wasser", "trockener Einbau", "trocken eingebaut"],
           "misconception_codes": []
         },
         {
@@ -1292,7 +1292,7 @@
           "points": 1,
           "required": false,
           "keywords": ["schnell", "begehbar", "trocknungszeit"],
-          "synonyms": ["kein Warten auf Austrocknung"],
+          "synonyms": ["keine Wartezeit", "Trockenzeit", "sofort weiterarbeiten"],
           "misconception_codes": []
         },
         {
@@ -1309,14 +1309,14 @@
           "text": "Bessere Wärme-/Schalldämmung bzw. einfacher Einbau im Bestand",
           "points": 1,
           "required": false,
-          "keywords": ["wärme", "schall", "einbau", "bestand"],
-          "synonyms": ["geringe Eingriffe in die Bausubstanz"],
+          "keywords": ["wärme", "schall", "bausubstanz"],
+          "synonyms": ["einfacher Einbau", "bewohnt"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Nur 'geht schneller' ohne Bezug zur Bestandsdecke (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-012-A2",
@@ -1337,14 +1337,14 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "1. Untergrund prüfen: Tragfähigkeit der Holzbalkendecke kontrollieren; aufgeschüsselte, knarrende Dielen fest in die Deckenbalken verschrauben; Aufmaß und OK Fertigfußboden vom Meterriss anreißen. 2. Rieselschutz (z. B. dampfdurchlässiges Bitumen- oder Natronkraftpapier bzw. Wellpappe) auslegen und an den Rändern wannenartig hochziehen. 3. Ausgleichsschüttung (ca. 5 cm Trockenschüttung) einbringen und auf Abziehlehren eben abziehen, nicht mehr betreten; ggf. Abdeckplatten verlegen. 4. Randdämmstreifen an allen Wandanschlüssen und Durchdringungen umlaufend stellen (bis OK Estrichelement) — verhindert Schallbrücken. 5. Estrichelemente im Verband, dicht gestoßen verlegen, Beginn an der der Tür gegenüberliegenden Seite; Stufenfalz mit Estrichkleber verkleben. 6. Elemente im Falzbereich zusätzlich mit Schnellbauschrauben oder Klammern fixieren (Befestigungslänge so wählen, dass die Rückseite nicht durchstoßen wird); ausgequollenen Kleber nach ca. 1 Stunde abstoßen. 7. Beim Betreten der frischen Fläche Laufinseln verwenden; nach ca. 24 Stunden ist der Kleber ausgehärtet und die Fläche belegbar. 8. Qualitätssicherung: Ebenheit und Höhenlage prüfen, Fugen/Schraubköpfe verspachteln; Arbeitsschutz: PSA tragen, Staub minimieren, Knieschutz.",
+      "model_answer": "1. Untergrund prüfen: Tragfähigkeit der Holzbalkendecke kontrollieren; aufgeschüsselte, knarrende Dielen fest in die Deckenbalken verschrauben; Aufmaß und OK Fertigfußboden vom Meterriss anreißen. 2. Rieselschutz (z. B. dampfdurchlässiges Bitumen- oder Natronkraftpapier bzw. Wellpappe) auslegen und an den Rändern wannenartig hochziehen. 3. Ausgleichsschüttung (ca. 5 cm Trockenschüttung) einbringen und auf Abziehlehren eben abziehen, nicht mehr betreten; ggf. Abdeckplatten verlegen. 4. Randdämmstreifen an allen Wandanschlüssen und Durchdringungen umlaufend stellen (bis OK Estrichelement; je nach Hersteller auch schon vor der Schüttung) — verhindert Schallbrücken. 5. Estrichelemente im Verband, dicht gestoßen verlegen, Beginn an der der Tür gegenüberliegenden Seite; Stufenfalz mit Estrichkleber verkleben. 6. Elemente im Falzbereich zusätzlich mit Schnellbauschrauben oder Klammern fixieren (Befestigungslänge so wählen, dass die Rückseite nicht durchstoßen wird); ausgequollenen Kleber nach ca. 1 Stunde abstoßen. 7. Beim Betreten der frischen Fläche Laufinseln verwenden; nach ca. 24 Stunden ist der Kleber ausgehärtet und die Fläche belegbar. 8. Qualitätssicherung: Ebenheit und Höhenlage prüfen, Fugen/Schraubköpfe verspachteln; Arbeitsschutz: PSA tragen, Staub minimieren, Knieschutz.",
       "criteria": [
         {
           "id": "K1",
           "text": "Untergrundprüfung: Tragfähigkeit, lose Dielen verschrauben",
           "points": 1.5,
           "required": true,
-          "keywords": ["untergrund", "dielen", "verschraub", "tragfähig"],
+          "keywords": ["untergrund", "dielen", "tragfähig"],
           "synonyms": ["Dielung befestigen"],
           "misconception_codes": ["F5"]
         },
@@ -1353,8 +1353,8 @@
           "text": "Rieselschutz auslegen, seitlich hochziehen",
           "points": 1.5,
           "required": false,
-          "keywords": ["rieselschutz", "auslegen", "hochzieh"],
-          "synonyms": ["Papierlage gegen durchrieselnde Schüttung"],
+          "keywords": ["auslegen", "hochzieh", "hochgezogen"],
+          "synonyms": ["ausgelegt", "Kraftpapier", "Wellpappe", "überlappen"],
           "misconception_codes": ["F5"]
         },
         {
@@ -1362,8 +1362,8 @@
           "text": "Ausgleichsschüttung einbringen und eben abziehen",
           "points": 1.5,
           "required": false,
-          "keywords": ["schüttung", "abzieh", "ausgleich"],
-          "synonyms": ["Trockenschüttung nivellieren"],
+          "keywords": ["abzieh", "abgezogen"],
+          "synonyms": ["nivellier", "Schüttung einbringen", "Schüttung verteilen"],
           "misconception_codes": []
         },
         {
@@ -1371,8 +1371,8 @@
           "text": "Randdämmstreifen umlaufend stellen",
           "points": 1.5,
           "required": true,
-          "keywords": ["randdämmstreifen", "umlaufend", "randstreifen"],
-          "synonyms": ["Randstreifen an allen Wänden"],
+          "keywords": ["randdämmstreifen", "randstreifen"],
+          "synonyms": ["Randdämmung"],
           "misconception_codes": ["F16"]
         },
         {
@@ -1380,8 +1380,8 @@
           "text": "Elemente im Verband dicht verlegen, Stufenfalz verkleben",
           "points": 1.5,
           "required": false,
-          "keywords": ["verband", "falz", "verkleb", "verlegen"],
-          "synonyms": ["versetzt verlegen und kleben"],
+          "keywords": ["im verband", "verkleb"],
+          "synonyms": ["versetzt verlegen", "Kleber auftragen", "kleben"],
           "misconception_codes": []
         },
         {
@@ -1389,8 +1389,8 @@
           "text": "Im Falz verschrauben/klammern, Befestigungslänge beachten",
           "points": 1.5,
           "required": false,
-          "keywords": ["verschraub", "klammer", "fixier"],
-          "synonyms": ["Schnellbauschrauben im Falzbereich"],
+          "keywords": ["schnellbauschraube", "klammer", "fixier"],
+          "synonyms": ["verkleben und verschrauben", "Falz verschrauben", "Elemente verschrauben"],
           "misconception_codes": []
         },
         {
@@ -1398,8 +1398,8 @@
           "text": "Laufinseln verwenden, ca. 24 h Aushärtung beachten",
           "points": 0.5,
           "required": false,
-          "keywords": ["laufinsel", "24", "aushärt"],
-          "synonyms": ["frische Fläche schonen"],
+          "keywords": ["laufinsel", "24 stunden", "aushärt"],
+          "synonyms": ["24 h", "24h"],
           "misconception_codes": []
         },
         {
@@ -1407,14 +1407,14 @@
           "text": "Qualitätssicherung (Ebenheit/Höhe) und Arbeitsschutz (PSA)",
           "points": 0.5,
           "required": false,
-          "keywords": ["ebenheit", "psa", "kontroll"],
-          "synonyms": ["Endkontrolle und Schutzausrüstung"],
+          "keywords": ["ebenheit", "psa", "knieschutz"],
+          "synonyms": ["Endkontrolle", "Wasserwaage", "Schutzbrille", "Staubmaske"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Randdämmstreifen vergessen — Schallbrücken (F16)", "Falsche Reihenfolge: Schüttung nach den Elementen (F4)", "Rieselschutz weggelassen (F5)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-012-A3",
@@ -1528,7 +1528,7 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "a) E = Raumabschluss (Étanchéité): Das Bauteil verhindert den Feuerdurchgang. I = Wärmedämmung (Isolation): Der Temperaturanstieg auf der feuerabgewandten Seite bleibt begrenzt. 90 = Feuerwiderstandsdauer von 90 Minuten, in denen beide Kriterien erfüllt bleiben. b) 'Brandbeanspruchung von unten' bedeutet, dass das Feuer aus dem darunterliegenden Raum auf die Unterdecke einwirkt — die Unterdecke muss den Brand von der Rohdecke fernhalten. 'In Verbindung mit der Rohdecke' bedeutet, dass die Feuerwiderstandsklasse nur für das Gesamtsystem aus Unterdecke UND Rohdecke gilt; die Unterdecke allein ist keine selbstständige Brandschutzdecke (selbstständige Decken erfüllen ihre Anforderung ohne Bezug auf die Rohdecke). c) Bestandsprüfung: Tragfähigkeit der Holzbalken prüfen (Fäulnis-/Schädlingsbefall, Auflager), Achsabstände und Höhenlage/Ebenheit der Balkenlage kontrollieren (Achsabstand hier 80 cm), damit Abhänger und Lasten sicher verankert werden können.",
+      "model_answer": "a) E = Raumabschluss (Étanchéité): Das Bauteil verhindert den Feuerdurchgang. I = Wärmedämmung (Isolation): Der Temperaturanstieg auf der feuerabgewandten Seite bleibt begrenzt. 90 = Feuerwiderstandsdauer von 90 Minuten, in denen beide Kriterien erfüllt bleiben. b) 'Brandbeanspruchung von unten' bedeutet, dass das Feuer aus dem darunterliegenden Raum auf die Unterdecke einwirkt — die Unterdecke muss den Brand von der Rohdecke fernhalten. 'In Verbindung mit der Rohdecke' bedeutet, dass die Feuerwiderstandsklasse nur für das Gesamtsystem aus Unterdecke UND Rohdecke gilt; die Unterdecke allein ist keine selbstständige Brandschutzdecke (selbstständige Decken erfüllen ihre Anforderung ohne Bezug auf die Rohdecke). c) Bestandsprüfung: Tragfähigkeit der Holzbalken prüfen (Fäulnis-/Schädlingsbefall, Auflager), Achsabstände und Höhenlage/Ebenheit der Balkenlage kontrollieren, damit Abhänger und Lasten sicher verankert werden können.",
       "criteria": [
         {
           "id": "K1",
@@ -1536,7 +1536,7 @@
           "points": 1.5,
           "required": true,
           "keywords": ["raumabschluss", "feuerdurchgang"],
-          "synonyms": ["kein Durchtritt von Feuer und Rauch"],
+          "synonyms": ["kein Feuer durch", "Feuer und Rauch"],
           "misconception_codes": ["F1"]
         },
         {
@@ -1544,8 +1544,8 @@
           "text": "I = Wärmedämmung/Begrenzung des Temperaturanstiegs erklärt",
           "points": 1.5,
           "required": true,
-          "keywords": ["wärmedämmung", "temperaturanstieg", "isolation"],
-          "synonyms": ["Rückseite bleibt ausreichend kühl"],
+          "keywords": ["wärmedämmung", "temperatur", "isolation"],
+          "synonyms": ["Isolierung", "Rückseite bleibt"],
           "misconception_codes": ["F1"]
         },
         {
@@ -1553,8 +1553,8 @@
           "text": "90 = Feuerwiderstandsdauer in Minuten",
           "points": 1,
           "required": false,
-          "keywords": ["90", "minuten", "feuerwiderstandsdauer"],
-          "synonyms": ["anderthalb Stunden Widerstand"],
+          "keywords": ["minuten", "feuerwiderstandsdauer"],
+          "synonyms": ["90 min", "anderthalb Stunden"],
           "misconception_codes": []
         },
         {
@@ -1562,8 +1562,8 @@
           "text": "Brandbeanspruchung von unten: Feuer wirkt aus dem Raum unterhalb auf die Unterdecke",
           "points": 2,
           "required": false,
-          "keywords": ["unten", "raum", "beanspruch"],
-          "synonyms": ["Brand im darunterliegenden Geschoss"],
+          "keywords": ["darunter", "unterhalb"],
+          "synonyms": ["unteren Raum", "Raum unter", "Unterseite"],
           "misconception_codes": ["F3"]
         },
         {
@@ -1571,8 +1571,8 @@
           "text": "In Verbindung mit der Rohdecke: Klassifizierung gilt nur für das Gesamtsystem, nicht selbstständig",
           "points": 2,
           "required": true,
-          "keywords": ["verbindung", "rohdecke", "gesamt", "selbstständig"],
-          "synonyms": ["Unterdecke und Rohdecke wirken zusammen"],
+          "keywords": ["gesamtsystem", "selbstständig"],
+          "synonyms": ["zusammen", "gemeinsam", "selbständig", "nicht allein"],
           "misconception_codes": ["F2"]
         },
         {
@@ -1580,14 +1580,14 @@
           "text": "Bestandsprüfung: Tragfähigkeit/Zustand der Balken, Achsabstand/Ebenheit",
           "points": 2,
           "required": false,
-          "keywords": ["tragfähig", "balken", "achsabstand", "fäulnis"],
-          "synonyms": ["Holz auf Schäden untersuchen"],
+          "keywords": ["tragfähig", "achsabst", "fäulnis", "ebenheit"],
+          "synonyms": ["Schädling", "morsch", "Holzwurm", "Zustand der"],
           "misconception_codes": ["F5"]
         }
       ],
       "typical_errors": ["EI mit F-Klassen verwechselt oder Buchstaben nicht erklärt (F1)", "'In Verbindung mit der Rohdecke' als selbstständige Decke gedeutet (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SAN-014-A1",
@@ -1643,26 +1643,26 @@
       "criteria": [
         {
           "id": "K1",
-          "text": "LBO = Landesgesetz (von den Bundesländern erlassen), regelt Planung/Brandschutz und Anforderungen auch beim Ändern/Instandhalten",
+          "text": "LBO ist ein Landesgesetz, erlassen von den Parlamenten der Bundesländer",
           "points": 1.5,
           "required": true,
-          "keywords": ["landesbauordnung", "bundesland", "landesgesetz", "planung"],
-          "synonyms": ["Bauordnung des jeweiligen Bundeslands"],
+          "keywords": ["landesgesetz", "bundesland", "bundesländer"],
+          "synonyms": ["Landtag", "Landesparlament", "jedes Land", "die Länder"],
           "misconception_codes": ["F1"]
         },
         {
           "id": "K2",
-          "text": "Ausführung nach DIN/anerkannten Regeln der Technik",
+          "text": "Rolle beim Umbau: regelt Planung und Anforderungen (v. a. Brandschutz, Sicherheit) auch beim Ändern bestehender Gebäude",
           "points": 1.5,
           "required": false,
-          "keywords": ["din", "regeln der technik", "ausführung"],
-          "synonyms": ["Normen regeln die Umsetzung"],
+          "keywords": ["geändert", "gefährdet", "brandausbreitung", "planen"],
+          "synonyms": ["Brandschutz", "Planung", "Sicherheit", "Genehmigung", "Baugenehmigung"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["LBO für ein Bundesgesetz gehalten (F1)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     }
   ]
 }

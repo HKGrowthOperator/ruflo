@@ -16,7 +16,7 @@
       "prompt": "Woran erkennen Sie ein Walmdach im Unterschied zum Satteldach?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Die Giebelseiten sind als geneigte Dachflächen ausgebildet, die Firstlinie ist kürzer als die Trauflinie.", "correct": true, "explanation": "Das Walmdach hat eine umlaufende Traufe und eine kürzere First; die dreieckigen Flächen sind die Walmflächen." },
+        { "id": "a", "text": "Die Giebelseiten sind als geneigte Dachflächen ausgebildet, die Firstlinie ist kürzer als die Trauflinie.", "correct": true, "explanation": "Das Walmdach hat eine umlaufende Traufe und einen kürzeren First; die dreieckigen Flächen sind die Walmflächen." },
         { "id": "b", "text": "Es besitzt kleine Walmflächen und zusätzlich senkrechte Giebelwände zur Belichtung.", "correct": false, "error_code": "F2", "explanation": "Das beschreibt das Krüppelwalmdach." },
         { "id": "c", "text": "Es besteht aus einem flacheren Oberdach und einem steileren Unterdach.", "correct": false, "error_code": "F2", "explanation": "Das beschreibt das Mansarddach (gebrochenes Dach)." },
         { "id": "d", "text": "Die Dachfläche ist nur in eine Richtung geneigt.", "correct": false, "error_code": "F2", "explanation": "Das beschreibt das Pultdach." },
@@ -29,7 +29,7 @@
       "criteria": [],
       "typical_errors": ["Walmdach mit Krüppelwalmdach verwechselt (F2)", "Firstlinie und Trauflinie vertauscht (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-001-A2",
@@ -57,8 +57,8 @@
           "text": "Kleinere Walmflächen als beim Walmdach genannt",
           "points": 1.5,
           "required": true,
-          "keywords": ["klein", "walmfläch", "kürzer"],
-          "synonyms": ["die Walme sind nur angedeutet"],
+          "keywords": ["kleiner", "walmfläch", "kürzer", "verkürzt"],
+          "synonyms": ["Walme nur angedeutet", "nur oben abgewalmt"],
           "misconception_codes": ["F2"]
         },
         {
@@ -66,14 +66,14 @@
           "text": "Senkrechte Giebelwände mit Nutzen (Belichtung/Stellfläche) genannt",
           "points": 1.5,
           "required": true,
-          "keywords": ["giebel", "senkrecht", "belicht", "stellfläch"],
-          "synonyms": ["Fenster im Giebel möglich", "Platz für hohe Möbel"],
+          "keywords": ["belicht", "stellfläch", "fenster", "möbel"],
+          "synonyms": ["mehr Licht", "mehr Platz im Dachraum", "Tageslicht"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Nur 'kleineres Walmdach' ohne Giebelwände (F10)", "Verwechslung mit Mansarddach (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-001-A3",
@@ -202,7 +202,7 @@
       "time_seconds": 300,
       "points": 6,
       "prompt": "Benennen Sie die Bauteile (1) bis (6) des dargestellten Pfettendachs mit den fachlich richtigen Begriffen.",
-      "context": "Beschriebener Vertikalschnitt durch ein einfach stehendes Pfettendach: (1) waagerechter Längsträger im Firstpunkt, auf dem die geneigten Hölzer aufliegen; (2) senkrechtes Holz, das den Träger (1) unterstützt; (3) waagerechter Längsträger, der vollflächig auf der Geschossdecke aufliegt und mit Schwerlastankern verankert ist; (4) geneigtes Tragglied von der Traufe zum First; (5) schräges Holz in Gebäudelängsrichtung zwischen Pfosten und Pfette; (6) waagerechtes Holz unterhalb der Mittelpfette auf Raumhöhe, das ein Durchbiegen der Sparren verhindert.",
+      "context": "Beschriebener Vertikalschnitt durch ein Pfettendach: (1) waagerechter Längsträger im Firstpunkt, auf dem die geneigten Hölzer aufliegen; (2) senkrechtes Holz, das den Träger (1) unterstützt; (3) waagerechter Längsträger, der vollflächig auf der Geschossdecke aufliegt und mit Schwerlastankern verankert ist; (4) geneigtes Tragglied von der Traufe zum First; (5) schräges Holz in Gebäudelängsrichtung zwischen dem senkrechten Holz und dem Längsträger; (6) waagerechtes Holz quer zum First, etwa auf Raumhöhe unterhalb des mittleren Längsträgers, das ein Durchbiegen der Hölzer (4) verhindert.",
       "choices": [],
       "number_answer": null,
       "ordering_solution": null,
@@ -224,7 +224,7 @@
           "points": 1,
           "required": false,
           "keywords": ["pfosten"],
-          "synonyms": ["Stiel"],
+          "synonyms": ["Stiel", "Stütze"],
           "misconception_codes": []
         },
         {
@@ -250,8 +250,8 @@
           "text": "Kopfband benannt",
           "points": 1,
           "required": false,
-          "keywords": ["kopfband"],
-          "synonyms": ["Strebe"],
+          "keywords": ["kopfband", "kopfbänder"],
+          "synonyms": ["Kopfstrebe", "Bug"],
           "misconception_codes": ["F2"]
         },
         {
@@ -266,7 +266,7 @@
       ],
       "typical_errors": ["Pfette und Sparren verwechselt (F2)", "Zange als Kehlbalken bezeichnet (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-003-A2",
@@ -284,7 +284,7 @@
       "prompt": "Welche Aufgabe haben Zangen beim Pfettendach?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Sie verhindern ein Durchbiegen der Sparren und sichern die Lage der verbundenen Bauteile.", "correct": true, "explanation": "Zangen verlaufen meist auf Raumhöhe unterhalb der Mittelpfette; bei ausreichendem Querschnitt können sie für die Deckenkonstruktion genutzt werden." },
+        { "id": "a", "text": "Sie verhindern ein Durchbiegen der Sparren und sichern deren Lage.", "correct": true, "explanation": "Zangen verlaufen meist auf Raumhöhe unterhalb der Mittelpfette; bei ausreichendem Querschnitt können sie für die Deckenkonstruktion genutzt werden." },
         { "id": "b", "text": "Sie tragen die gesamte Dachlast zum First ab.", "correct": false, "error_code": "F3" },
         { "id": "c", "text": "Sie stellen die Winddichtheit der Dachfläche her.", "correct": false, "error_code": "F2" },
         { "id": "d", "text": "Sie ersetzen die Fußpfette auf der Geschossdecke.", "correct": false, "error_code": "F2" },
@@ -297,7 +297,7 @@
       "criteria": [],
       "typical_errors": ["Zange mit Knagge oder Kehlbalken verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-003-A3",
@@ -325,8 +325,8 @@
           "text": "Sparren liegen einzeln auf Pfetten auf und können herausgenommen werden",
           "points": 2,
           "required": true,
-          "keywords": ["sparren", "pfette", "einzeln", "herausnehm"],
-          "synonyms": ["Lasten werden über die Pfetten verteilt", "Sparren können entfernt werden"],
+          "keywords": ["einzeln", "herausnehm", "herausgenommen", "entfern"],
+          "synonyms": ["Lasten werden über die Pfetten verteilt", "rausnehm", "Pfetten tragen die Last", "ausgewechselt"],
           "misconception_codes": ["F3"]
         },
         {
@@ -334,8 +334,8 @@
           "text": "Nachteil: Pfosten stehen im Wohnraum",
           "points": 1.5,
           "required": false,
-          "keywords": ["pfosten", "wohnraum", "raum"],
-          "synonyms": ["Stützen mitten im Dachraum"],
+          "keywords": ["pfosten", "wohnraum", "stützen"],
+          "synonyms": ["im Raum stehen", "stehen im Weg"],
           "misconception_codes": []
         },
         {
@@ -343,14 +343,14 @@
           "text": "Höherer Materialbedarf als Sparren-/Kehlbalkendach",
           "points": 0.5,
           "required": false,
-          "keywords": ["material", "mehr"],
-          "synonyms": ["zusätzliche Pfetten nötig"],
+          "keywords": ["materialbedarf", "materialverbrauch", "mehr holz"],
+          "synonyms": ["mehr Material", "zusätzliche Pfetten nötig"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Begründung ohne Bezug zum Lastabtrag über Pfetten (F3)", "Nachteil vergessen (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-004-A1",
@@ -385,25 +385,25 @@
         {
           "id": "K2",
           "text": "Windrispen als Stahlbänder auf der Sparrenaußenseite beschrieben",
-          "points": 1,
+          "points": 0.5,
           "required": false,
-          "keywords": ["stahlband", "außenseite", "genagelt", "schräg"],
-          "synonyms": ["gelochte Bänder außen aufgenagelt"],
+          "keywords": ["stahlband", "stahlbänd", "außenseite", "genagelt", "schräg"],
+          "synonyms": ["Lochband", "gelochte Bänder"],
           "misconception_codes": []
         },
         {
           "id": "K3",
           "text": "Queraussteifung über das Dreieck aus Sparrenpaar und Deckenbalken erklärt",
-          "points": 0.5,
+          "points": 1,
           "required": false,
-          "keywords": ["dreieck", "deckenbalken", "quer"],
-          "synonyms": ["unverschiebliches Dreieck"],
+          "keywords": ["dreieck", "deckenbalken", "sparrenpaar"],
+          "synonyms": ["Verbindung mit der Geschossdecke", "gegenüberliegende Sparren"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Aussteifung über Kopfbänder genannt — die gibt es nur beim Pfettendach (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-004-A2",
@@ -421,7 +421,7 @@
       "prompt": "Warum ist der nachträgliche Einbau großer Dachfenster oder Gauben beim Sparrendach nur mit sehr hohem Aufwand möglich?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Weil sich die gegenüberliegenden Sparren gegenseitig abstützen und die Lasten von den Nachbarsparren mit übernommen werden müssen.", "correct": true },
+        { "id": "a", "text": "Weil sich die Sparren paarweise abstützen und Nachbarsparren die Last mittragen müssen.", "correct": true },
         { "id": "b", "text": "Weil die Pfosten unter den Pfetten im Weg stehen.", "correct": false, "error_code": "F2", "explanation": "Das Sparrendach besitzt keine Pfosten — das ist ein Merkmal des Pfettendachs." },
         { "id": "c", "text": "Weil dafür die Firstpfette entfernt werden müsste.", "correct": false, "error_code": "F2" },
         { "id": "d", "text": "Weil das Widerlager aus Stahlbeton die Fensterlasten trägt.", "correct": false, "error_code": "F3" },
@@ -434,7 +434,7 @@
       "criteria": [],
       "typical_errors": ["Tragprinzip von Sparren- und Pfettendach verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-005-A1",
@@ -462,8 +462,8 @@
           "text": "Lage: waagerecht zwischen den Sparren, etwa auf Geschossdecken-/Raumhöhe",
           "points": 1,
           "required": false,
-          "keywords": ["waagerecht", "zwischen", "sparren", "raumhöhe"],
-          "synonyms": ["horizontal eingebaut"],
+          "keywords": ["waagerecht", "horizontal", "raumhöhe"],
+          "synonyms": ["zwischen die Sparren", "zwischen den Sparren", "waagrecht"],
           "misconception_codes": []
         },
         {
@@ -496,7 +496,7 @@
       ],
       "typical_errors": ["Kehlbalken mit Zange des Pfettendachs verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-005-A2",
@@ -514,10 +514,10 @@
       "prompt": "Wie werden die Kehlbalken an die Sparren angeschlossen?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Beidseitig mit Brettlaschen, die aufgenagelt werden, bzw. mit Nägeln oder Bolzen.", "correct": true },
+        { "id": "a", "text": "Beidseitig mit Nägeln, Bolzen oder Brettlaschen.", "correct": true },
         { "id": "b", "text": "Mit Schwerlastankern in der Geschossdecke.", "correct": false, "error_code": "F2", "explanation": "So wird die Fußpfette des Pfettendachs verankert." },
         { "id": "c", "text": "Ausschließlich durch Verleimen.", "correct": false, "error_code": "F12" },
-        { "id": "d", "text": "Mit Noniusabhängern.", "correct": false, "error_code": "F2" },
+        { "id": "d", "text": "Mit Noniusabhängern an der Sparrenunterseite.", "correct": false, "error_code": "F2" },
         { "id": "e", "text": "Mit CD-Profilverbindern.", "correct": false, "error_code": "F2" }
       ],
       "number_answer": null,
@@ -527,7 +527,7 @@
       "criteria": [],
       "typical_errors": ["Holzverbindung mit Trockenbau-Befestigungsmitteln verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-006-A1",
@@ -555,8 +555,8 @@
           "text": "Holzbalkendecke: geringes Eigengewicht, typisch im Bestand",
           "points": 1,
           "required": false,
-          "keywords": ["holzbalken", "leicht", "gewicht", "bestand"],
-          "synonyms": ["ältere Gebäude"],
+          "keywords": ["leicht", "geringes eigengewicht", "geringes gewicht", "im bestand"],
+          "synonyms": ["Altbau", "ältere Gebäude"],
           "misconception_codes": []
         },
         {
@@ -564,8 +564,8 @@
           "text": "Holzbalkendecke: höhere Anforderungen an Schallschutz und Schwingungsverhalten",
           "points": 1.5,
           "required": true,
-          "keywords": ["schall", "schwing"],
-          "synonyms": ["schwingt stärker", "schlechterer Schallschutz"],
+          "keywords": ["schwing", "höhere anforderungen"],
+          "synonyms": ["schlechterer Schallschutz", "schlechter Schallschutz", "hellhörig"],
           "misconception_codes": ["F3"]
         },
         {
@@ -573,14 +573,14 @@
           "text": "Stahlbetondecke: massiv, tragfähig, steif, bessere Voraussetzungen für Schall-/Brandschutz",
           "points": 1.5,
           "required": false,
-          "keywords": ["massiv", "tragfähig", "steif", "brandschutz"],
-          "synonyms": ["Beton mit Bewehrung, sehr belastbar"],
+          "keywords": ["massiv", "sehr tragfähig", "steif", "bessere voraussetzung"],
+          "synonyms": ["sehr belastbar", "besserer Schallschutz", "besserer Brandschutz", "hohes Gewicht"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Nur Materialien genannt, keine Auswirkung auf den Ausbau (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-006-A2",
@@ -598,7 +598,7 @@
       "prompt": "Welche Aussage über die Holzbalkendecke als Rohdecke ist richtig?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Sie hat ein geringes Eigengewicht, stellt aber höhere Anforderungen an Schallschutz und Schwingungsverhalten im Ausbau.", "correct": true },
+        { "id": "a", "text": "Sie ist leicht, erfordert aber mehr Aufwand bei Schallschutz und Schwingungen.", "correct": true },
         { "id": "b", "text": "Sie ist eine massive, flächige Konstruktion mit eingelegter Bewehrung.", "correct": false, "error_code": "F2", "explanation": "Das beschreibt die Stahlbetondecke." },
         { "id": "c", "text": "Sie bietet grundsätzlich besseren Brandschutz als eine Stahlbetondecke.", "correct": false, "error_code": "F3" },
         { "id": "d", "text": "Sie darf nicht mit Fertigteilestrich belegt werden.", "correct": false, "error_code": "F6" }
@@ -610,7 +610,7 @@
       "criteria": [],
       "typical_errors": ["Eigenschaften von Holzbalken- und Stahlbetondecke vertauscht (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-007-A1",
@@ -631,15 +631,15 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Wärmedämmung über den Sparren (Übersparrendämmung/Warmdach): Dämmebene oberhalb der Sparren; sinnvoll, wenn die Sparren sichtbar bleiben sollen; wegen des hohen Dachaufbaus meist unwirtschaftlich, Einsatz bei Neubauten oder Sanierungen mit erneuerter Dachdeckung. Wärmedämmung im Sparrenzwischenraum (Zwischensparrendämmung): konventioneller Aufbau mit geringster Konstruktionshöhe; der Sparrenanteil (ca. 15 %) muss als Wärmebrücke berücksichtigt werden; als belüftetes Kaltdach oder unbelüftetes Warmdach (Vollsparrendämmung) möglich. Wärmedämmung unter den Sparren (Untersparrendämmung): raumseitige Zusatzdämmung, wegen des Raumverlusts meist nur in Kombination mit der Zwischensparrendämmung — bei nachträglichen Ausbauten mit geringer Sparrenhöhe aber oft unverzichtbar.",
+      "model_answer": "Aufsparrendämmung (Übersparrendämmung): Dämmebene oberhalb der Sparren; sinnvoll, wenn die Sparren sichtbar bleiben sollen; wegen des hohen Dachaufbaus aufwendig, Einsatz vor allem bei Neubauten oder Sanierungen mit erneuerter Dachdeckung. Zwischensparrendämmung: Dämmung im Gefach zwischen den Sparren; konventioneller Aufbau mit geringster Konstruktionshöhe; der Sparrenanteil (ca. 15 %) muss als Wärmebrücke berücksichtigt werden; als belüftetes Kaltdach oder unbelüftetes Warmdach (Vollsparrendämmung) möglich. Untersparrendämmung: raumseitige Zusatzdämmung unter den Sparren, wegen des Raumverlusts meist nur in Kombination mit der Zwischensparrendämmung — bei nachträglichen Ausbauten mit geringer Sparrenhöhe aber oft unverzichtbar.",
       "criteria": [
         {
           "id": "K1",
           "text": "Zwischensparrendämmung: im Gefach zwischen den Sparren",
           "points": 1,
           "required": true,
-          "keywords": ["zwischen", "sparren", "gefach"],
-          "synonyms": ["im Sparrenfeld"],
+          "keywords": ["zwischen den sparren", "gefach", "sparrenzwischenraum", "sparrenfeld"],
+          "synonyms": ["zwischen die Sparren", "zwischen Sparren"],
           "misconception_codes": ["F2"]
         },
         {
@@ -647,8 +647,8 @@
           "text": "Untersparrendämmung: raumseitig unterhalb der Sparren",
           "points": 1,
           "required": false,
-          "keywords": ["unter", "raumseit", "innen"],
-          "synonyms": ["zusätzliche Lage von innen"],
+          "keywords": ["unter den sparren", "unterhalb", "raumseit", "innenseite"],
+          "synonyms": ["von innen", "unter die Sparren"],
           "misconception_codes": []
         },
         {
@@ -656,14 +656,14 @@
           "text": "Aufsparrendämmung: oberhalb der Sparren, von außen",
           "points": 1,
           "required": false,
-          "keywords": ["auf", "oberhalb", "außen"],
-          "synonyms": ["über den Sparren"],
+          "keywords": ["über den sparren", "oberhalb", "auf den sparren", "außenseite"],
+          "synonyms": ["von außen", "auf die Sparren", "über die Sparren"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Unter- und Aufsparrendämmung vertauscht (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-007-A2",
@@ -681,7 +681,7 @@
       "prompt": "Wie schneiden Sie Mineralwolle-Dämmung für das Sparrengefach zu?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Ca. 1 cm breiter als der lichte Sparrenabstand, damit sie klemmt und keine Hohlräume entstehen.", "correct": true },
+        { "id": "a", "text": "Ca. 1 cm breiter als das lichte Maß, damit sie lückenlos klemmt.", "correct": true },
         { "id": "b", "text": "Genau auf das lichte Maß, damit sie nicht gestaucht wird.", "correct": false, "error_code": "F4" },
         { "id": "c", "text": "Deutlich schmaler, damit eine Hinterlüftung der Dämmung entsteht.", "correct": false, "error_code": "F3", "explanation": "Ein Durchströmen bzw. Hinterlüften der Dämmung soll gerade verhindert werden." },
         { "id": "d", "text": "Doppelt so breit und zusammengefaltet.", "correct": false, "error_code": "F12" }
@@ -693,7 +693,7 @@
       "criteria": [],
       "typical_errors": ["Dämmung auf exaktes Maß geschnitten — Fugen und Hohlräume (F4)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-008-A1",
@@ -824,8 +824,8 @@
           "text": "Eindringen von Außenluft ins Gebäudeinnere verhindert",
           "points": 1,
           "required": false,
-          "keywords": ["außenluft", "eindring", "luft"],
-          "synonyms": ["kalte Luft bleibt draußen"],
+          "keywords": ["außenluft", "luft von außen", "ins gebäudeinnere", "zugluft"],
+          "synonyms": ["kalte Luft", "Luft eindringt", "Luft ins Gebäude"],
           "misconception_codes": []
         },
         {
@@ -849,7 +849,7 @@
       ],
       "typical_errors": ["Winddichtung mit Luftdichtung (innen) verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-009-A2",
@@ -869,7 +869,7 @@
       "choices": [
         { "id": "a", "text": "Blower-Door-Test", "correct": true },
         { "id": "b", "text": "Einheitstemperaturzeitkurve (ETK)", "correct": false, "error_code": "F2" },
-        { "id": "c", "text": "U/A-Wert-Bestimmung", "correct": false, "error_code": "F2" },
+        { "id": "c", "text": "U-Wert-Berechnung", "correct": false, "error_code": "F2" },
         { "id": "d", "text": "Schallpegelmessung", "correct": false, "error_code": "F12" }
       ],
       "number_answer": null,
@@ -879,7 +879,7 @@
       "criteria": [],
       "typical_errors": ["Begriff unbekannt (F1)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-009-A3",
@@ -907,8 +907,8 @@
           "text": "Konvektion: warme feuchte Raumluft strömt durch Leckagen in die Konstruktion",
           "points": 1.5,
           "required": true,
-          "keywords": ["warmluft", "konvektion", "durchström", "leckage"],
-          "synonyms": ["Raumluft dringt in den Aufbau ein"],
+          "keywords": ["warmluft", "konvektion", "durchström", "raumluft"],
+          "synonyms": ["feuchte Luft", "warme Luft", "Luft strömt"],
           "misconception_codes": ["F3"]
         },
         {
@@ -934,8 +934,8 @@
           "text": "Maßnahme: Anschlüsse luftdicht verkleben, Durchdringungen abdichten bzw. Installationsebene",
           "points": 1.5,
           "required": false,
-          "keywords": ["verkleb", "abdicht", "installationsebene", "luftdicht"],
-          "synonyms": ["Leckagen schließen"],
+          "keywords": ["verkleben", "abdichten", "abgedichtet", "installationsebene"],
+          "synonyms": ["luftdicht anschließen", "Klebeband", "Manschette", "Leckagen schließen"],
           "misconception_codes": []
         },
         {
@@ -943,14 +943,14 @@
           "text": "Kontrolle: Sichtprüfung/Blower-Door-Test",
           "points": 0.5,
           "required": false,
-          "keywords": ["blower", "kontroll", "prüf"],
-          "synonyms": ["Luftdichtheitsmessung"],
+          "keywords": ["blower", "sichtprüf", "luftdichtheitsmess"],
+          "synonyms": ["Differenzdruck", "Dichtheitsprüfung"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Nur 'es wird kalt' als Folge genannt (F10)", "Tauwasserausfall im Bauteil nicht erkannt (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-010-A1",
@@ -968,20 +968,20 @@
       "prompt": "Was unterscheidet eine Dampfsperre von einer Dampfbremse?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Die Dampfsperre ist praktisch diffusionsdicht (sd-Wert > 1500 m, z. B. Aluminiumfolie), die Dampfbremse schränkt die Wasserdampfdiffusion nur ein.", "correct": true },
+        { "id": "a", "text": "Die Dampfsperre ist praktisch diffusionsdicht, die Dampfbremse bremst die Diffusion nur.", "correct": true, "explanation": "Dampfsperren haben einen sd-Wert ≥ 1500 m (z. B. Aluminiumfolie), Dampfbremsen schränken die Wasserdampfdiffusion nur ein." },
         { "id": "b", "text": "Die Dampfsperre liegt außen, die Dampfbremse innen.", "correct": false, "error_code": "F2", "explanation": "Beide liegen als luftdichte Schichten auf der Innenseite." },
         { "id": "c", "text": "Die Dampfbremse ist diffusionsdichter als die Dampfsperre.", "correct": false, "error_code": "F2" },
-        { "id": "d", "text": "Es gibt keinen Unterschied, die Begriffe sind gleichbedeutend.", "correct": false, "error_code": "F1" },
+        { "id": "d", "text": "Es gibt keinen Unterschied, beide Begriffe bezeichnen dieselbe diffusionsoffene Folie.", "correct": false, "error_code": "F1" },
         { "id": "e", "text": "Die Dampfsperre ist eine diffusionsoffene Unterspannbahn.", "correct": false, "error_code": "F2" }
       ],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Dampfsperren sind praktisch diffusionsdichte Schichten (sd-Wert > 1500 m), z. B. Aluminiumfolien. Dampfbremsen (Folien oder Pappen) schränken das Diffundieren von Wasserdampf in die Wärmedämmung nur ein. Beide liegen als luftdichte Schichten auf der Innenseite der Konstruktion.",
+      "model_answer": "Dampfsperren sind praktisch diffusionsdichte Schichten (sd-Wert ≥ 1500 m), z. B. Aluminiumfolien. Dampfbremsen (Folien oder Pappen) schränken das Diffundieren von Wasserdampf in die Wärmedämmung nur ein. Beide liegen als luftdichte Schichten auf der Innenseite der Konstruktion.",
       "criteria": [],
       "typical_errors": ["Dampfsperre mit Unterspannbahn verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-010-A2",
@@ -1009,8 +1009,8 @@
           "text": "Diffusionsverhalten ändert sich mit Feuchte/Temperatur (feuchtevariabel)",
           "points": 1,
           "required": false,
-          "keywords": ["feuchtevariab", "veränder", "adaptiv", "sd"],
-          "synonyms": ["passt ihren Widerstand an"],
+          "keywords": ["feuchtevariab", "veränder", "ändert", "variabel"],
+          "synonyms": ["passt sich", "passt ihren"],
           "misconception_codes": []
         },
         {
@@ -1018,8 +1018,8 @@
           "text": "Winter: hoher Diffusionswiderstand, bremst Feuchteeintrag aus dem Wohnraum",
           "points": 1.5,
           "required": true,
-          "keywords": ["winter", "brems", "widerstand", "hoch"],
-          "synonyms": ["sperrt im Winter"],
+          "keywords": ["hoher dampfdiffusion", "hoher diffusion", "hoher widerstand", "bremst"],
+          "synonyms": ["sperrt", "hoher sd-Wert", "ist dichter", "im Winter dicht"],
           "misconception_codes": ["F3"]
         },
         {
@@ -1027,14 +1027,14 @@
           "text": "Sommer: wird dampfdurchlässig, Rücktrocknung der Konstruktion nach innen",
           "points": 1.5,
           "required": true,
-          "keywords": ["sommer", "durchlässig", "trockn", "innen"],
-          "synonyms": ["lässt die Konstruktion nach innen austrocknen"],
+          "keywords": ["durchlässig", "trockn"],
+          "synonyms": ["diffusionsoffen", "öffnet sich", "Widerstand sinkt"],
           "misconception_codes": ["F3"]
         }
       ],
       "typical_errors": ["Nur 'ist eine bessere Folie' ohne Winter/Sommer-Funktion (F11)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-011-A1",
@@ -1062,8 +1062,8 @@
           "text": "Begründung: Installationen (Steckdosen, Dosen, Kabel) würden die luftdichte Ebene durchstoßen",
           "points": 1.5,
           "required": true,
-          "keywords": ["durchstoß", "steckdose", "installation", "leckage"],
-          "synonyms": ["Elektroinstallation verletzt die Dampfbremse"],
+          "keywords": ["durchstoß", "steckdose", "kabel", "leitung"],
+          "synonyms": ["durchbohr", "beschädig", "verletzt die", "durchdring"],
           "misconception_codes": ["F3"]
         },
         {
@@ -1071,8 +1071,8 @@
           "text": "Herstellung: Abstandshalter (Latten/Winkel) auf der Dampfbremse, darauf die Innenbeplankung",
           "points": 1.5,
           "required": false,
-          "keywords": ["latte", "abstandshalter", "beplankung"],
-          "synonyms": ["Konterlattung raumseitig"],
+          "keywords": ["abstandshalter", "lattung", "holzlatt", "beplankung"],
+          "synonyms": ["Konterlatten", "Traglatten", "Hohlraum"],
           "misconception_codes": []
         },
         {
@@ -1080,14 +1080,14 @@
           "text": "Nutzen: Dampfbremse bleibt unverletzt, Luftdichtheit bleibt erhalten",
           "points": 1,
           "required": false,
-          "keywords": ["luftdicht", "unverletzt", "erhalten"],
-          "synonyms": ["die Folie bleibt dicht"],
+          "keywords": ["luftdicht", "unverletzt", "ohne die dampfbremse zu"],
+          "synonyms": ["bleibt dicht", "bleibt erhalten", "nicht beschädigt"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Installationsebene nur als 'Platz für Kabel' ohne Bezug zur Luftdichtheit (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-011-A2",
@@ -1105,7 +1105,7 @@
       "prompt": "Wie wird die Installationsebene beim Dachgeschossausbau hergestellt?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Raumseitig werden auf die Dampfbremse Abstandshalter (Latten, Winkel) montiert; erst darauf wird die Innenbeplankung aufgebracht.", "correct": true },
+        { "id": "a", "text": "Auf die Dampfbremse kommen raumseitig Latten, darauf die Innenbeplankung.", "correct": true },
         { "id": "b", "text": "Die Dampfbremse wird zwischen zwei Beplankungslagen eingelegt.", "correct": false, "error_code": "F2" },
         { "id": "c", "text": "In die Dämmung werden Schlitze für die Leitungen geschnitten.", "correct": false, "error_code": "F16" },
         { "id": "d", "text": "Die Leitungen werden durch die Dampfbremse gebohrt und die Löcher offen gelassen.", "correct": false, "error_code": "F16" }
@@ -1117,7 +1117,7 @@
       "criteria": [],
       "typical_errors": ["Durchdringung der Dampfbremse als zulässig angenommen (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-012-A1",
@@ -1138,15 +1138,15 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "1. Bauteil (A) ist die Abseitenwand (Drempel-/Abseitenbereich). 2. Aufbau: Ständerwerk (Metallprofile oder Holz), Gefachdämmung aus Mineralwolle, Dampfbremse als luftdichte Schicht auf der Raumseite, Beplankung aus Gipsplatten. 3. Anschlüsse: Die Dampfbremse der Abseitenwand muss luftdicht und lückenlos an die Luftdichtheitsebene der Dachschräge und an den Fußboden angeschlossen (verklebt) werden, damit keine warme, feuchte Raumluft in den kalten Abseitenraum strömt und dort kondensiert. Anschlussprofile mit Dichtungsband ausführen.",
+      "model_answer": "1. Bauteil (A) ist die Abseitenwand. (Nicht verwechseln mit dem Kniestock/Drempel: Das ist die über die Decke hochgeführte Außenwand an der Traufe.) 2. Aufbau: Ständerwerk (Metallprofile oder Holz), Gefachdämmung aus Mineralwolle, Dampfbremse als luftdichte Schicht auf der Raumseite, Beplankung aus Gipsplatten. 3. Anschlüsse: Die Dampfbremse der Abseitenwand muss luftdicht und lückenlos an die Luftdichtheitsebene der Dachschräge und an den Fußboden angeschlossen (verklebt) werden, damit keine warme, feuchte Raumluft in den kalten Abseitenraum strömt und dort kondensiert. Anschlussprofile mit Dichtungsband ausführen.",
       "criteria": [
         {
           "id": "K1",
           "text": "Abseitenwand benannt",
           "points": 1,
           "required": true,
-          "keywords": ["abseitenwand", "abseite", "drempel"],
-          "synonyms": ["Drempelwand"],
+          "keywords": ["abseitenwand", "abseite"],
+          "synonyms": ["Abseitwand"],
           "misconception_codes": ["F1"]
         },
         {
@@ -1172,8 +1172,8 @@
           "text": "Luftdichter Anschluss der Dampfbremse an Dachschräge und Fußboden",
           "points": 2,
           "required": true,
-          "keywords": ["luftdicht", "anschluss", "verkleb", "dampfbrems"],
-          "synonyms": ["lückenlose luftdichte Ebene"],
+          "keywords": ["luftdicht", "verkleb", "lückenlos"],
+          "synonyms": ["dicht anschließen", "dicht angeschlossen", "abkleben"],
           "misconception_codes": ["F16"]
         },
         {
@@ -1186,9 +1186,9 @@
           "misconception_codes": ["F3"]
         }
       ],
-      "typical_errors": ["Abseitenwand als Kniestock (Mauerwerk) bezeichnet (F2)", "Luftdichter Anschluss vergessen (F5)"],
+      "typical_errors": ["Abseitenwand mit Kniestock/Drempel (hochgeführte Außenwand) verwechselt (F2)", "Luftdichter Anschluss vergessen (F5)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-012-A2",
@@ -1216,8 +1216,8 @@
           "text": "Wärmeschutz mit Dämmung als Maßnahme",
           "points": 1,
           "required": false,
-          "keywords": ["wärmeschutz", "dämm"],
-          "synonyms": ["Mineralwolle gegen Wärmeverlust"],
+          "keywords": ["wärme", "gefachdämm"],
+          "synonyms": ["gegen Wärmeverlust"],
           "misconception_codes": []
         },
         {
@@ -1250,7 +1250,7 @@
       ],
       "typical_errors": ["Anforderungen genannt, Maßnahmen fehlen (F13)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-013-A1",
@@ -1266,20 +1266,20 @@
       "time_seconds": 600,
       "points": 8,
       "prompt": "Beschreiben Sie den Arbeitsablauf für die Herstellung einer Metallständer-Vorsatzschale an einer Giebelaußenwand im Dachgeschoss — von der Untergrundprüfung bis zum Verspachteln. Gehen Sie auch auf Qualitätssicherung und Arbeitsschutz ein.",
-      "context": "Im Dachgeschoss eines Bestandsgebäudes soll eine Giebelaußenwand zur Verbesserung von Wärme-, Schall- und Feuchteschutz eine Vorsatzschale (z. B. VCW 75/125 mit Mineralwolle) erhalten.",
+      "context": "Im Dachgeschoss eines Bestandsgebäudes soll eine Giebelaußenwand zur Verbesserung von Wärme-, Schall- und Feuchteschutz eine freistehende Vorsatzschale (V-CW 75/100, Beplankung 2 x 12,5 mm, mit Mineralwolle) erhalten.",
       "choices": [],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "1. Untergrund prüfen: Giebelwand auf Tragfähigkeit und Ebenheit kontrollieren, Unebenheiten ggf. ausgleichen. 2. UW-Profile mit Dichtungsband versehen und an Boden und Decke befestigen (Schallentkopplung beachten). 3. CW-Ständer lotrecht einstellen, Achsabstand gemäß Plattenmaß (z. B. 62,5 cm), Anschlüsse an angrenzende Bauteile mit Dichtband. 4. Mineralwolle passgenau einklemmen, Hohlräume vermeiden. 5. Dampfsperre (PE-Folie) luftdicht verlegen, Stöße verkleben, Anschlüsse an Bauteile luftdicht herstellen. 6. Gipsplatten doppelt beplanken, Schraubenabstände nach Norm, Plattenstöße versetzen. 7. Fugen mit Fugenspachtel und Bewehrungsstreifen verspachteln. Qualitätssicherung: Ebenheit nach DIN prüfen, Schraubenabstände kontrollieren, Luftdichtheit der Dampfsperre prüfen. Arbeitsschutz: PSA tragen (Helm, Handschuhe, Schutzbrille), Staubentwicklung minimieren, elektrische Geräte prüfen. Abschließend Baustelle reinigen und Materialreste entsorgen.",
+      "model_answer": "1. Untergrund prüfen: Giebelwand auf Tragfähigkeit und Ebenheit kontrollieren, Unebenheiten ggf. ausgleichen. 2. UW-Profile mit Dichtungsband versehen und an Boden und Decke befestigen (Schallentkopplung beachten). 3. CW-Ständer lotrecht einstellen, Achsabstand gemäß Plattenmaß (z. B. 62,5 cm), Anschlüsse an angrenzende Bauteile mit Dichtband. 4. Mineralwolle passgenau einklemmen, Hohlräume vermeiden. 5. Dampfsperre bzw. Dampfbremse (z. B. PE-Folie) luftdicht verlegen, Stöße verkleben, Anschlüsse an Bauteile luftdicht herstellen. 6. Gipsplatten doppelt beplanken, Schraubenabstände nach Norm, Plattenstöße versetzen. 7. Fugen mit Fugenspachtel und Bewehrungsstreifen verspachteln. Qualitätssicherung: Ebenheit nach DIN prüfen, Schraubenabstände kontrollieren, Luftdichtheit der Dampfsperre prüfen. Arbeitsschutz: PSA tragen (Helm, Handschuhe, Schutzbrille), Staubentwicklung minimieren, elektrische Geräte prüfen. Abschließend Baustelle reinigen und Materialreste entsorgen.",
       "criteria": [
         {
           "id": "K1",
           "text": "Untergrundprüfung (Tragfähigkeit, Ebenheit) als erster Schritt",
           "points": 1,
           "required": true,
-          "keywords": ["untergrund", "tragfähig", "ebenheit", "prüf"],
-          "synonyms": ["Wand vorher kontrollieren"],
+          "keywords": ["tragfähig", "untergrund prüf", "untergrund kontroll"],
+          "synonyms": ["Untergrund auf", "Wand prüfen", "Unebenheiten ausgleichen"],
           "misconception_codes": ["F5"]
         },
         {
@@ -1287,8 +1287,8 @@
           "text": "UW-/CW-Profile mit Dichtungsband, lotrecht, Achsabstand 62,5 cm",
           "points": 1.5,
           "required": false,
-          "keywords": ["uw", "cw", "dichtungsband", "62,5", "lotrecht"],
-          "synonyms": ["Anschlussprofile mit Dichtband montieren"],
+          "keywords": ["uw profil", "cw profil", "cw ständer", "dichtungsband", "62,5", "lotrecht"],
+          "synonyms": ["Dichtband", "Anschlussdichtung", "UW und CW"],
           "misconception_codes": []
         },
         {
@@ -1296,8 +1296,8 @@
           "text": "Dämmung passgenau, hohlraumfrei einklemmen",
           "points": 1,
           "required": false,
-          "keywords": ["dämmung", "klemm", "hohlraum", "passgenau"],
-          "synonyms": ["Mineralwolle lückenlos einbauen"],
+          "keywords": ["klemm", "hohlräume", "passgenau", "lückenlos"],
+          "synonyms": ["Dämmung einlegen", "Dämmung einbauen", "Mineralwolle einbauen"],
           "misconception_codes": []
         },
         {
@@ -1305,8 +1305,8 @@
           "text": "Dampfsperre luftdicht verlegen, Stöße verkleben, Anschlüsse luftdicht",
           "points": 1.5,
           "required": true,
-          "keywords": ["dampfsperr", "luftdicht", "verkleb", "stöße"],
-          "synonyms": ["PE-Folie dicht anschließen"],
+          "keywords": ["dampfsperr", "dampfbrems", "luftdicht", "verkleb"],
+          "synonyms": ["PE-Folie"],
           "misconception_codes": ["F16"]
         },
         {
@@ -1323,8 +1323,8 @@
           "text": "Fugen verspachteln mit Bewehrungsstreifen",
           "points": 0.5,
           "required": false,
-          "keywords": ["verspachtel", "bewehrungsstreifen", "fuge"],
-          "synonyms": ["Fugen mit Streifen spachteln"],
+          "keywords": ["bewehrungsstreifen", "fugenspachtel", "fugen verspachtel"],
+          "synonyms": ["Fugendeckstreifen", "Fugen spachteln", "Fugen und Schraubköpfe"],
           "misconception_codes": []
         },
         {
@@ -1332,8 +1332,8 @@
           "text": "Qualitätssicherung: Ebenheit, Schraubenabstände, Luftdichtheit prüfen",
           "points": 1,
           "required": false,
-          "keywords": ["ebenheit", "kontroll", "luftdicht", "prüf"],
-          "synonyms": ["Endkontrolle nach DIN"],
+          "keywords": ["ebenheit nach", "ebenheit prüf", "schraubenabstände kontroll", "luftdichtheit"],
+          "synonyms": ["Endkontrolle", "Richtlatte", "Wasserwaage", "Ebenheit kontrollieren"],
           "misconception_codes": []
         },
         {
@@ -1341,14 +1341,14 @@
           "text": "Arbeitsschutz: PSA, Staubminimierung",
           "points": 0.5,
           "required": false,
-          "keywords": ["psa", "schutz", "staub"],
-          "synonyms": ["Helm, Handschuhe, Schutzbrille"],
+          "keywords": ["psa", "schutzbrille", "handschuh", "staub"],
+          "synonyms": ["Helm", "Atemschutz", "Schutzausrüstung"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Untergrundprüfung vergessen (F5)", "Falsche Reihenfolge: Beplankung vor Dampfsperre (F4)", "Keine Qualitätssicherung genannt (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-013-A2",
@@ -1369,14 +1369,14 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "a) Gewählt wird eine freistehende Metallständer-Vorsatzschale, z. B. VCW 75/125, mit Mineralwolledämmung und dampfdichter Ebene. b) Wärmeschutz: Die Mineralwolledämmung reduziert den Wärmedurchgang und erfüllt die Anforderungen des GEG. Feuchteschutz: Die Dampfsperre verhindert das Eindringen von Raumluftfeuchte in die Konstruktion und schützt vor Tauwasserbildung. Schallschutz: Die freistehende (entkoppelte) Vorsatzschale hat keine direkte Verbindung zur Bestandswand und verbessert so den Schallschutz. Brandschutz: Gipsplatten und Mineralwolle sind nicht brennbar. c) Anschlussdetails: UW-Profile mit Dichtungsband an angrenzende Bauteile anschließen, Dampfsperre an allen Rändern luftdicht verkleben, Bewegungsfugen berücksichtigen. d) Alternative: direkt befestigte Vorsatzschale — sie bietet wegen der fehlenden Entkopplung geringere schallschutztechnische Vorteile.",
+      "model_answer": "a) Gewählt wird eine freistehende Metallständer-Vorsatzschale, z. B. V-CW 75/100 (CW 75, 2 x 12,5 mm Gipsplatten), mit Mineralwolledämmung und einer Dampfsperre bzw. Dampfbremse. b) Wärmeschutz: Die Mineralwolledämmung reduziert den Wärmedurchgang; die Dämmdicke ist nach den Anforderungen des GEG zu wählen. Feuchteschutz: Die Dampfsperre verhindert das Eindringen von Raumluftfeuchte in die Konstruktion und schützt vor Tauwasserbildung. Schallschutz: Die freistehende (entkoppelte) Vorsatzschale hat in der Fläche keine direkte Verbindung zur Bestandswand und verbessert so den Schallschutz. Brandschutz: Gipsplatten und Mineralwolle sind nicht brennbar. c) Anschlussdetails: UW-Profile mit Dichtungsband an angrenzende Bauteile anschließen, Dampfsperre an allen Rändern luftdicht verkleben, Bewegungsfugen berücksichtigen. d) Alternative: direkt befestigte Vorsatzschale — sie bietet wegen der fehlenden Entkopplung geringere schallschutztechnische Vorteile.",
       "criteria": [
         {
           "id": "K1",
-          "text": "Konstruktion exakt benannt (freistehende Vorsatzschale, z. B. VCW 75/125 mit Mineralwolle)",
+          "text": "Konstruktion exakt benannt (freistehende Vorsatzschale, z. B. V-CW 75/100 mit Mineralwolle)",
           "points": 2,
           "required": true,
-          "keywords": ["vorsatzschale", "vcw", "freistehend"],
+          "keywords": ["vorsatzschale", "vcw", "v cw", "freistehend"],
           "synonyms": ["Metallständer-Vorsatzschale"],
           "misconception_codes": ["F11"]
         },
@@ -1385,8 +1385,8 @@
           "text": "Wärmeschutz-Begründung (Dämmung reduziert Wärmedurchgang, GEG)",
           "points": 1.5,
           "required": false,
-          "keywords": ["wärme", "dämm", "geg"],
-          "synonyms": ["weniger Wärmeverlust durch Mineralwolle"],
+          "keywords": ["wärmedurchgang", "wärmeverlust", "wärmedämm", "mineralwolle"],
+          "synonyms": ["U-Wert", "weniger Energieverlust", "Dämmung hält"],
           "misconception_codes": []
         },
         {
@@ -1394,8 +1394,8 @@
           "text": "Feuchteschutz-Begründung (Dampfsperre gegen Tauwasser)",
           "points": 2,
           "required": true,
-          "keywords": ["dampfsperr", "tauwasser", "feuchte"],
-          "synonyms": ["Folie verhindert Kondensat in der Konstruktion"],
+          "keywords": ["dampfsperr", "dampfbrems", "tauwasser", "kondens"],
+          "synonyms": ["Folie verhindert"],
           "misconception_codes": ["F16"]
         },
         {
@@ -1403,8 +1403,8 @@
           "text": "Schallschutz-Begründung (Entkopplung, keine direkte Verbindung zur Bestandswand)",
           "points": 1.5,
           "required": false,
-          "keywords": ["entkoppel", "schall", "freistehend"],
-          "synonyms": ["keine Schallbrücke zur Massivwand"],
+          "keywords": ["entkoppel", "entkoppl", "keine direkte verbindung", "schallbrücke"],
+          "synonyms": ["keine Verbindung zur", "nicht verbunden", "schwingt"],
           "misconception_codes": ["F3"]
         },
         {
@@ -1412,8 +1412,8 @@
           "text": "Anschlussdetails: Dichtungsband, luftdichte Anschlüsse der Dampfsperre",
           "points": 2,
           "required": false,
-          "keywords": ["dichtungsband", "anschluss", "luftdicht", "verkleb"],
-          "synonyms": ["Randanschlüsse abdichten"],
+          "keywords": ["dichtungsband", "luftdicht", "verkleb"],
+          "synonyms": ["Dichtband", "Dichtungsbänder", "Randanschlüsse abdichten"],
           "misconception_codes": ["F5"]
         },
         {
@@ -1421,14 +1421,14 @@
           "text": "Alternative (direkt befestigte Vorsatzschale) mit Nachteil genannt",
           "points": 1,
           "required": false,
-          "keywords": ["direkt", "alternativ", "nachteil"],
-          "synonyms": ["angesetzte Vorsatzschale schlechter beim Schallschutz"],
+          "keywords": ["direkt befestigt", "direktbefestigt", "angesetzt"],
+          "synonyms": ["Verbundplatte", "Trockenputz", "direkt an der Wand"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Konstruktion nicht exakt benannt (F11)", "Begründungen ohne Bauphysik (F10)", "Anschlüsse vergessen (F5)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-014-A1",
@@ -1474,7 +1474,7 @@
       "exam_relevance": 4,
       "time_seconds": 150,
       "points": 2,
-      "prompt": "Ein Pultdach hat eine Länge von 18 m und einen Höhenunterschied von 1,4 m zwischen Traufe und First. Berechnen Sie die Dachneigung in Prozent (Ergebnis mit Einheit, auf zwei Nachkommastellen gerundet).",
+      "prompt": "Ein Pultdach hat eine waagerecht gemessene Länge von 18 m und einen Höhenunterschied von 1,4 m zwischen Traufe und First. Berechnen Sie die Dachneigung in Prozent (Ergebnis mit Einheit, auf zwei Nachkommastellen gerundet).",
       "context": null,
       "choices": [],
       "number_answer": {
@@ -1489,7 +1489,7 @@
       "criteria": [],
       "typical_errors": ["Einheit % vergessen (F14)", "Verhältnis umgedreht: 18/1,4 (F8)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-015-A1",
@@ -1547,8 +1547,8 @@
           "text": "First als obere Kante beschrieben",
           "points": 1,
           "required": false,
-          "keywords": ["first", "ober", "zusammentreffen"],
-          "synonyms": ["höchste Dachkante"],
+          "keywords": ["obere", "oberste", "zusammentreffen"],
+          "synonyms": ["höchste", "höchster", "Dachspitze"],
           "misconception_codes": ["F2"]
         },
         {
@@ -1556,8 +1556,8 @@
           "text": "Traufe als untere Dachkante beschrieben",
           "points": 1,
           "required": false,
-          "keywords": ["traufe", "unter", "abfall"],
-          "synonyms": ["dort läuft das Wasser ab"],
+          "keywords": ["untere", "unterste", "abfall"],
+          "synonyms": ["Regenrinne", "Dachrinne", "Wasser"],
           "misconception_codes": ["F2"]
         },
         {
@@ -1565,14 +1565,14 @@
           "text": "Giebel als senkrechte Stirnwand beschrieben",
           "points": 1,
           "required": false,
-          "keywords": ["giebel", "senkrecht", "stirnseite", "wand"],
-          "synonyms": ["Giebelwand am Gebäudeende"],
+          "keywords": ["senkrecht", "stirnseite", "giebelwand"],
+          "synonyms": ["Schmalseite", "Seitenwand", "dreieckige Wand"],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["First und Traufe vertauscht (F2)", "Giebel als Dachfläche beschrieben (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-007-A3",
@@ -1590,11 +1590,11 @@
       "prompt": "Was kennzeichnet das belüftete Dach (Kaltdach) bei der Zwischensparrendämmung?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Zwischen Dämmschicht und Unterspannbahn/Schalung liegt eine mindestens 20 mm hohe Lüftungsebene mit Zuluftöffnungen an der Traufe und Abluftöffnungen am First.", "correct": true, "explanation": "Die Hinterlüftung transportiert Luftfeuchte ab und sorgt für Austrocknung." },
+        { "id": "a", "text": "Über der Dämmung liegt eine mindestens 20 mm hohe Lüftungsebene mit Öffnungen an Traufe und First.", "correct": true, "explanation": "Die Hinterlüftung transportiert Luftfeuchte ab und sorgt für Austrocknung." },
         { "id": "b", "text": "Die ganze Sparrenhöhe wird zur Dämmung genutzt (Vollsparrendämmung).", "correct": false, "error_code": "F2", "explanation": "Das ist das unbelüftete Dach (Warmdach)." },
         { "id": "c", "text": "Die Dämmung liegt vollständig über den Sparren.", "correct": false, "error_code": "F2", "explanation": "Das ist die Übersparrendämmung." },
         { "id": "d", "text": "Auf eine Dampfsperre kann grundsätzlich verzichtet werden.", "correct": false, "error_code": "F6" },
-        { "id": "e", "text": "Die Lüftungsebene liegt raumseitig zwischen Dampfsperre und Beplankung.", "correct": false, "error_code": "F2", "explanation": "Raumseitig liegt die Installationsebene, keine Lüftungsebene." }
+        { "id": "e", "text": "Die Lüftungsebene liegt raumseitig zwischen Dampfsperre und Beplankung und wird über Fugen belüftet.", "correct": false, "error_code": "F2", "explanation": "Raumseitig liegt die Installationsebene, keine Lüftungsebene." }
       ],
       "number_answer": null,
       "ordering_solution": null,
@@ -1603,7 +1603,7 @@
       "criteria": [],
       "typical_errors": ["Kaltdach und Warmdach verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-016-A1",
@@ -1640,8 +1640,8 @@
           "text": "Lückenloser Anschluss von Unterdach, Dämmung und Dampfsperre an den Futterkasten",
           "points": 1.5,
           "required": true,
-          "keywords": ["futterkasten", "lückenlos", "anschluss", "dampfsperr"],
-          "synonyms": ["dicht an das Fensterfutter anschließen"],
+          "keywords": ["lückenlos", "luftdicht"],
+          "synonyms": ["dicht an", "dicht angeschlossen", "ohne Lücken"],
           "misconception_codes": ["F16"]
         },
         {
@@ -1649,8 +1649,8 @@
           "text": "Sicherung der Folie mit Dichtungsbändern und Anpressleisten",
           "points": 1,
           "required": false,
-          "keywords": ["dichtungsband", "anpressleiste"],
-          "synonyms": ["Folie anpressen und verkleben"],
+          "keywords": ["dichtungsband", "dichtungsbänd", "anpressleiste"],
+          "synonyms": ["Dichtband", "verkleb", "Klebeband"],
           "misconception_codes": []
         },
         {
@@ -1665,7 +1665,7 @@
       ],
       "typical_errors": ["Sparren einfach durchtrennt, ohne Wechsel (F16)", "Anschluss der Dampfsperre an den Futterkasten vergessen (F5)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-DGA-016-A2",
@@ -1683,7 +1683,7 @@
       "prompt": "Wie wird der wind- und luftdichte Anschluss der Dampfsperre an Kamin- und Rohrdurchdringungen hergestellt?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Durch Dichtungsbänder mit verschraubten Anpressleisten bzw. Folienmanschetten mit Spannringen.", "correct": true },
+        { "id": "a", "text": "Durch Dichtungsbänder mit Anpressleisten oder Folienmanschetten.", "correct": true },
         { "id": "b", "text": "Durch großzügiges Ausschneiden der Folie rund um das Rohr.", "correct": false, "error_code": "F16" },
         { "id": "c", "text": "Durch Ausstopfen der Fuge mit Mineralwolle.", "correct": false, "error_code": "F3", "explanation": "Mineralwolle ist nicht luftdicht." },
         { "id": "d", "text": "Durch Überspachteln der Folie mit Fugenspachtel.", "correct": false, "error_code": "F12" }
@@ -1695,7 +1695,7 @@
       "criteria": [],
       "typical_errors": ["Durchdringungen als unkritisch angesehen (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     }
   ]
 }

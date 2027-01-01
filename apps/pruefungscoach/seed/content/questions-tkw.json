@@ -26,8 +26,8 @@
           "text": "UW- und CW-Profile genannt",
           "points": 2,
           "required": true,
-          "keywords": ["uw", "cw", "profil", "ständer"],
-          "synonyms": ["Anschlussprofil", "Wandprofil", "Deckenprofil"],
+          "keywords": ["uw", "cw", "Anschlussprofil", "Ständerprofil"],
+          "synonyms": [],
           "misconception_codes": ["F1"]
         },
         {
@@ -35,8 +35,8 @@
           "text": "Beplankung (Gipsplatten) genannt",
           "points": 1,
           "required": true,
-          "keywords": ["beplankung", "gipsplatte", "gipskarton"],
-          "synonyms": ["GK-Platte"],
+          "keywords": ["beplankung", "gipsplatte", "gipskarton", "GK-Platte", "gkb", "rigips"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -44,8 +44,8 @@
           "text": "Dämmung im Hohlraum genannt",
           "points": 1,
           "required": false,
-          "keywords": ["dämmung", "mineralwolle", "dämmstoff"],
-          "synonyms": ["MW"],
+          "keywords": ["dämm", "mineralwolle", "steinwolle", "glaswolle"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -53,14 +53,14 @@
           "text": "Anschlussdichtung/Dichtungsband oder Funktionen zweier Bauteile erklärt",
           "points": 1,
           "required": false,
-          "keywords": ["anschlussdichtung", "dichtungsband", "funktion", "trägt", "schallschutz"],
-          "synonyms": ["Dichtband"],
+          "keywords": ["anschlussdichtung", "dichtungsband", "dichtband", "trägt", "tragen", "nimmt", "nehmen die", "aufnahme", "leitet", "schallschutz", "brandschutz", "dichtet"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Nur Plattennamen ohne Unterkonstruktion (F10)", "UW und CW verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-001-A2",
@@ -112,8 +112,8 @@
       "context": null,
       "choices": [
         { "id": "a", "text": "Es ist eine Flurwand.", "correct": false, "error_code": "F12", "explanation": "Das Kurzzeichen sagt nichts über den Einbauort aus." },
-        { "id": "b", "text": "Es ist eine Installationswand mit besonders großem Installationsraum.", "correct": false, "error_code": "F2", "explanation": "Zwei Ständerreihen ja, aber bei 155 mm Wanddicke bleibt kein großer Installationsraum — das ist die klassische Doppelständerwand." },
-        { "id": "c", "text": "Es ist eine Doppelständerwand aus zwei getrennten CW-50-Ständerreihen mit 155 mm Wanddicke.", "correct": true, "explanation": "50+50 = zwei getrennte Ständerreihen CW 50; 155 = Gesamtwanddicke in mm." },
+        { "id": "b", "text": "Es ist eine Installationswand.", "correct": false, "error_code": "F2", "explanation": "Zwei Ständerreihen ja, aber bei 155 mm Wanddicke stehen sie dicht beieinander und es bleibt kein Installationsraum. Installationswände sind deutlich dicker, z. B. CW 50+50/270." },
+        { "id": "c", "text": "Es ist eine Doppelständerwand.", "correct": true, "explanation": "50+50 = zwei getrennte Ständerreihen CW 50; 155 = Gesamtwanddicke in mm." },
         { "id": "d", "text": "Die Wand ist auf jeder Seite einfach beplankt.", "correct": false, "error_code": "F3", "explanation": "Die Beplankungslagen stehen nicht im Kurzzeichen; 155 mm ergeben sich hier mit doppelter Beplankung." },
         { "id": "e", "text": "Eine Wand mit einem Feuerwiderstand von 155 Minuten.", "correct": false, "error_code": "F2", "explanation": "155 ist die Wanddicke in mm, keine Feuerwiderstandsdauer." }
       ],
@@ -124,7 +124,7 @@
       "criteria": [],
       "typical_errors": ["155 als Minutenangabe gedeutet (F2)", "Mit Installationswand verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-002-A2",
@@ -182,8 +182,8 @@
           "text": "Verhindert Schallübertragung / Schallnebenwege am Anschluss",
           "points": 1.5,
           "required": true,
-          "keywords": ["schall", "schallbrücke", "entkoppel"],
-          "synonyms": ["kein Schall über die Fuge"],
+          "keywords": ["schall", "entkoppel"],
+          "synonyms": [],
           "misconception_codes": ["F3"]
         },
         {
@@ -191,14 +191,14 @@
           "text": "Verhindert Rauchdurchgang / dichtet die Anschlussfuge ab",
           "points": 1.5,
           "required": false,
-          "keywords": ["rauch", "dicht", "fuge"],
-          "synonyms": ["luftdicht"],
+          "keywords": ["rauch", "luftdicht", "abdicht", "dichtet", "fuge schließ", "fuge dicht", "verschließt"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Nur 'zum Abdichten' ohne Schall-/Rauchbezug (F11)", "Mit Trennstreifen beim Spachteln verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-003-A2",
@@ -226,8 +226,8 @@
           "text": "Ja, erforderlich — Regelabstand ca. 15 m bei Gipsplatten genannt",
           "points": 2,
           "required": true,
-          "keywords": ["ja", "15", "erforderlich"],
-          "synonyms": ["alle 15 m"],
+          "keywords": ["15", "fünfzehn", "ja weil", "ja da", "ja bei", "ja es ist", "fuge ist erforderlich", "fuge ist nötig", "fuge ist notwendig", "mindestens eine fuge"],
+          "synonyms": [],
           "misconception_codes": ["F5"]
         },
         {
@@ -235,8 +235,8 @@
           "text": "Begründung: Längenänderungen/Bewegungen führen sonst zu Spannungen und Rissen",
           "points": 1,
           "required": false,
-          "keywords": ["riss", "spannung", "längenänderung", "bewegung", "verformung"],
-          "synonyms": ["die Wand arbeitet"],
+          "keywords": ["riss", "reiß", "spannung", "längenänderung", "ausdehn", "dehnt", "verformung", "schwind", "arbeitet"],
+          "synonyms": [],
           "misconception_codes": ["F3"]
         },
         {
@@ -244,14 +244,14 @@
           "text": "Ausführung: Trennung der gesamten Konstruktion einschließlich Unterkonstruktion (gleitende Feldfuge)",
           "points": 1,
           "required": false,
-          "keywords": ["unterkonstruktion", "gesamte", "trenn", "feldfuge"],
-          "synonyms": ["komplett durchtrennen"],
+          "keywords": ["unterkonstruktion", "feldfuge", "trenn", "auch die profile"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Fuge nur in der Beplankung, Unterkonstruktion durchlaufend (F10)", "Fugenabstand mit Skelettbau-Wert verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-003-A3",
@@ -272,15 +272,15 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Horizontalschnitt von der Massivwand in die Montagewand: Massivwand (Mauerwerk, schraffiert); daran das Anschlussprofil (CW- bzw. UW-Anschlussständer) mit Anschlussdichtung/Dichtungsband, mit Dübeln an der Massivwand befestigt; CW-100-Ständer im Achsabstand; Hohlraum mit Mineralwolldämmung; beidseitig doppelte Beplankung (2 Lagen Gipsplatten, Stöße versetzt); Anschlussfuge zur Massivwand mit Trennstreifen angespachtelt bzw. mit Dichtstoff geschlossen. Legende: Mauerwerk, Anschlussprofil mit Dichtungsband, Dübel, CW-Profil, Mineralwolle, Beplankung 1./2. Lage, Spachtelung/Trennstreifen.",
+      "model_answer": "Horizontalschnitt von der Massivwand in die Montagewand: Massivwand (Mauerwerk, schraffiert); daran das CW-Anschlussprofil mit Anschlussdichtung/Dichtungsband, mit Dübeln an der Massivwand befestigt; CW-100-Ständer im Achsabstand; Hohlraum mit Mineralwolldämmung; beidseitig doppelte Beplankung (2 Lagen Gipsplatten, Stöße versetzt); Anschlussfuge zur Massivwand mit Trennstreifen angespachtelt bzw. mit Dichtstoff geschlossen. Legende: Mauerwerk, Anschlussprofil mit Dichtungsband, Dübel, CW-Profil, Mineralwolle, Beplankung 1./2. Lage, Spachtelung/Trennstreifen.",
       "criteria": [
         {
           "id": "K1",
           "text": "Anschlussprofil mit Anschlussdichtung an der Massivwand, Befestigung mit Dübeln",
           "points": 2.5,
           "required": true,
-          "keywords": ["anschlussprofil", "dichtungsband", "anschlussdichtung", "dübel"],
-          "synonyms": ["Dichtband", "angedübelt"],
+          "keywords": ["anschlussprofil", "randprofil", "dichtungsband", "dichtband", "anschlussdichtung", "dübel", "gedübelt"],
+          "synonyms": [],
           "misconception_codes": ["F5"]
         },
         {
@@ -288,8 +288,8 @@
           "text": "CW-Ständer und Mineralwolldämmung im Hohlraum dargestellt",
           "points": 2.5,
           "required": true,
-          "keywords": ["cw", "ständer", "mineralwolle", "dämmung"],
-          "synonyms": ["MW"],
+          "keywords": ["mineralwolle", "dämmstoff", "steinwolle", "glaswolle", "cw profil", "cw ständer", "cw 100 ständer", "ständerprofil", "hohlraumdämmung"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -297,23 +297,23 @@
           "text": "Beidseitig doppelte Beplankung mit versetzten Stößen (EI 90)",
           "points": 2.5,
           "required": true,
-          "keywords": ["doppelt", "zwei lagen", "versetzt", "beplankung"],
-          "synonyms": ["2x Gipsplatte"],
+          "keywords": ["zwei lagen", "2 lagen", "zweilagig", "2x", "2 x", "versetzt", "1 lage", "gipsplatte", "feuerschutzplatte", "gkf"],
+          "synonyms": [],
           "misconception_codes": ["F5"]
         },
         {
           "id": "K4",
-          "text": "Anschlussfuge (Trennstreifen/Dichtstoff) und vollständige Bauteilbenennung/Legende",
+          "text": "Anschlussfuge zur Massivwand mit Trennstreifen angespachtelt bzw. mit Dichtstoff geschlossen und benannt",
           "points": 2.5,
           "required": false,
-          "keywords": ["trennstreifen", "dichtstoff", "legende", "fuge", "benenn"],
-          "synonyms": ["beschriftet"],
+          "keywords": ["trennstreifen", "dichtstoff", "acryl", "spachtel", "fugenfüller"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Anschlussdichtung vergessen (F5)", "Nur eine Beplankungslage trotz EI 90 (F5)", "Bauteile nicht benannt/Legende fehlt (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-004-A1",
@@ -328,7 +328,7 @@
       "exam_relevance": 4,
       "time_seconds": 180,
       "points": 4,
-      "prompt": "Erklären Sie, wann bei einer Montagewand ein gleitender Deckenanschluss ausgeführt wird und welche Aufgabe er hat.",
+      "prompt": "Erklären Sie, wann bei einer Montagewand ein gleitender Deckenanschluss ausgeführt wird, welche Aufgabe er hat und wie er konstruktiv ausgeführt wird.",
       "context": null,
       "choices": [],
       "number_answer": null,
@@ -341,8 +341,8 @@
           "text": "Anwendung: zu erwartende Bewegungen/Durchbiegung der Rohdecke bzw. des Rohbaus",
           "points": 1.5,
           "required": true,
-          "keywords": ["durchbiegung", "bewegung", "rohdecke", "setzung", "kriechen"],
-          "synonyms": ["Decke senkt sich"],
+          "keywords": ["durchbieg", "durchhäng", "bewegung", "setzung", "kriechen", "schwind", "senkt", "verkehrslast"],
+          "synonyms": [],
           "misconception_codes": ["F5"]
         },
         {
@@ -350,8 +350,8 @@
           "text": "Funktion: keine Lasteinleitung in die nichttragende Wand, spannungsfreie Verformungsaufnahme",
           "points": 1.5,
           "required": true,
-          "keywords": ["last", "nichttragend", "spannung", "aufnehmen"],
-          "synonyms": ["Wand wird nicht belastet"],
+          "keywords": ["keine last", "ohne last", "lasteinleitung", "lasten auf", "lasten in", "last auf die wand", "belastet", "druck", "nichttragend", "spannung", "riss"],
+          "synonyms": [],
           "misconception_codes": ["F3", "F16"]
         },
         {
@@ -359,14 +359,14 @@
           "text": "Ausführung: Beplankung nicht mit dem Deckenprofil verschraubt, Fuge bleibt gleitfähig",
           "points": 1,
           "required": false,
-          "keywords": ["nicht verschraubt", "gleit", "beplankung", "fuge"],
-          "synonyms": ["oben nicht festgeschraubt"],
+          "keywords": ["nicht verschraubt", "nicht festgeschraubt", "nicht angeschraubt", "nicht mit dem", "spielraum", "spiel im", "beweglich", "keine starre", "verschieb"],
+          "synonyms": [],
           "misconception_codes": ["F4"]
         }
       ],
       "typical_errors": ["Beplankung trotzdem am Deckenprofil verschraubt (F4)", "Gleitenden Anschluss mit Schattenfuge verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-004-A2",
@@ -384,10 +384,10 @@
       "prompt": "Eine Trennwand wird unter einer weit gespannten Stahlbetondecke errichtet, bei der Durchbiegung zu erwarten ist. Welche Ausführung des Deckenanschlusses ist richtig?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Gleitender Deckenanschluss, damit die Deckenbewegung ohne Lasteinleitung in die Wand aufgenommen wird.", "correct": true, "explanation": "Bei zu erwartenden Rohbaubewegungen sind gleitende Anschlüsse auszuführen." },
+        { "id": "a", "text": "Gleitender Anschluss, der die Deckenbewegung ohne Last auf die Wand aufnimmt.", "correct": true, "explanation": "Bei zu erwartenden Rohbaubewegungen sind gleitende Anschlüsse auszuführen." },
         { "id": "b", "text": "Starrer, angespachtelter Anschluss, damit die Fuge nicht reißt.", "correct": false, "error_code": "F5", "explanation": "Ein starrer Anschluss überträgt die Deckenlast in die Wand — Risse und Überlastung." },
         { "id": "c", "text": "Beplankung fest mit dem Decken-UW-Profil verschrauben, um die Wand auszusteifen.", "correct": false, "error_code": "F16", "explanation": "Dann wirkt die Deckendurchbiegung direkt auf die nichttragende Wand." },
-        { "id": "d", "text": "Die Fuge vollständig mit Gips ausfüllen.", "correct": false, "error_code": "F3", "explanation": "Damit ist keine Bewegungsaufnahme mehr möglich." },
+        { "id": "d", "text": "Die Anschlussfuge zur Rohdecke vollständig und fest mit Gips ausfüllen.", "correct": false, "error_code": "F3", "explanation": "Damit ist keine Bewegungsaufnahme mehr möglich." },
         { "id": "e", "text": "Die Wand ohne Anschlussprofil frei unter der Decke enden lassen.", "correct": false, "error_code": "F12", "explanation": "Ohne Anschluss fehlen Halterung, Schall- und Brandschutz." }
       ],
       "number_answer": null,
@@ -397,7 +397,7 @@
       "criteria": [],
       "typical_errors": ["Starre Anspachtelung gewählt (F5)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-005-A1",
@@ -456,8 +456,8 @@
           "text": "Montagespiel: Ständer lassen sich einstellen/einfädeln",
           "points": 1,
           "required": false,
-          "keywords": ["einstellen", "montage", "einfädeln", "spiel"],
-          "synonyms": ["sonst passt der Ständer nicht rein"],
+          "keywords": ["einstell", "eingestellt", "eindreh", "einfädel", "montagespiel", "spielraum", "montage", "montier", "einbau", "aufstellen", "passt"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -465,8 +465,8 @@
           "text": "Deckenbewegung/Durchbiegung kann aufgenommen werden, keine Lasteinleitung in den Ständer",
           "points": 1.5,
           "required": true,
-          "keywords": ["durchbiegung", "bewegung", "last", "decke"],
-          "synonyms": ["Decke drückt nicht auf den Ständer"],
+          "keywords": ["durchbieg", "durchhäng", "bewegung", "keine last", "ohne last", "lasten", "belast", "senkt", "drückt", "decke sich"],
+          "synonyms": [],
           "misconception_codes": ["F3"]
         },
         {
@@ -474,14 +474,14 @@
           "text": "Ständer steht im UW-Profil, ist nicht eingespannt",
           "points": 0.5,
           "required": false,
-          "keywords": ["eingespannt", "uw", "steht"],
-          "synonyms": ["nicht festgeklemmt"],
+          "keywords": ["eingespannt", "klemm", "zwäng", "uw profil", "im uw", "in die uw"],
+          "synonyms": [],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Nur 'wegen Toleranzen' ohne Lastbezug (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-005-A3",
@@ -540,8 +540,8 @@
           "text": "1. Lage 75 cm",
           "points": 1.5,
           "required": false,
-          "keywords": ["75"],
-          "synonyms": ["750 mm"],
+          "keywords": ["75", "0,75"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
@@ -549,8 +549,8 @@
           "text": "2. Lage 25 cm",
           "points": 1.5,
           "required": true,
-          "keywords": ["25"],
-          "synonyms": ["250 mm"],
+          "keywords": ["25", "0,25"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
@@ -558,8 +558,8 @@
           "text": "Geschnittene Kante: min. 1,5 cm",
           "points": 1,
           "required": false,
-          "keywords": ["1,5", "geschnitten"],
-          "synonyms": ["15 mm"],
+          "keywords": ["1,5 cm", "1,5cm", "15 mm", "15mm"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -567,14 +567,14 @@
           "text": "Kartonummantelte Kante: min. 1 cm",
           "points": 1,
           "required": false,
-          "keywords": ["1 cm", "karton"],
-          "synonyms": ["10 mm"],
+          "keywords": ["1 cm", "1cm", "10 mm", "10mm", "1,0 cm"],
+          "synonyms": [],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Wand- und Deckenabstände verwechselt (F2)", "Nur ein Abstand genannt (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-006-A2",
@@ -602,8 +602,8 @@
           "text": "Schallschutz: mehr Masse erhöht die Schalldämmung",
           "points": 2.5,
           "required": false,
-          "keywords": ["schall", "masse"],
-          "synonyms": ["hört weniger"],
+          "keywords": ["schall", "hört", "lärm", "leiser"],
+          "synonyms": [],
           "misconception_codes": ["F3"]
         },
         {
@@ -611,8 +611,8 @@
           "text": "Brandschutz: dickere Gipsschicht, längere Feuerwiderstandsdauer",
           "points": 2.5,
           "required": false,
-          "keywords": ["brand", "feuerwiderstand", "kristallwasser"],
-          "synonyms": ["hält Feuer länger stand"],
+          "keywords": ["brand", "feuer", "kristallwasser"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -620,23 +620,23 @@
           "text": "Stabilität/Tragfähigkeit: robuster, höhere Konsollasten möglich",
           "points": 2.5,
           "required": false,
-          "keywords": ["stabil", "tragfähig", "konsollast", "last"],
-          "synonyms": ["mehr Gewicht anhängbar"],
+          "keywords": ["stabil", "tragfähig", "konsollast", "belastbar", "lasten", "robust", "steif", "gewicht", "anhäng", "aufhäng"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
           "id": "K4",
-          "text": "Oberfläche/Rissesicherheit: versetzte Fugen, stoßfestere Wand",
+          "text": "Oberfläche/Robustheit: versetzte Fugen, weniger Risse, stoßfestere Wand, besserer Untergrund für Fliesen",
           "points": 2.5,
           "required": false,
-          "keywords": ["riss", "versetzt", "stoßfest", "oberfläche"],
-          "synonyms": ["weniger Risse"],
+          "keywords": ["riss", "versetzt", "stoßfest", "oberfläche", "ebene fläche", "fliese"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Nur Aufzählung ohne Begründung (F13)", "Weniger als vier Vorteile (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-006-A3",
@@ -685,7 +685,7 @@
       "prompt": "Wie schneiden Sie Mineralwolle-Dämmplatten für den Einbau zwischen die CW-Ständer zu?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Ca. 1 cm breiter als der lichte Profilabstand, damit die Dämmung klemmt und keine Fugen entstehen.", "correct": true, "explanation": "Passgenau einklemmen, Hohlräume vermeiden." },
+        { "id": "a", "text": "Ca. 1 cm breiter als der lichte Profilabstand, damit die Platte klemmt.", "correct": true, "explanation": "Passgenau einklemmen, Hohlräume vermeiden." },
         { "id": "b", "text": "Exakt auf den lichten Profilabstand, damit die Platte spannungsfrei liegt.", "correct": false, "error_code": "F4", "explanation": "Ohne Übermaß rutscht die Dämmung und es entstehen Fugen." },
         { "id": "c", "text": "2 cm schmaler, damit Luft zirkulieren kann.", "correct": false, "error_code": "F16", "explanation": "Lücken sind Schall- und Brandschwachstellen — der Hohlraum muss lückenlos gedämmt sein." },
         { "id": "d", "text": "Die Breite ist beliebig, da die Beplankung die Dämmung hält.", "correct": false, "error_code": "F12" },
@@ -698,7 +698,7 @@
       "criteria": [],
       "typical_errors": ["Dämmung zu schmal geschnitten (F4)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-007-A2",
@@ -713,7 +713,7 @@
       "exam_relevance": 4,
       "time_seconds": 180,
       "points": 4,
-      "prompt": "Begründen Sie, warum die Profilzwischenräume einer Schall- bzw. Brandschutzwand lückenlos mit Mineralwolle gedämmt werden müssen.",
+      "prompt": "Begründen Sie, warum die Profilzwischenräume einer Schall- bzw. Brandschutzwand lückenlos mit Mineralwolle gedämmt werden müssen, und geben Sie an, wie die Dämmung dafür zugeschnitten und eingebaut wird.",
       "context": null,
       "choices": [],
       "number_answer": null,
@@ -726,8 +726,8 @@
           "text": "Schallschutz: Hohlraumdämpfung, Lücken = Schallbrücken",
           "points": 1.5,
           "required": true,
-          "keywords": ["schall", "hohlraum", "dämpf", "absorb"],
-          "synonyms": ["Schall geht durch Lücken"],
+          "keywords": ["schallbrücke", "hohlraumdämpfung", "dämpf", "absor", "schallschutz", "schallübertrag", "schalldämm", "schall geht", "schall durch", "schall kann"],
+          "synonyms": [],
           "misconception_codes": ["F3"]
         },
         {
@@ -735,8 +735,8 @@
           "text": "Brandschutz: Fehlstellen sind Schwachstellen, Systemwirkung geht verloren",
           "points": 1.5,
           "required": true,
-          "keywords": ["brand", "fehlstelle", "hitze", "system"],
-          "synonyms": ["Feuer findet die Lücke"],
+          "keywords": ["feuer", "hitze", "fehlstelle", "schwachstelle", "flamme", "brandfall", "brand ausbreit", "brandausbreit", "nichtbrennbar", "nicht brennbar", "rauch"],
+          "synonyms": [],
           "misconception_codes": ["F16"]
         },
         {
@@ -744,14 +744,14 @@
           "text": "Ausführung: 1 cm Übermaß, passgenau einklemmen, Hohlräume vermeiden",
           "points": 1,
           "required": false,
-          "keywords": ["1 cm", "klemm", "passgenau", "übermaß"],
-          "synonyms": ["breiter schneiden"],
+          "keywords": ["klemm", "1 cm", "1cm", "10 mm", "passgenau", "übermaß", "breiter"],
+          "synonyms": [],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Nur Wärmeschutz genannt (F13)", "Dämmung als tragendes Bauteil beschrieben (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-008-A1",
@@ -779,8 +779,8 @@
           "text": "Kristallwasser (ca. 20 %) im Gips genannt",
           "points": 2,
           "required": true,
-          "keywords": ["kristallwasser", "20"],
-          "synonyms": ["gebundenes Wasser"],
+          "keywords": ["kristallwasser", "20", "gebundenes wasser", "wasser im gips"],
+          "synonyms": [],
           "misconception_codes": ["F1"]
         },
         {
@@ -788,8 +788,8 @@
           "text": "Verdampfen verbraucht Energie und verzögert den Brandfortschritt (Dampfschleier)",
           "points": 1.5,
           "required": true,
-          "keywords": ["verdampf", "energie", "dampfschleier", "verzöger"],
-          "synonyms": ["Wasser verdunstet und kühlt"],
+          "keywords": ["verdampf", "verdunst", "wasserdampf", "dampfschleier", "energie", "kühl", "verzöger"],
+          "synonyms": [],
           "misconception_codes": ["F3"]
         },
         {
@@ -797,14 +797,14 @@
           "text": "Entwässerte Gipsschicht wirkt als Isolator / GKF mit Glasfaser-Kernarmierung",
           "points": 1.5,
           "required": false,
-          "keywords": ["isolator", "wärmeleit", "glasfaser", "armierung"],
-          "synonyms": ["dämmt die Hitze"],
+          "keywords": ["isolator", "isolier", "wärmeleit", "glasfaser", "armier", "dämmt"],
+          "synonyms": [],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["'Gips brennt nicht' als einzige Begründung (F10)", "Kristallwasser mit Baufeuchte verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-008-A2",
@@ -820,7 +820,7 @@
       "time_seconds": 240,
       "points": 5,
       "prompt": "Begründen Sie, warum bei Wänden und Decken mit Brandschutzanforderung Rohdichte und Schmelzpunkt der Mineralwolle vorgeschrieben sind (Prinzip).",
-      "context": "In Brandschutztabellen wird die Mineralwolle z. B. so vorgegeben: 'Mineralwolle nach DIN 18165, Schmelzpunkt > 1000 °C, Rohdichte ≥ 40 kg/m³, Dicke ≥ 50 mm' (Fußnote zu Feuerwiderstandsklassen von Gipsvlies-Unterdecken, IHK Winter 2023/24).",
+      "context": "In Brandschutztabellen wird die Mineralwolle z. B. so vorgegeben: 'Mineralwolle nach DIN 18165, Schmelzpunkt > 1000 °C, Rohdichte ≥ 40 kg/m³, Dicke ≥ 50 mm' (heute DIN EN 13162; Fußnote zu Feuerwiderstandsklassen von Gipsvlies-Unterdecken, IHK Winter 2023/24).",
       "choices": [],
       "number_answer": null,
       "ordering_solution": null,
@@ -832,8 +832,8 @@
           "text": "Hoher Schmelzpunkt: Dämmung darf im Brandfall nicht wegschmelzen, bleibt als Hitzeschutz wirksam",
           "points": 2,
           "required": true,
-          "keywords": ["schmelzpunkt", "schmilzt", "1000"],
-          "synonyms": ["hält der Hitze stand"],
+          "keywords": ["schmilzt", "schmelzen", "wegschmelz", "hitze", "standhält", "standhalten", "erhalten bleibt", "bleibt erhalten", "nicht flüssig"],
+          "synonyms": [],
           "misconception_codes": ["F3"]
         },
         {
@@ -841,8 +841,8 @@
           "text": "Rohdichte: Formstabilität/Schutzwirkung der Dämmung im System",
           "points": 1.5,
           "required": true,
-          "keywords": ["rohdichte", "formstabil", "steht", "dicht"],
-          "synonyms": ["fällt nicht zusammen"],
+          "keywords": ["formstabil", "standfest", "fällt nicht", "zusammenfall", "zusammensack", "rutsch", "sackt", "dichter", "dichtere"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -850,14 +850,14 @@
           "text": "Klassifizierung gilt nur mit den geprüften Systemwerten (Prüfzeugnis/Formelsammlung)",
           "points": 1.5,
           "required": false,
-          "keywords": ["system", "geprüft", "klassifizier", "prüfzeugnis", "formelsammlung"],
-          "synonyms": ["nur wie zugelassen einbauen"],
+          "keywords": ["system", "geprüft", "klassifizier", "prüfzeugnis", "formelsammlung", "zugelassen", "zulassung"],
+          "synonyms": [],
           "misconception_codes": ["F6"]
         }
       ],
       "typical_errors": ["Rohdichte nur mit Wärmeschutz begründet (F3)", "Beliebigen Dämmstoff für zulässig gehalten (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-009-A1",
@@ -885,8 +885,8 @@
           "text": "Doppelständerwand / zwei getrennte Ständerreihen gewählt",
           "points": 2,
           "required": true,
-          "keywords": ["doppelständer", "getrennte", "zwei ständerreihen", "50+50"],
-          "synonyms": ["Doppelständerwerk"],
+          "keywords": ["doppelständer", "getrennte", "zwei ständerreihen", "2 ständerreihen", "50+50"],
+          "synonyms": [],
           "misconception_codes": ["F5"]
         },
         {
@@ -894,8 +894,8 @@
           "text": "Begründung Entkopplung: keine Schallübertragung über gemeinsame Ständer",
           "points": 2,
           "required": true,
-          "keywords": ["entkoppel", "körperschall", "übertrag"],
-          "synonyms": ["Schalen schwingen getrennt"],
+          "keywords": ["entkoppel", "körperschall", "übertrag", "schallbrücke", "schwingen getrennt"],
+          "synonyms": [],
           "misconception_codes": ["F3"]
         },
         {
@@ -903,8 +903,8 @@
           "text": "Doppelte Beplankung: höhere flächenbezogene Masse",
           "points": 2,
           "required": false,
-          "keywords": ["doppelt", "masse", "beplankung"],
-          "synonyms": ["schwerere Schale"],
+          "keywords": ["doppelt beplank", "doppelte beplank", "zwei lagen", "2 lagen", "zweilagig", "masse", "schwerer"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -912,8 +912,8 @@
           "text": "Hohlraumdämpfung mit Mineralwolle",
           "points": 1,
           "required": false,
-          "keywords": ["mineralwolle", "hohlraum", "dämpf"],
-          "synonyms": ["Dämmung im Zwischenraum"],
+          "keywords": ["mineralwolle", "hohlraum", "dämpf", "dämmung im"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -921,14 +921,14 @@
           "text": "Anschlussdichtungen gegen Schallnebenwege",
           "points": 1,
           "required": false,
-          "keywords": ["anschlussdichtung", "dichtungsband", "nebenweg", "flankier"],
-          "synonyms": ["Dichtband an den Anschlüssen"],
+          "keywords": ["anschlussdichtung", "dichtungsband", "dichtband", "nebenweg", "flankier"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["System genannt, aber keine Begründung (F13)", "Steifere/dickere Profile statt Entkopplung vorgeschlagen (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-009-A2",
@@ -987,8 +987,8 @@
           "text": "Flurseite: Feuerschutzplatte (GKF/DF) bestimmt",
           "points": 2.5,
           "required": true,
-          "keywords": ["gkf", "df", "feuerschutz"],
-          "synonyms": ["Brandschutzplatte"],
+          "keywords": ["gkf", "df", "feuerschutz", "Brandschutzplatte"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
@@ -996,8 +996,8 @@
           "text": "Begründung Flurseite: Brandschutzanforderung EI 90 / Verhalten im Brandfall",
           "points": 2.5,
           "required": false,
-          "keywords": ["ei 90", "brand", "feuerwiderstand", "glasfaser"],
-          "synonyms": ["wegen Brandschutz"],
+          "keywords": ["brandschutz", "brandfall", "feuerwiderstand", "glasfaser", "gefüge", "feuer standhalten"],
+          "synonyms": [],
           "misconception_codes": ["F13"]
         },
         {
@@ -1005,8 +1005,8 @@
           "text": "WC-Seite: imprägnierte (Feuerschutz-)Platte (GKFI/DFH2, grün) bestimmt",
           "points": 2.5,
           "required": true,
-          "keywords": ["imprägniert", "gkfi", "grün", "h2"],
-          "synonyms": ["Feuchtraumplatte"],
+          "keywords": ["imprägn", "gkfi", "gkbi", "h2", "grün", "feuchtraumplatte"],
+          "synonyms": [],
           "misconception_codes": ["F5"]
         },
         {
@@ -1014,14 +1014,14 @@
           "text": "Begründung WC-Seite: Feuchtraum/Spritzwasser, reduzierte Wasseraufnahme — Brandschutz bleibt gefordert",
           "points": 2.5,
           "required": false,
-          "keywords": ["feucht", "spritzwasser", "wasseraufnahme"],
-          "synonyms": ["nimmt kein Wasser auf"],
+          "keywords": ["feucht", "nass", "nässe", "wasseraufnahme", "wasserabweisend", "wenig wasser", "kein wasser"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["WC-Seite nur imprägniert ohne Brandschutzqualität (F5)", "Begründungen fehlen (F13)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-010-A2",
@@ -1080,8 +1080,8 @@
           "text": "UA = verstärktes/ausgesteiftes Profil aus dickerem Blech",
           "points": 1.5,
           "required": true,
-          "keywords": ["ua", "verstärkt", "dicker", "ausgesteift"],
-          "synonyms": ["Aussteifungsprofil"],
+          "keywords": ["verstärkt", "dicker", "ausgesteift", "aussteif", "stabiler", "stärker", "2 mm"],
+          "synonyms": [],
           "misconception_codes": ["F1"]
         },
         {
@@ -1089,8 +1089,8 @@
           "text": "Einsatzkriterien: schwere Türblätter / große Wandhöhen / hohe Beanspruchung, Anschluss mit Winkeln an Boden und Decke",
           "points": 1.5,
           "required": true,
-          "keywords": ["schwer", "türblatt", "wandhöhe", "winkel", "beanspruch"],
-          "synonyms": ["bei großen Lasten"],
+          "keywords": ["schwer", "türblätter", "wandhöhe", "winkel", "hoher beanspruch", "hohe beanspruch", "hohen last", "höheren", "große tür", "großen tür"],
+          "synonyms": [],
           "misconception_codes": ["F5"]
         },
         {
@@ -1098,14 +1098,14 @@
           "text": "CW nur bei geringer Beanspruchung (leichte Türen), ggf. ausgesteift",
           "points": 1,
           "required": false,
-          "keywords": ["cw", "leicht", "gering"],
-          "synonyms": ["Standardprofil reicht bei leichten Türen"],
+          "keywords": ["leichte tür", "leichten tür", "leichter tür", "leichte türblätter", "gering", "normale tür", "standardprofil", "wohnungsbau"],
+          "synonyms": [],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["UA und UW verwechselt (F2)", "Kriterien für UA-Einsatz nicht genannt (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-011-A2",
@@ -1120,7 +1120,7 @@
       "exam_relevance": 4,
       "time_seconds": 90,
       "points": 2,
-      "prompt": "Eine Türöffnung ist 97,5 cm breit. Wie lang schneiden Sie das Türsturzprofil zu? (Angabe in cm)",
+      "prompt": "Eine Türöffnung ist 97,5 cm breit. Das Türsturzprofil bleibt an beiden Enden um das übliche Maß länger als die Öffnung. Wie lang schneiden Sie das Türsturzprofil zu? (Angabe in cm)",
       "context": null,
       "choices": [],
       "number_answer": {
@@ -1135,7 +1135,7 @@
       "criteria": [],
       "typical_errors": ["Nur einseitig 10 cm zugegeben (F8)", "Einheit vergessen (F14)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-012-A1",
@@ -1163,8 +1163,8 @@
           "text": "Einbau beim Stellen des Ständerwerks / vor der Beplankung",
           "points": 3,
           "required": false,
-          "keywords": ["vor der beplankung", "ständerwerk", "einbau", "gleichzeitig"],
-          "synonyms": ["nicht nachträglich"],
+          "keywords": ["vor der beplankung", "vor dem beplanken", "ständerwerk", "während", "gleichzeitig", "nachträglich", "beim aufstellen", "beim stellen"],
+          "synonyms": [],
           "misconception_codes": ["F4"]
         },
         {
@@ -1172,8 +1172,8 @@
           "text": "Befestigung an verstärkter/ausgesteifter Unterkonstruktion (UA-/Laibungsständer, Boden-/Deckenanbindung, Sturzprofil)",
           "points": 4,
           "required": true,
-          "keywords": ["ua", "verstärkt", "winkel", "sturz", "ausgesteift"],
-          "synonyms": ["kraftschlüssig an Boden und Decke"],
+          "keywords": ["ua profil", "ua ständer", "verstärkt", "winkel", "sturz", "ausgesteift", "aussteif", "verschraub", "kraftschlüssig"],
+          "synonyms": [],
           "misconception_codes": ["F5"]
         },
         {
@@ -1181,14 +1181,14 @@
           "text": "Lot-/fluchtgerechte, maßhaltige Ausrichtung und feste Verbindung",
           "points": 3,
           "required": false,
-          "keywords": ["lot", "flucht", "maßhaltig", "ausricht", "höhe"],
-          "synonyms": ["im Lot und in der Flucht"],
+          "keywords": ["lot", "flucht", "maßhaltig", "ausricht", "waage", "meterriss"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Zargeneinbau nach der Beplankung geplant (F4)", "Nur zwei Regeln genannt (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-012-A2",
@@ -1270,7 +1270,7 @@
       "choices": [
         { "id": "a", "text": "Die Ständerreihen werden dicht aneinandergestellt, damit sie nicht umkippen.", "correct": false, "error_code": "F3", "explanation": "Dann gäbe es keinen Installationsraum mehr." },
         { "id": "b", "text": "Die Ständerreihen werden mit System-Gewindestangen auf Abstand gehalten.", "correct": false, "error_code": "F1" },
-        { "id": "c", "text": "Die Ständerreihen werden mit Gipsplatten-Laschen in den Drittelpunkten der Raumhöhe verschraubt.", "correct": true, "explanation": "Die Laschen koppeln die beiden Reihen aussteifend, ohne den Installationsraum zu blockieren." },
+        { "id": "c", "text": "Die Ständerreihen werden in den Drittelpunkten der Raumhöhe mit Gipslaschen verbunden.", "correct": true, "explanation": "Die Laschen koppeln die beiden Reihen aussteifend, ohne den Installationsraum zu blockieren." },
         { "id": "d", "text": "Bei einem Abstand unter 120 mm müssen die Ständerreihen nicht verbunden werden.", "correct": false, "error_code": "F12" },
         { "id": "e", "text": "Die Ständerreihen werden im System vom Hersteller auf die Baustelle geliefert.", "correct": false, "error_code": "F12" }
       ],
@@ -1281,7 +1281,7 @@
       "criteria": [],
       "typical_errors": ["Stabilisierung über Dämmung angenommen (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-013-A3",
@@ -1309,8 +1309,8 @@
           "text": "Zwei getrennte Ständerreihen (doppeltes UW/CW-Ständerwerk)",
           "points": 1.5,
           "required": true,
-          "keywords": ["zwei", "getrennt", "ständerreihen", "doppel"],
-          "synonyms": ["Doppelständerwerk"],
+          "keywords": ["zwei ständer", "zwei getrennt", "zwei reihen", "2 ständer", "2 reihen", "ständerreihen", "doppelständer", "doppeltes"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
@@ -1318,8 +1318,8 @@
           "text": "Zwischenraum für Installationen (Wasser-/Abwasser-/Elektroleitungen, Tragständer)",
           "points": 1.5,
           "required": true,
-          "keywords": ["installation", "leitung", "rohr", "abwasser"],
-          "synonyms": ["Platz für Rohre"],
+          "keywords": ["leitung", "rohr", "abwasser", "kabel", "elektro", "tragständer", "installationen"],
+          "synonyms": [],
           "misconception_codes": ["F3"]
         },
         {
@@ -1328,7 +1328,7 @@
           "points": 1,
           "required": false,
           "keywords": ["lasche", "drittelpunkt"],
-          "synonyms": ["Gipslaschen"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         },
         {
@@ -1336,14 +1336,14 @@
           "text": "Beidseitige (doppelte) Beplankung und Dämmung genannt",
           "points": 1,
           "required": false,
-          "keywords": ["beplank", "dämmung", "doppelt"],
-          "synonyms": ["beide Seiten beplankt"],
+          "keywords": ["beplank", "gedämmt", "dämmung", "mineralwolle"],
+          "synonyms": [],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Mit einfacher Vorsatzschale verwechselt (F2)", "Laschen vergessen (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-014-A1",
@@ -1371,8 +1371,8 @@
           "text": "Grenzwert 0,4 kN/m für direkte Befestigung in der Beplankung",
           "points": 2,
           "required": true,
-          "keywords": ["0,4"],
-          "synonyms": ["0.4 kN"],
+          "keywords": ["0,4", "40 kg"],
+          "synonyms": [],
           "misconception_codes": ["F2"]
         },
         {
@@ -1380,8 +1380,8 @@
           "text": "Befestigungsmittel: Bilderhaken, Spreiz-/Hohlraumdübel",
           "points": 1,
           "required": false,
-          "keywords": ["bilderhaken", "dübel", "spreiz", "hohlraum"],
-          "synonyms": ["Kippdübel"],
+          "keywords": ["bilderhaken", "dübel"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -1389,14 +1389,14 @@
           "text": "Ab 18 mm Beplankung: bis 0,7 kN/m bei 30 cm Ausladung",
           "points": 1,
           "required": false,
-          "keywords": ["18", "0,7", "30"],
-          "synonyms": ["0.7 kN"],
+          "keywords": ["0,7", "70 kg"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Grenzwerte von Trennwand und Vorsatzschale verwechselt (F2)", "Einheit kN/m vergessen (F14)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-014-A2",
@@ -1455,8 +1455,8 @@
           "text": "Tragständer/Sanitärtragständer (bzw. Traverse) als Lastaufnahme",
           "points": 1.5,
           "required": true,
-          "keywords": ["tragständer", "traverse", "sanitär"],
-          "synonyms": ["Vorwandelement"],
+          "keywords": ["tragständer", "traverse", "sanitärständer", "vorwandelement", "ua profil", "tragsystem", "montagerahmen"],
+          "synonyms": [],
           "misconception_codes": ["F1"]
         },
         {
@@ -1464,8 +1464,8 @@
           "text": "Lastabtrag über die Ständer in den Boden (bzw. Verankerung in Decke und Boden bei Tragsystemen)",
           "points": 1.5,
           "required": true,
-          "keywords": ["boden", "ständer", "abtrag", "verankert"],
-          "synonyms": ["Last geht in den Fußboden"],
+          "keywords": ["boden", "verankert", "über die ständer"],
+          "synonyms": [],
           "misconception_codes": ["F3"]
         },
         {
@@ -1473,14 +1473,14 @@
           "text": "Grenze 1,5 kN/m bzw. Begründung: Beplankung hält Hebelkräfte nicht",
           "points": 1,
           "required": false,
-          "keywords": ["1,5", "hebel", "beplankung"],
-          "synonyms": ["Platte allein zu schwach"],
+          "keywords": ["1,5", "hebel", "nicht über die beplankung", "platte allein", "gipsplatte"],
+          "synonyms": [],
           "misconception_codes": ["F16"]
         }
       ],
       "typical_errors": ["WC-Befestigung direkt in der Gipsplatte geplant (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-015-A2",
@@ -1498,8 +1498,8 @@
       "prompt": "In einer Metallständerwand soll ein Waschtisch befestigt werden. Welche Befestigung wählen Sie?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Sanitärtragständer bzw. Traverse in der Unterkonstruktion, Lastabtrag in den Boden", "correct": true, "explanation": "Schwere Konsollast — sie wird über Tragständer/Traverse in den Boden geleitet." },
-        { "id": "b", "text": "Spreizdübel direkt in der Gipsplatte", "correct": false, "error_code": "F16", "explanation": "Die Platte kann die Hebelkräfte eines Waschtischs nicht aufnehmen." },
+        { "id": "a", "text": "Sanitärtragständer oder Traverse in der Unterkonstruktion", "correct": true, "explanation": "Schwere Konsollast — sie wird über Tragständer/Traverse in den Boden geleitet." },
+        { "id": "b", "text": "Spreizdübel direkt in der doppelten Gipsbeplankung", "correct": false, "error_code": "F16", "explanation": "Die Platte kann die Hebelkräfte eines Waschtischs nicht aufnehmen." },
         { "id": "c", "text": "Längere Schnellbauschrauben durch die Beplankung", "correct": false, "error_code": "F3" },
         { "id": "d", "text": "Kippdübel im Hohlraum", "correct": false, "error_code": "F5", "explanation": "Hohlraumdübel sind nur für leichte Konsollasten geeignet." },
         { "id": "e", "text": "Montagekleber auf der Beplankung", "correct": false, "error_code": "F12" }
@@ -1511,7 +1511,7 @@
       "criteria": [],
       "typical_errors": ["Dübellösung in der Platte gewählt (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-016-A1",
@@ -1539,8 +1539,8 @@
           "text": "Keine statische Beeinträchtigung / kein Schlitzen der Bestandswand",
           "points": 1.5,
           "required": false,
-          "keywords": ["statisch", "schlitz", "schwäch"],
-          "synonyms": ["Wand bleibt unbeschädigt"],
+          "keywords": ["statisch", "statik", "schlitz", "stemm", "schwäch"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -1548,8 +1548,8 @@
           "text": "Besserer Schallschutz",
           "points": 1.5,
           "required": false,
-          "keywords": ["schall"],
-          "synonyms": ["leiser"],
+          "keywords": ["schall", "leiser"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -1557,8 +1557,8 @@
           "text": "Flexible Gestaltung / besserer Zugang zu den Installationen",
           "points": 1.5,
           "required": false,
-          "keywords": ["flexib", "zugang", "gestaltung"],
-          "synonyms": ["leicht erreichbar"],
+          "keywords": ["flexib", "zugang", "zugäng", "erreichbar", "gestalt", "wartung", "revision"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -1566,14 +1566,14 @@
           "text": "Einfachere Arbeitsorganisation der Gewerke",
           "points": 1.5,
           "required": false,
-          "keywords": ["arbeitsorganisation", "gewerke"],
-          "synonyms": ["Gewerke kommen sich nicht in die Quere"],
+          "keywords": ["arbeitsorganisation", "gewerke", "arbeitsablauf", "handwerker", "schneller"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Weniger als vier Vorteile (F10)", "Nur optische Argumente (F11)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-016-A2",
@@ -1601,8 +1601,8 @@
           "text": "Freistehend: keine Verbindung zur Bestandswand, entkoppelt",
           "points": 1.5,
           "required": true,
-          "keywords": ["freistehend", "keine verbindung", "entkoppel"],
-          "synonyms": ["berührt die Wand nicht"],
+          "keywords": ["keine verbindung", "ohne verbindung", "nicht verbunden", "entkoppel", "berührt", "kein kontakt", "keinen kontakt"],
+          "synonyms": [],
           "misconception_codes": ["F3"]
         },
         {
@@ -1610,8 +1610,8 @@
           "text": "Dadurch besserer Schallschutz der freistehenden Ausführung",
           "points": 1.5,
           "required": true,
-          "keywords": ["besser", "schallschutz"],
-          "synonyms": ["höheres Schalldämmmaß"],
+          "keywords": ["besser", "höheres schall", "mehr schallschutz", "leiser"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -1619,14 +1619,14 @@
           "text": "Direkt befestigt: Körperschallübertragung über die Befestigungspunkte",
           "points": 1,
           "required": false,
-          "keywords": ["direkt", "befestigung", "körperschall", "übertrag"],
-          "synonyms": ["Schallbrücke über die Halter"],
+          "keywords": ["schallbrücke", "körperschall", "überträgt", "übertragung", "befestigungspunkt", "starr verbunden", "geringer", "schlechter"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Beide Bauarten als gleichwertig eingestuft (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-017-A1",
@@ -1654,8 +1654,8 @@
           "text": "Maximale Wandhöhe",
           "points": 2,
           "required": true,
-          "keywords": ["wandhöhe", "höhe"],
-          "synonyms": ["zulässige Höhe"],
+          "keywords": ["wandhöhe", "zulässige höhe", "maximale höhe", "max höhe"],
+          "synonyms": [],
           "misconception_codes": ["F5"]
         },
         {
@@ -1663,8 +1663,8 @@
           "text": "Dämmstoffdicke",
           "points": 2,
           "required": false,
-          "keywords": ["dämmstoffdicke", "dicke der dämmung"],
-          "synonyms": ["MW-Dicke"],
+          "keywords": ["dämmstoffdicke", "dicke der dämm", "dicke der mineralwolle", "dämmdicke", "dämmschichtdicke", "dämmstärke", "dämmstoffstärke", "stärke der dämm"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -1672,8 +1672,8 @@
           "text": "Rohdichte der Mineralwolle",
           "points": 2,
           "required": false,
-          "keywords": ["rohdichte"],
-          "synonyms": ["kg/m³"],
+          "keywords": ["rohdichte", "kg/m³", "dichte der"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -1681,8 +1681,8 @@
           "text": "Plattenart für die Beplankung",
           "points": 2,
           "required": false,
-          "keywords": ["plattenart", "plattentyp"],
-          "synonyms": ["welche Platte"],
+          "keywords": ["plattenart", "plattentyp", "art der platte", "welche platte", "feuerschutzplatte", "gkf"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -1690,14 +1690,14 @@
           "text": "Beplankungsdicke",
           "points": 2,
           "required": false,
-          "keywords": ["beplankungsdicke", "lagen"],
-          "synonyms": ["Dicke der Beplankung"],
+          "keywords": ["beplankungsdicke", "beplankungsstärke", "plattendicke", "plattenstärke", "dicke der beplank", "dicke der platte", "anzahl der lagen", "dicke der lagen"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Nur Plattenart und Dämmung genannt (F10)", "Werte erfunden statt Formelsammlung benannt (F12)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-017-A2",
@@ -1718,15 +1718,15 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Ich wähle eine Metallständerwand als Doppelständerwerk (zwei getrennte CW-Reihen): Die Entkopplung minimiert die Schallübertragung zum Schlafzimmer, und der Zwischenraum bietet Platz für die Abwasserrohre. Beplankung doppelt (2 x 12,5 mm) für Schallschutz und Stabilität; auf der Badseite imprägnierte Platten (grün) wegen der Feuchtebeanspruchung. Für Waschtisch und Haltegriffe werden Sanitärtragständer/Traversen bzw. UA-Profile eingebaut, da die Gipsplatte die hohen Hebelkräfte nicht halten kann. Der Hohlraum wird mit weicher Mineralwolle (mind. 80 % des Hohlraums) gedämpft.",
+      "model_answer": "Ich wähle eine Metallständerwand als Doppelständerwerk (Installationswand mit zwei getrennten CW-Reihen): Die getrennten Ständerreihen verringern die Schallübertragung zum Schlafzimmer, und der Zwischenraum bietet Platz für die Abwasserrohre. Beplankung doppelt (2 x 12,5 mm) für Schallschutz und Stabilität; auf der Badseite imprägnierte Platten (grün) wegen der Feuchtebeanspruchung. Für Waschtisch und Haltegriffe werden Sanitärtragständer/Traversen bzw. UA-Profile eingebaut, da die Gipsplatte die hohen Hebelkräfte nicht halten kann. Der Hohlraum wird lückenlos mit weicher Mineralwolle gedämpft (z. B. 40 mm bei CW-50-Profilen).",
       "criteria": [
         {
           "id": "K1",
           "text": "Doppelständerwerk gewählt und mit Schallschutz + Rohrführung begründet",
           "points": 2,
           "required": true,
-          "keywords": ["doppelständer", "entkoppel", "rohr", "zwischenraum"],
-          "synonyms": ["zwei Profilreihen"],
+          "keywords": ["doppelständer", "installationswand", "zwei ständerreihen", "zwei profilreihen", "getrennte", "entkoppel", "zwischenraum"],
+          "synonyms": [],
           "misconception_codes": ["F5"]
         },
         {
@@ -1734,8 +1734,8 @@
           "text": "Imprägnierte Platten auf der Badseite",
           "points": 2,
           "required": true,
-          "keywords": ["imprägniert", "grün", "feucht"],
-          "synonyms": ["Feuchtraumplatte"],
+          "keywords": ["imprägn", "grün", "feucht", "gkbi", "gkfi", "h2"],
+          "synonyms": [],
           "misconception_codes": ["F5"]
         },
         {
@@ -1743,8 +1743,8 @@
           "text": "Doppelte Beplankung (Schallschutz/Stabilität)",
           "points": 1.5,
           "required": false,
-          "keywords": ["doppelt", "12,5", "beplank"],
-          "synonyms": ["zwei Lagen"],
+          "keywords": ["doppelt beplank", "doppelte beplank", "beplankung doppelt", "2 x 12,5", "2x12,5", "zwei lagen", "2 lagen", "zweilagig"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -1752,23 +1752,23 @@
           "text": "Traversen/Sanitärtragständer bzw. UA-Profile für die Lasten",
           "points": 1.5,
           "required": false,
-          "keywords": ["traverse", "tragständer", "ua"],
-          "synonyms": ["Vorwandelement"],
+          "keywords": ["traverse", "tragständer", "ua profil", "vorwandelement"],
+          "synonyms": [],
           "misconception_codes": ["F16"]
         },
         {
           "id": "K5",
-          "text": "Mineralwolldämmung (mind. 80 % des Hohlraums) für die Hohlraumdämpfung",
+          "text": "Mineralwolldämmung im Hohlraum für die Hohlraumdämpfung",
           "points": 1,
           "required": false,
-          "keywords": ["mineralwolle", "80", "hohlraum"],
-          "synonyms": ["weiche Dämmung"],
+          "keywords": ["mineralwolle", "hohlraum", "dämmung", "dämmstoff"],
+          "synonyms": [],
           "misconception_codes": []
         }
       ],
       "typical_errors": ["Einfachständerwand trotz Rohrführung gewählt (F5)", "Lasten ohne Traverse geplant (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-017-A3",
@@ -1827,8 +1827,8 @@
           "text": "Fehlender Fugenversatz / Kreuzfugen",
           "points": 2,
           "required": false,
-          "keywords": ["versatz", "kreuzfuge", "stöße übereinander"],
-          "synonyms": ["Fugen nicht versetzt"],
+          "keywords": ["versatz", "nicht versetzt", "kreuzfuge", "stöße übereinander", "fugen übereinander"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -1836,8 +1836,8 @@
           "text": "Verschraubungsfehler (zu tief, zu randnah, falscher Abstand)",
           "points": 2,
           "required": false,
-          "keywords": ["schraube", "zu tief", "abstand", "karton"],
-          "synonyms": ["durchgedrehte Schrauben"],
+          "keywords": ["schraub", "zu tief", "karton"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -1845,8 +1845,8 @@
           "text": "Stöße nicht auf Profil / Kanten nicht bearbeitet (gefast)",
           "points": 2,
           "required": false,
-          "keywords": ["profil", "kante", "fase", "stoß"],
-          "synonyms": ["Stoß hängt in der Luft"],
+          "keywords": ["auf einem profil", "auf dem profil", "nicht auf profil", "auf dem ständer", "kante", "gefast", "anfasen", "in der luft"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -1854,8 +1854,8 @@
           "text": "Spachtelfehler (Temperatur, Bewehrungsstreifen, Fugen nicht gefüllt, zu früh)",
           "points": 2,
           "required": false,
-          "keywords": ["spachtel", "bewehrungsstreifen", "temperatur", "fugenfüller"],
-          "synonyms": ["ohne Fugendeckstreifen"],
+          "keywords": ["bewehrung", "fugendeckstreifen", "temperatur", "zu früh", "nicht gefüllt", "nicht vollständig gefüllt", "gespachtelt", "spachtelmasse", "spachtelfehler", "geschliffen"],
+          "synonyms": [],
           "misconception_codes": []
         },
         {
@@ -1863,14 +1863,14 @@
           "text": "Kein Bodenabstand der Platten / Montage unter Zwang / Feuchteaufnahme",
           "points": 2,
           "required": false,
-          "keywords": ["bodenabstand", "zwang", "feucht", "abstand zum boden"],
-          "synonyms": ["Platte steht auf dem Rohboden"],
+          "keywords": ["bodenabstand", "abstand zum", "rohboden", "auf dem boden", "zwang", "feucht"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Weniger als fünf Fehler genannt (F10)", "Nur Spachtelfehler ohne Beplankungsfehler (F13)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-TKW-018-A2",
@@ -1886,44 +1886,44 @@
       "time_seconds": 720,
       "points": 10,
       "prompt": "Die Montagewände sollen flächenbündige Sockelleisten von 10 cm Höhe erhalten. Erläutern Sie, welche konstruktiven Maßnahmen Sie bei der Trennwanderstellung im Bereich der Sockelleiste treffen müssen.",
-      "context": "Projekt Ausbau einer Lagerhalle (IHK Winter 2023/24), Pos. 01: Montagewand CW 100/150. Die Sockelleiste soll flächenbündig (nicht aufgesetzt) eingebaut werden.",
+      "context": "Projekt Ausbau einer Lagerhalle (IHK Winter 2023/24), Pos. 01: Montagewand CW 100/150, EI 90, Schalldämmung R'w 55 dB. Die Sockelleiste soll flächenbündig (nicht aufgesetzt) eingebaut werden.",
       "choices": [],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Flächenbündig heißt: Die Vorderkante der Sockelleiste liegt in einer Ebene mit der Wandoberfläche. Dazu muss die Beplankung im Sockelbereich um die Leistendicke zurückspringen: Die (äußere) Beplankungslage endet auf sauberer, gerader Kante in 10 cm Höhe über OKFF; darunter wird der Rücksprung in der Dicke der Sockelleiste ausgebildet (z. B. äußere Lage weglassen bzw. eine zurückgesetzte Ausgleichslage/Montagegrund einbauen). Im Sockelbereich ist ein tragfähiger Befestigungsgrund für die Leiste vorzusehen (durchgehende Beplankungslage bzw. Traglattung/Profil). Die Höhe von 10 cm ist maßgenau und fluchtgerecht anzureißen; die Anschlusskante wird sauber ausgeführt (Kantenschutz/Abschlussprofil), und der Bodenanschluss der Platten (Abstand zum Rohboden) bleibt erhalten.",
+      "model_answer": "Flächenbündig heißt: Die Vorderkante der Sockelleiste liegt in einer Ebene mit der Wandoberfläche. Dazu wird im Sockelbereich ein Gipsplattenstreifen in Höhe und Dicke der Leiste ausgespart, die äußere Beplankungslage endet also 10 cm über OKFF (Rücksprung). Weil dort Beplankung fehlt, wären Schallschutz und EI 90 geschwächt: Die ausgesparte Lage muss im Wandhohlraum in gleicher Gipsplattendicke mit Plattenstreifen hinterlegt werden. Die Leiste braucht außerdem einen tragfähigen Befestigungsgrund (CW-Ständer, UW-Profil bzw. zusätzlich eingebaute Stahlbleche). Die 10 cm werden vom Meterriss bzw. von OKFF aus maßgenau und fluchtgerecht angerissen, die Plattenkante wird gerade und sauber ausgeführt (z. B. mit Abschlussprofil).",
       "criteria": [
         {
           "id": "K1",
-          "text": "Rücksprung/Aussparung der Beplankung im Sockelbereich in Dicke der Sockelleiste (flächenbündig verstanden)",
+          "text": "Rücksprung: äußere Beplankung im Sockelbereich in Höhe und Dicke der Leiste aussparen",
           "points": 4,
           "required": true,
-          "keywords": ["rücksprung", "zurück", "bündig", "aussparung", "leistendicke"],
-          "synonyms": ["Beplankung springt zurück"],
+          "keywords": ["rücksprung", "zurückspring", "springt zurück", "zurückgesetzt", "ausgespart", "aussparen", "aussparung", "weglassen", "weggelassen", "äußere lage", "kürzer", "lage endet"],
+          "synonyms": [],
           "misconception_codes": ["F3"]
         },
         {
           "id": "K2",
-          "text": "Befestigungsgrund im Sockelbereich (durchgehende innere Lage, Traglattung/Profil)",
-          "points": 3,
+          "text": "Ausgesparte Lage im Wandhohlraum in gleicher Plattendicke hinterlegen (Schall-/Brandschutz), Befestigungsgrund für die Leiste",
+          "points": 4,
           "required": false,
-          "keywords": ["befestigungsgrund", "traglattung", "innere lage", "montagegrund"],
-          "synonyms": ["Unterlage zum Anschrauben"],
+          "keywords": ["hinterleg", "hinterfütter", "plattenstreifen", "aufdoppel", "befestigungsgrund", "innere lage", "stahlblech", "traglattung", "unterlage"],
+          "synonyms": [],
           "misconception_codes": ["F5"]
         },
         {
           "id": "K3",
-          "text": "Maßgenaues Anreißen der 10 cm über OKFF, saubere Abschlusskante / Kantenschutz",
-          "points": 3,
+          "text": "Maßgenaues, fluchtgerechtes Anreißen über OKFF, saubere Plattenkante",
+          "points": 2,
           "required": false,
-          "keywords": ["10 cm", "anreißen", "kante", "okff", "flucht"],
-          "synonyms": ["gerade Abschlusskante"],
+          "keywords": ["anreiß", "angerissen", "anzeichnen", "okff", "meterriss", "flucht", "kante", "abschlussprofil", "einfassprofil"],
+          "synonyms": [],
           "misconception_codes": ["F10"]
         }
       ],
-      "typical_errors": ["Aufgesetzte statt flächenbündiger Leiste beschrieben (F3)", "Kein Befestigungsgrund vorgesehen (F5)"],
+      "typical_errors": ["Aufgesetzte statt flächenbündiger Leiste beschrieben (F3)", "Fehlende Beplankung nicht hinterlegt, Schall- und Brandschutz geschwächt (F5)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     }
   ]
 }
