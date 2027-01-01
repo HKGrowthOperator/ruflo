@@ -1,19 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { computeReadiness, type ReadinessInput } from '@/lib/domain/readiness';
+import { computeReadiness, performanceEstimate, priorFromSelfAssessment, type ReadinessInput } from '@/lib/domain/readiness';
 import { assembleSimulation, blueprintFor, categoryOf, type SimCandidate } from '@/lib/domain/simulation';
 import { MAIN_AREAS } from '@/lib/domain/types';
 
 function readinessInput(overrides: Partial<ReadinessInput> = {}): ReadinessInput {
   return {
-    areas: MAIN_AREAS.map((area) => ({ area, avgMastery: 0.7, coverage: 0.9, avgStability: 0.7 })),
+    areas: MAIN_AREAS.map((area) => ({ area, performance: 0.7, coverage: 0.9, avgStability: 0.7 })),
     weakCoreCompetencies: 0,
+    untestedCoreCompetencies: 0,
     diagnosed: true,
     passedSimulations: 2,
     lastSimulationWithoutHelp: true,
-    planlesenMastery: 0.7,
-    rechnenMastery: 0.7,
-    konstruktionenMastery: 0.7,
-    bauphysikMastery: 0.7,
+    planlesen: 0.7,
+    rechnen: 0.7,
+    konstruktionen: 0.7,
+    bauphysik: 0.7,
     ...overrides,
   };
 }
@@ -28,12 +29,12 @@ describe('computeReadiness (§21)', () => {
     expect(r.expectedScore).toBe(70);
   });
   it('schwaches Rechnen verhindert Prüfungsreife', () => {
-    const r = computeReadiness(readinessInput({ rechnenMastery: 0.5 }));
+    const r = computeReadiness(readinessInput({ rechnen: 0.5 }));
     expect(r.status).toBe('wahrscheinlich_bestehensfaehig');
   });
   it('geringe Abdeckung → breiter Prognosebereich', () => {
     const narrow = computeReadiness(readinessInput());
-    const wide = computeReadiness(readinessInput({ areas: MAIN_AREAS.map((area) => ({ area, avgMastery: 0.7, coverage: 0.2, avgStability: 0.7 })) }));
+    const wide = computeReadiness(readinessInput({ areas: MAIN_AREAS.map((area) => ({ area, performance: 0.7, coverage: 0.2, avgStability: 0.7 })) }));
     expect(wide.scoreRange[1] - wide.scoreRange[0]).toBeGreaterThan(narrow.scoreRange[1] - narrow.scoreRange[0]);
   });
 });
@@ -52,6 +53,16 @@ function candidate(id: string, overrides: Partial<SimCandidate> = {}): SimCandid
     ...overrides,
   };
 }
+
+describe('performanceEstimate', () => {
+  it('eine einzelne Aufgabe ergibt weder 0 % noch 100 %', () => {
+    expect(performanceEstimate([1], 0.3)).toBeLessThan(0.6);
+    expect(performanceEstimate([0], 0.3)).toBeGreaterThan(0.1);
+  });
+  it('viele Belege überwiegen die Selbsteinschätzung', () => {
+    expect(performanceEstimate(Array(20).fill(1), priorFromSelfAssessment(1))).toBeGreaterThan(0.9);
+  });
+});
 
 describe('assembleSimulation (§20)', () => {
   const pool: SimCandidate[] = [

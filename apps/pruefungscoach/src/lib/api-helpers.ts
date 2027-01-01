@@ -1,18 +1,11 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { currentUser, type SessionUser } from './auth';
+import { ConflictError, PaymentRequiredError } from './errors';
 import { hasFullAccess } from './services/entitlements';
 
 export function jsonError(message: string, status = 400): NextResponse {
   return NextResponse.json({ error: message }, { status });
-}
-
-/** Wird geworfen, wenn eine bezahlpflichtige Funktion ohne Zugang aufgerufen wird. */
-export class PaymentRequiredError extends Error {
-  constructor() {
-    super('Zugang erforderlich');
-    this.name = 'PaymentRequiredError';
-  }
 }
 
 export async function withUser<T>(handler: (user: SessionUser) => Promise<T>): Promise<NextResponse> {
@@ -23,6 +16,7 @@ export async function withUser<T>(handler: (user: SessionUser) => Promise<T>): P
     return NextResponse.json(data);
   } catch (err) {
     if (err instanceof PaymentRequiredError) return jsonError(err.message, 402);
+    if (err instanceof ConflictError) return jsonError(err.message, 409);
     const msg = (err as Error).message;
     console.error('[api]', msg);
     if (msg.includes('nicht gefunden')) return jsonError(msg, 404);
@@ -41,6 +35,18 @@ export async function withPaidUser<T>(handler: (user: SessionUser) => Promise<T>
   });
 }
 
+/** Verständliche Hinweise statt technischer Validierungstexte. */
+const FIELD_MESSAGES: Record<string, string> = {
+  email: 'Bitte gib eine gültige E-Mail-Adresse ein.',
+  password: 'Das Passwort braucht mindestens 8 Zeichen.',
+  newPassword: 'Das neue Passwort braucht mindestens 8 Zeichen.',
+  displayName: 'Bitte gib deinen Namen ein.',
+  examDate: 'Bitte wähle einen Prüfungstermin, der nicht in der Vergangenheit liegt.',
+  minutesWeekday: 'Bitte gib für Werktage 10 bis 600 Minuten an.',
+  minutesWeekend: 'Bitte gib fürs Wochenende 0 bis 600 Minuten an.',
+  focusBlockMinutes: 'Der Konzentrationsblock muss zwischen 10 und 90 Minuten liegen.',
+};
+
 export async function parseBody<S extends z.ZodTypeAny>(req: Request, schema: S): Promise<z.infer<S> | NextResponse> {
   let raw: unknown;
   try {
@@ -50,7 +56,8 @@ export async function parseBody<S extends z.ZodTypeAny>(req: Request, schema: S)
   }
   const parsed = schema.safeParse(raw);
   if (!parsed.success) {
-    return jsonError(`Validierungsfehler: ${parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`);
+    const fields = [...new Set(parsed.error.issues.map((i) => String(i.path[0] ?? '')))];
+    return jsonError(fields.map((f) => FIELD_MESSAGES[f]).find(Boolean) ?? 'Bitte prüfe deine Eingaben.');
   }
   return parsed.data;
 }

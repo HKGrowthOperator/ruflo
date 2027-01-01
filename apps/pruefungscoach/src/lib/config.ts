@@ -21,3 +21,8 @@ export function baseUrl(): string {
 export function displayPriceEuro(): string {
   return process.env.PRICE_DISPLAY_EUR || '39';
 }
+
+/** Demo-Zugänge mit bekanntem Passwort: nur lokal und nur ohne eigenes Admin-Konto. */
+export function demoAccountsEnabled(): boolean {
+  return process.env.NODE_ENV !== 'production' && !process.env.ADMIN_PASSWORD;
+}

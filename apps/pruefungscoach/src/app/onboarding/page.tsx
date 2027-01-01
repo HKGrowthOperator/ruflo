@@ -1,8 +1,21 @@
 'use client';
 
-/** Onboarding (§16): Pflichtangaben + optionale Lernbesonderheiten. */
-import { useState } from 'react';
+/** Onboarding (§16): Prüfungstermin, Lernzeiten und Selbsteinschätzung; später auch zum Ändern. */
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { api } from '@/lib/client-api';
+import { berlinDate } from '@/lib/domain/time';
+
+interface Profile {
+  examDate: string;
+  goal: string;
+  minutesWeekday: number;
+  minutesWeekend: number;
+  learnTime: string;
+  focusBlockMinutes: number;
+  selfAssessment: number;
+  diagnosed: number;
+}
 
 export default function OnboardingPage() {
   const router = useRouter();
@@ -13,45 +26,43 @@ export default function OnboardingPage() {
   const [learnTime, setLearnTime] = useState('abends');
   const [focusBlock, setFocusBlock] = useState(25);
   const [selfAssessment, setSelfAssessment] = useState(2);
-  const [flags, setFlags] = useState({ adhs: false, konzentration: false, pruefungsangst: false, rechenprobleme: false, sprache: false });
+  const [diagnosed, setDiagnosed] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  // Schon ausgefüllt? Dann mit den gespeicherten Werten bearbeiten.
+  useEffect(() => {
+    api<{ profile: Profile | null }>('/api/onboarding')
+      .then(({ profile }) => {
+        if (!profile) return;
+        setExamDate(profile.examDate);
+        setGoal(profile.goal);
+        setMinutesWeekday(profile.minutesWeekday);
+        setMinutesWeekend(profile.minutesWeekend);
+        setLearnTime(profile.learnTime);
+        setFocusBlock(profile.focusBlockMinutes);
+        setSelfAssessment(profile.selfAssessment);
+        setDiagnosed(Boolean(profile.diagnosed));
+      })
+      .catch((e: Error) => setError(e.message));
+  }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const res = await fetch('/api/onboarding', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        examDate,
-        goal,
-        minutesWeekday,
-        minutesWeekend,
-        learnTime,
-        focusBlockMinutes: focusBlock,
-        selfAssessment,
-        ...flags,
-      }),
-    });
-    setBusy(false);
-    if (res.ok) {
-      router.push('/diagnose');
+    try {
+      await api('/api/onboarding', {
+        method: 'POST',
+        body: { examDate, goal, minutesWeekday, minutesWeekend, learnTime, focusBlockMinutes: focusBlock, selfAssessment },
+      });
+      router.push(diagnosed ? '/dashboard' : '/diagnose');
       router.refresh();
-    } else {
-      const data = (await res.json()) as { error?: string };
-      setError(data.error ?? 'Fehler beim Speichern');
+    } catch (err) {
+      setError((err as Error).message);
+      setBusy(false);
     }
   }
-
-  const flagLabels: Record<keyof typeof flags, string> = {
-    adhs: 'ADHS / schnelle Ablenkung',
-    konzentration: 'Konzentration fällt mir schwer',
-    pruefungsangst: 'Prüfungsangst',
-    rechenprobleme: 'Rechnen fällt mir schwer',
-    sprache: 'Lange Texte / Fachsprache fallen mir schwer',
-  };
 
   return (
     <div className="mx-auto max-w-lg">
@@ -62,7 +73,7 @@ export default function OnboardingPage() {
       <form onSubmit={submit} className="card space-y-5">
         <div>
           <label className="label" htmlFor="examDate">Prüfungstermin (schriftlich) *</label>
-          <input id="examDate" type="date" className="input" value={examDate} onChange={(e) => setExamDate(e.target.value)} required />
+          <input id="examDate" type="date" min={berlinDate()} className="input" value={examDate} onChange={(e) => setExamDate(e.target.value)} required />
         </div>
         <div>
           <label className="label" htmlFor="goal">Ziel</label>
@@ -115,25 +126,9 @@ export default function OnboardingPage() {
           </div>
           <p className="mt-1 text-xs text-ink-500">1 = kaum Vorwissen · 5 = sehr fit</p>
         </div>
-        <div>
-          <label className="label">Optional: Was trifft auf dich zu?</label>
-          <div className="space-y-1.5">
-            {(Object.keys(flags) as (keyof typeof flags)[]).map((k) => (
-              <label key={k} className="flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  checked={flags[k]}
-                  onChange={(e) => setFlags((f) => ({ ...f, [k]: e.target.checked }))}
-                  className="h-4 w-4 rounded border-ink-300"
-                />
-                {flagLabels[k]}
-              </label>
-            ))}
-          </div>
-        </div>
         {error && <p className="text-sm text-red-700">{error}</p>}
         <button className="btn-primary w-full" disabled={busy}>
-          {busy ? 'Wird gespeichert…' : 'Weiter zur Eingangsdiagnose'}
+          {busy ? 'Wird gespeichert…' : diagnosed ? 'Speichern' : 'Weiter zur Eingangsdiagnose'}
         </button>
       </form>
     </div>

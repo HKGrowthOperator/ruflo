@@ -5,6 +5,7 @@
 import { getDb } from '../db';
 import { buildDailyPlan, desiredDifficulty, type PlannerCompetency } from '../domain/planner';
 import { daysUntil, planModeForDaysLeft } from '../domain/modes';
+import { berlinDate, isWeekend, parseDbTime } from '../domain/time';
 import type { PlanMode, QuestionFamily } from '../domain/types';
 
 export interface PlanItemView {
@@ -86,7 +87,7 @@ export function getOrCreateTodayPlan(userId: number): TodayPlan | null {
     .get(userId) as { exam_date: string; minutes_weekday: number; minutes_weekend: number } | undefined;
   if (!profile) return null;
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = berlinDate();
   let plan = db.prepare('SELECT * FROM study_plans WHERE user_id = ? AND plan_date = ?').get(userId, today) as
     | { id: number; mode: PlanMode; minutes_target: number; focus_area: string | null }
     | undefined;
@@ -94,8 +95,7 @@ export function getOrCreateTodayPlan(userId: number): TodayPlan | null {
   if (!plan) {
     const daysLeft = daysUntil(profile.exam_date);
     const mode = planModeForDaysLeft(daysLeft);
-    const dow = new Date().getDay();
-    const minutes = dow === 0 || dow === 6 ? profile.minutes_weekend : profile.minutes_weekday;
+    const minutes = isWeekend(today) ? profile.minutes_weekend : profile.minutes_weekday;
     const comps = loadPlannerCompetencies(userId);
     const items = buildDailyPlan(comps, { mode, minutes, now: new Date() });
 
@@ -146,6 +146,53 @@ export function getOrCreateTodayPlan(userId: number): TodayPlan | null {
       position: i.position,
     })),
   };
+}
+
+/** Offene Aufgabe aus dem eigenen Plan, zu der die Frage auch gehört? */
+export function isOpenPlanItem(userId: number, planItemId: number, questionId: string): boolean {
+  return Boolean(
+    getDb()
+      .prepare(
+        `SELECT 1 FROM study_plan_items i
+         JOIN study_plans p ON p.id = i.plan_id AND p.user_id = ?
+         JOIN question_competencies qc ON qc.competency_id = i.competency_id AND qc.question_id = ?
+         WHERE i.id = ? AND i.status = 'pending'`,
+      )
+      .get(userId, questionId, planItemId),
+  );
+}
+
+/** Stellt Themen an den Anfang des heutigen Plans (Reparaturplan nach einer Simulation). */
+export function prependToTodayPlan(userId: number, competencyIds: string[]): void {
+  const plan = getOrCreateTodayPlan(userId);
+  if (!plan || competencyIds.length === 0) return;
+  const db = getDb();
+  const drop = db.prepare(`DELETE FROM study_plan_items WHERE plan_id = ? AND competency_id = ? AND status = 'pending'`);
+  const ins = db.prepare(`INSERT INTO study_plan_items (plan_id, kind, competency_id, position) VALUES (?, 'deficit', ?, ?)`);
+  const first = Math.min(0, ...plan.items.map((i) => i.position)) - competencyIds.length;
+  db.transaction(() => {
+    competencyIds.forEach((id, i) => {
+      drop.run(plan.planId, id);
+      ins.run(plan.planId, id, first + i);
+    });
+  })();
+}
+
+/** Weiterlernen nach dem Tagesziel: hängt eine kleine Zusatzrunde an. */
+export function extendTodayPlan(userId: number, minutes = 20): number {
+  const plan = getOrCreateTodayPlan(userId);
+  if (!plan) return 0;
+  const open = plan.items.filter((i) => i.status === 'pending').length;
+  if (open > 0) return open;
+  const all = loadPlannerCompetencies(userId);
+  const today = new Set(plan.items.map((i) => i.competencyId));
+  const fresh = all.filter((c) => !today.has(c.id));
+  const items = buildDailyPlan(fresh.length >= 4 ? fresh : all, { mode: plan.mode, minutes, now: new Date() });
+  const db = getDb();
+  const ins = db.prepare('INSERT INTO study_plan_items (plan_id, kind, competency_id, position) VALUES (?, ?, ?, ?)');
+  const last = Math.max(-1, ...plan.items.map((i) => i.position));
+  db.transaction(() => items.forEach((it, i) => ins.run(plan.planId, it.kind, it.competencyId, last + 1 + i)))();
+  return items.length;
 }
 
 /** Fragenfamilie passend zum Lernstand wählen (Worked-example-Fading §5). */
@@ -203,7 +250,7 @@ export function pickQuestionForItem(userId: number, planItemId: number): NextQue
     else score -= Math.min(Math.abs(c.difficulty - min), Math.abs(c.difficulty - max)) * 2;
     score -= c.seen * 3; // Variation statt identischer Wiederholung (§11)
     if (c.last_seen) {
-      const hours = (Date.now() - new Date(c.last_seen).getTime()) / 3_600_000;
+      const hours = (Date.now() - parseDbTime(c.last_seen)) / 3_600_000;
       if (hours < 24) score -= 6;
     }
     if (score > bestScore) {

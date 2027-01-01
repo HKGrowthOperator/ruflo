@@ -55,6 +55,7 @@ export function buildDailyPlan(
   competencies: PlannerCompetency[],
   opts: { mode: PlanMode; minutes: number; now: Date },
 ): PlannedItem[] {
+  if (opts.minutes <= 0) return []; // bewusst freier Tag
   const totalItems = Math.max(4, Math.min(40, Math.round(opts.minutes / MINUTES_PER_ITEM)));
   const mix = dailyMix(opts.mode);
   const areaCount: Record<string, number> = {};

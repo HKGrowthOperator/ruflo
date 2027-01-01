@@ -6,7 +6,7 @@ import { getDb } from '../db';
 import { assembleDiagnosis, type DiagnosisCandidate } from '../domain/diagnosis';
 import type { MainArea, QuestionType } from '../domain/types';
 
-export function buildDiagnosisSet(userId: number): string[] {
+function buildDiagnosisSet(userId: number): string[] {
   const db = getDb();
   const rows = db
     .prepare(
@@ -37,8 +37,56 @@ export function buildDiagnosisSet(userId: number): string[] {
   return assembleDiagnosis(candidates, 28).map((c) => c.id);
 }
 
-export function markDiagnosed(userId: number): void {
-  getDb().prepare(`UPDATE learner_profiles SET diagnosed_at = datetime('now') WHERE user_id = ?`).run(userId);
+export interface DiagnosisState {
+  total: number;
+  done: number;
+  completed: boolean;
+  /** noch offene Fragen in fester Reihenfolge */
+  openQuestionIds: string[];
+}
+
+/**
+ * Die Eingangsdiagnose wird einmal zusammengestellt und bleibt dann fest:
+ * Abbrechen oder Neuladen setzt an derselben Stelle fort.
+ */
+export function diagnosisState(userId: number): DiagnosisState {
+  const db = getDb();
+  const load = () =>
+    db
+      .prepare(
+        `SELECT d.question_id, d.answered_at FROM diagnosis_items d
+         JOIN questions q ON q.id = d.question_id
+         WHERE d.user_id = ? AND (d.answered_at IS NOT NULL OR q.status = 'freigegeben')
+         ORDER BY d.position`,
+      )
+      .all(userId) as { question_id: string; answered_at: string | null }[];
+
+  let items = load();
+  if (items.length === 0 && !isDiagnosed(userId)) {
+    const ins = db.prepare('INSERT OR IGNORE INTO diagnosis_items (user_id, question_id, position) VALUES (?, ?, ?)');
+    db.transaction(() => buildDiagnosisSet(userId).forEach((id, i) => ins.run(userId, id, i)))();
+    items = load();
+  }
+  const open = items.filter((i) => !i.answered_at).map((i) => i.question_id);
+  const completed = isDiagnosed(userId) || (items.length > 0 && open.length === 0);
+  return { total: items.length, done: items.length - open.length, completed, openQuestionIds: completed ? [] : open };
+}
+
+/** Gehört die Frage zur laufenden Diagnose und ist sie noch offen? */
+export function isOpenDiagnosisQuestion(userId: number, questionId: string): boolean {
+  return diagnosisState(userId).openQuestionIds.includes(questionId);
+}
+
+/** Hakt eine Diagnosefrage ab; nach der letzten gilt das Profil als diagnostiziert. */
+export function completeDiagnosisQuestion(userId: number, questionId: string): void {
+  getDb()
+    .prepare(`UPDATE diagnosis_items SET answered_at = datetime('now') WHERE user_id = ? AND question_id = ?`)
+    .run(userId, questionId);
+  if (diagnosisState(userId).completed) markDiagnosed(userId);
+}
+
+function markDiagnosed(userId: number): void {
+  getDb().prepare(`UPDATE learner_profiles SET diagnosed_at = datetime('now') WHERE user_id = ? AND diagnosed_at IS NULL`).run(userId);
 }
 
 export function isDiagnosed(userId: number): boolean {

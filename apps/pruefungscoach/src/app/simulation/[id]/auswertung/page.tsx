@@ -4,6 +4,7 @@ import { notFound, redirect } from 'next/navigation';
 import { currentUser } from '@/lib/auth';
 import { getDb } from '@/lib/db';
 import { ERROR_CODE_LABELS, MAIN_AREA_LABELS, type ErrorCode, type MainArea } from '@/lib/domain/types';
+import { PASS_PERCENT } from '@/lib/domain/readiness';
 import type { SimEvaluation } from '@/lib/services/simulations';
 
 export const dynamic = 'force-dynamic';
@@ -29,7 +30,7 @@ export default async function AuswertungPage({ params }: { params: Promise<{ id:
   if (!sim.submitted_at || !sim.score_json) redirect(`/simulation/${id}`);
 
   const ev = JSON.parse(sim.score_json) as SimEvaluation;
-  const percentColor = ev.percent >= 60 ? 'text-emerald-600' : ev.percent >= 45 ? 'text-amber-600' : 'text-red-600';
+  const percentColor = ev.percent >= PASS_PERCENT + 10 ? 'text-emerald-600' : ev.percent >= PASS_PERCENT - 10 ? 'text-amber-600' : 'text-red-600';
 
   return (
     <div className="space-y-5">
@@ -40,11 +41,13 @@ export default async function AuswertungPage({ params }: { params: Promise<{ id:
           {ev.totalPoints} von {ev.maxPoints} Punkten · {Math.round(ev.timeUsedS / 60)} min gebraucht
         </p>
         <p className="mt-2 text-sm font-medium">
-          {ev.percent >= 60
-            ? 'Damit wärst du im bestandenen Bereich. Jetzt stabilisieren.'
-            : ev.percent >= 45
-              ? 'Knapp unter der Schwelle — der Reparaturplan zeigt die schnellsten Punkte.'
-              : 'Noch deutlicher Rückstand — konzentriere dich auf die Reparaturthemen unten.'}
+          {ev.percent >= PASS_PERCENT + 10
+            ? 'Damit hättest du mit Reserve bestanden. Jetzt stabilisieren.'
+            : ev.percent >= PASS_PERCENT
+              ? 'Knapp bestanden, aber ohne Reserve. Der Reparaturplan zeigt die schnellsten Punkte.'
+            : ev.percent >= PASS_PERCENT - 10
+              ? 'Knapp unter der Bestehensgrenze von 50 %. Der Reparaturplan zeigt die schnellsten Punkte.'
+              : 'Noch deutlicher Rückstand. Konzentriere dich auf die Reparaturthemen unten.'}
         </p>
       </section>
 
@@ -91,7 +94,7 @@ export default async function AuswertungPage({ params }: { params: Promise<{ id:
         <section className="card">
           <h2 className="mb-1 text-sm font-semibold text-ink-700">Reparaturplan — hier liegen deine Punkte</h2>
           <p className="mb-3 text-xs text-ink-500">
-            Diese Kompetenzen sind bereits in deinen nächsten Tagesplan eingeflossen.
+            Diese Themen stehen jetzt ganz vorne in deinem heutigen Lernplan.
           </p>
           <ol className="list-decimal space-y-1 pl-5 text-sm">
             {ev.repairPlan.map((r) => (

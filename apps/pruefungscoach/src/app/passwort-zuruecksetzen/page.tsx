@@ -2,6 +2,7 @@
 
 import { Suspense, useState } from 'react';
 import Link from 'next/link';
+import { api } from '@/lib/client-api';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 function ResetForm() {
@@ -17,18 +18,18 @@ function ResetForm() {
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const res = await fetch('/api/auth/reset', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ token, password }),
-    });
-    setBusy(false);
-    if (res.ok) setDone(true);
-    else setError((await res.json() as { error?: string }).error ?? 'Fehler');
+    try {
+      await api('/api/auth/reset', { method: 'POST', body: { token, password } });
+      setDone(true);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
   }
 
   if (!token) {
-    return <p className="card text-sm text-red-700">Ungültiger Link — kein Token gefunden.</p>;
+    return <p className="card text-sm text-red-700">Dieser Link ist unvollständig. Bitte fordere einen neuen an.</p>;
   }
   if (done) {
     return (
@@ -44,7 +45,7 @@ function ResetForm() {
         <label className="label" htmlFor="pw">Neues Passwort (min. 8 Zeichen)</label>
         <input id="pw" type="password" className="input" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} />
       </div>
-      {error && <p className="text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <button className="btn-primary w-full" disabled={busy}>{busy ? 'Speichert…' : 'Passwort festlegen'}</button>
       <Link href="/login" className="block text-center text-sm text-ink-500 hover:text-ink-800">Zur Anmeldung</Link>
     </form>

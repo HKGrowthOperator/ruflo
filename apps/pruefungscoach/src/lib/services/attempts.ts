@@ -12,6 +12,7 @@ import {
   type CompetencyScores,
 } from '../domain/mastery';
 import { daysUntil } from '../domain/modes';
+import { parseDbTime } from '../domain/time';
 import { estimateStage, nextReviewAt, stageAfterFailure, stageAfterSuccess } from '../domain/scheduler';
 import {
   gradeChoice,
@@ -22,7 +23,7 @@ import {
   type GradeOutcome,
 } from '../domain/scoring';
 import type { AttemptResult, Confidence, ErrorCode, HelpLevel, Question } from '../domain/types';
-import { loadQuestion } from './questions';
+import { displayChoices, loadQuestion } from './questions';
 
 export interface SubmitAttemptInput {
   userId: number;
@@ -31,11 +32,10 @@ export interface SubmitAttemptInput {
   answer: AnswerPayload;
   helpLevel: HelpLevel;
   confidence: Confidence | null;
-  timeTakenSeconds: number;
+  /** null = Einzelzeit unbekannt (Simulation) */
+  timeTakenSeconds: number | null;
   planItemId?: number;
   simId?: number;
-  /** Simulation: nur speichern, nicht sofort bewerten (§20) */
-  deferGrading?: boolean;
 }
 
 export interface AttemptFeedback {
@@ -43,6 +43,8 @@ export interface AttemptFeedback {
   evalSource: 'ai' | 'deterministic';
   aiFeedback: string | null;
   modelAnswer: string;
+  /** Erwartungshorizont mit Treffern (freie Antworten) */
+  criteria: { text: string; points: number; met: boolean }[];
   choiceExplanations: { id: string; text: string; correct: boolean; explanation: string | null }[];
   masteryAfter: number;
   statusAfter: string;
@@ -50,7 +52,13 @@ export interface AttemptFeedback {
   attemptId: number;
 }
 
-export async function gradeAnswer(question: Question, answer: AnswerPayload): Promise<{ outcome: GradeOutcome; evalSource: 'ai' | 'deterministic'; aiFeedback: string | null }> {
+export interface GradedAnswer {
+  outcome: GradeOutcome;
+  evalSource: 'ai' | 'deterministic';
+  aiFeedback: string | null;
+}
+
+export async function gradeAnswer(question: Question, answer: AnswerPayload): Promise<GradedAnswer> {
   switch (question.qtype) {
     case 'single_choice':
     case 'multiple_choice': {
@@ -102,12 +110,17 @@ interface LearnerCompRow {
 }
 
 export async function submitAttempt(input: SubmitAttemptInput): Promise<AttemptFeedback> {
-  const db = getDb();
   const question = loadQuestion(input.questionId);
   if (!question) throw new Error(`Frage ${input.questionId} nicht gefunden`);
+  const graded = await gradeAnswer(question, input.answer);
+  return getDb().transaction(() => recordAttempt(input, question, graded))();
+}
 
-  const { outcome, evalSource, aiFeedback } = await gradeAnswer(question, input.answer);
-  const overTime = input.timeTakenSeconds > question.timeSeconds * 1.5;
+/** Speichert einen bewerteten Versuch und schreibt den Lernstand fort (synchron, transaktionsfähig). */
+export function recordAttempt(input: SubmitAttemptInput, question: Question, graded: GradedAnswer): AttemptFeedback {
+  const db = getDb();
+  const { outcome, evalSource, aiFeedback } = graded;
+  const overTime = input.timeTakenSeconds !== null && input.timeTakenSeconds > question.timeSeconds * 1.5;
 
   const result: AttemptResult = {
     correct: outcome.correct,
@@ -140,7 +153,7 @@ export async function submitAttempt(input: SubmitAttemptInput): Promise<AttemptF
     JSON.stringify(outcome.errorCodes),
     input.helpLevel,
     input.confidence,
-    input.timeTakenSeconds,
+    input.timeTakenSeconds ?? 0,
     overTime ? 1 : 0,
     evalSource,
     JSON.stringify({ level: outcome.level, metCriteria: outcome.metCriteria, aiFeedback }),
@@ -179,7 +192,7 @@ export async function submitAttempt(input: SubmitAttemptInput): Promise<AttemptF
       : { ...INITIAL_SCORES };
 
     const daysSinceLastReview = row?.last_reviewed_at
-      ? Math.max(0, (Date.now() - new Date(row.last_reviewed_at).getTime()) / 86_400_000)
+      ? Math.max(0, (Date.now() - parseDbTime(row.last_reviewed_at)) / 86_400_000)
       : 0;
 
     const identicalRepeat =
@@ -200,7 +213,7 @@ export async function submitAttempt(input: SubmitAttemptInput): Promise<AttemptF
       | { mastery_threshold: number }
       | undefined;
     const overdueDays = row?.next_review_at
-      ? Math.max(0, (Date.now() - new Date(row.next_review_at).getTime()) / 86_400_000)
+      ? Math.max(0, (Date.now() - parseDbTime(row.next_review_at)) / 86_400_000)
       : 0;
     const status = deriveStatus(next, { masteryThreshold: thresholdRow?.mastery_threshold ?? 0.7, overdueDays });
 
@@ -279,7 +292,8 @@ export async function submitAttempt(input: SubmitAttemptInput): Promise<AttemptF
 
     // Plan-Item abhaken
     if (input.planItemId) {
-      db.prepare(`UPDATE study_plan_items SET status = 'done', completed_at = datetime('now') WHERE id = ?`).run(input.planItemId);
+      db.prepare(`UPDATE study_plan_items SET status = 'done', completed_at = datetime('now') 
+        WHERE id = ? AND plan_id IN (SELECT id FROM study_plans WHERE user_id = ?)`).run(input.planItemId, input.userId);
     }
   }
 
@@ -288,7 +302,8 @@ export async function submitAttempt(input: SubmitAttemptInput): Promise<AttemptF
     evalSource,
     aiFeedback,
     modelAnswer: question.modelAnswer,
-    choiceExplanations: question.choices.map((c) => ({
+    criteria: question.criteria.map((c) => ({ text: c.text, points: c.points, met: outcome.metCriteria.includes(c.id) })),
+    choiceExplanations: displayChoices(question, input.userId).map((c) => ({
       id: c.id,
       text: c.text,
       correct: c.correct,

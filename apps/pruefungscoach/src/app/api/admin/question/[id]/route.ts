@@ -11,7 +11,6 @@ const schema = z.object({
   status: z.enum(CONTENT_STATUSES).optional(),
   difficulty: z.number().int().min(1).max(5).optional(),
   exam_relevance: z.number().int().min(1).max(5).optional(),
-  points: z.number().min(1).max(20).optional(),
 });
 
 export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }> }): Promise<NextResponse> {
@@ -28,7 +27,7 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }>
     if (fields.length === 0) return { ok: true };
     const setClause = fields.map(([k]) => `${k} = ?`).join(', ');
     const values = fields.map(([, v]) => v);
-    db.prepare(`UPDATE questions SET ${setClause}, version = version + 1 WHERE id = ?`).run(...values, id);
+    db.prepare(`UPDATE questions SET ${setClause}, version = version + 1, admin_edited = 1 WHERE id = ?`).run(...values, id);
     return { ok: true, version: existing.version + 1 };
   });
 }

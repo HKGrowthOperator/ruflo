@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getDb } from '@/lib/db';
 import { withUser } from '@/lib/api-helpers';
+import { simDeadlineMs } from '@/lib/services/simulations';
 import { loadQuestion, toPublicQuestion } from '@/lib/services/questions';
 
 /** Simulationszustand: Fragen (ohne Lösungen), Antworten, Restzeit. */
@@ -16,8 +17,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
       .prepare('SELECT question_id, position, answer_json, flagged FROM simulation_items WHERE sim_id = ? ORDER BY position')
       .all(sim.id) as { question_id: string; position: number; answer_json: string | null; flagged: number }[];
 
-    const startedMs = new Date(`${sim.started_at.replace(' ', 'T')}Z`).getTime();
-    const remainingS = Math.max(0, sim.time_limit_s - Math.round((Date.now() - startedMs) / 1000));
+    const remainingS = Math.max(0, Math.round((simDeadlineMs(sim) - Date.now()) / 1000));
 
     return {
       simId: sim.id,
@@ -32,7 +32,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
           flagged: it.flagged === 1,
           answered: it.answer_json !== null,
           answer: it.answer_json ? JSON.parse(it.answer_json) : null,
-          question: q ? toPublicQuestion(q) : null,
+          question: q ? toPublicQuestion(q, user.id) : null,
         };
       }),
     };

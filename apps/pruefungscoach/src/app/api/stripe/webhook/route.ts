@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server';
 import type Stripe from 'stripe';
-import { getDb } from '@/lib/db';
 import { verifyWebhook } from '@/lib/payments/stripe';
-import { grantPaid } from '@/lib/services/entitlements';
+import { handleStripeEvent } from '@/lib/services/stripeEvents';
 
 /**
  * Stripe-Webhook: schaltet nach erfolgreicher Zahlung den Vollzugang frei.
@@ -21,23 +20,6 @@ export async function POST(req: Request): Promise<NextResponse> {
     return NextResponse.json({ error: 'Ungültige Signatur' }, { status: 400 });
   }
 
-  const db = getDb();
-  // Idempotenz: jedes Event nur einmal verarbeiten
-  const already = db.prepare('SELECT id FROM stripe_events WHERE id = ?').get(event.id);
-  if (already) return NextResponse.json({ received: true, duplicate: true });
-  db.prepare('INSERT INTO stripe_events (id, type) VALUES (?, ?)').run(event.id, event.type);
-
-  if (event.type === 'checkout.session.completed') {
-    const session = event.data.object as Stripe.Checkout.Session;
-    const userId = Number(session.metadata?.userId ?? session.client_reference_id);
-    if (userId && session.payment_status === 'paid') {
-      grantPaid(userId, {
-        source: 'purchase',
-        stripeCustomerId: typeof session.customer === 'string' ? session.customer : undefined,
-        checkoutSession: session.id,
-      });
-    }
-  }
-
+  handleStripeEvent(event);
   return NextResponse.json({ received: true });
 }

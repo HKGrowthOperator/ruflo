@@ -31,6 +31,7 @@ export async function createSession(userId: number): Promise<void> {
   const id = randomBytes(32).toString('hex');
   const expires = new Date(Date.now() + SESSION_DAYS * 86_400_000);
   db.prepare('INSERT INTO auth_sessions (id, user_id, expires_at) VALUES (?, ?, ?)').run(id, userId, expires.toISOString());
+  db.prepare('DELETE FROM auth_sessions WHERE expires_at <= ?').run(new Date().toISOString());
   const jar = await cookies();
   jar.set(SESSION_COOKIE, id, {
     httpOnly: true,
@@ -50,6 +51,12 @@ export async function destroySession(): Promise<void> {
   }
 }
 
+/** Beendet alle anderen Sitzungen des Nutzers (nach Passwortänderung). */
+export async function destroyOtherSessions(userId: number): Promise<void> {
+  const id = (await cookies()).get(SESSION_COOKIE)?.value ?? '';
+  getDb().prepare('DELETE FROM auth_sessions WHERE user_id = ? AND id != ?').run(userId, id);
+}
+
 export async function currentUser(): Promise<SessionUser | null> {
   const jar = await cookies();
   const id = jar.get(SESSION_COOKIE)?.value;
@@ -59,9 +66,9 @@ export async function currentUser(): Promise<SessionUser | null> {
     .prepare(
       `SELECT u.id, u.email, u.display_name AS displayName, u.role
        FROM auth_sessions s JOIN users u ON u.id = s.user_id
-       WHERE s.id = ? AND s.expires_at > datetime('now')`,
+       WHERE s.id = ? AND s.expires_at > ?`,
     )
-    .get(id) as SessionUser | undefined;
+    .get(id, new Date().toISOString()) as SessionUser | undefined;
   return row ?? null;
 }
 

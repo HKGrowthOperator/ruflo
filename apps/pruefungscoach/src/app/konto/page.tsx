@@ -45,6 +45,12 @@ export default async function KontoPage() {
         )}
       </section>
 
+      <section className="card space-y-2">
+        <p className="text-sm font-semibold text-ink-700">Lernprofil</p>
+        <p className="text-sm text-ink-600">Prüfungstermin, Lernzeiten und Ziel anpassen. Dein Lernstand bleibt erhalten.</p>
+        <Link href="/onboarding" className="btn-secondary inline-flex">Prüfungstermin ändern</Link>
+      </section>
+
       <section className="card">
         <p className="mb-3 text-sm font-semibold text-ink-700">Passwort ändern</p>
         <ChangePasswordForm />

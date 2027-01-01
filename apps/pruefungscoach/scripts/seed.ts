@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { scryptSync, randomBytes } from 'node:crypto';
+import { demoAccountsEnabled } from '../src/lib/config';
 import { getDb } from '../src/lib/db';
 import { zCompetencyFile, zQuestionFile, type CompetencySeed, type QuestionSeed } from '../src/lib/domain/seed-schema';
 
@@ -95,11 +96,16 @@ const insCriterion = db.prepare(`INSERT INTO answer_criteria
   (question_id, id, text, points, required, keywords, synonyms, misconception_codes)
   VALUES (?, ?, ?, ?, ?, ?, ?, ?)`);
 
+const adminEdited = new Set(
+  (db.prepare('SELECT id FROM questions WHERE admin_edited = 1').all() as { id: string }[]).map((r) => r.id),
+);
+
 const seedAll = db.transaction(() => {
   for (const c of competencies) {
     upsertComp.run({ ...c, prerequisites: JSON.stringify(c.prerequisites) });
   }
   for (const q of questions) {
+    if (adminEdited.has(q.id)) continue; // im Admin geändert oder gesperrt: nicht überschreiben
     upsertQuestion.run({
       id: q.id,
       source_id: q.source_ref,
@@ -146,30 +152,31 @@ const insUser = db.prepare(`
   INSERT INTO users (email, password_hash, display_name, role) VALUES (?, ?, ?, ?)
   ON CONFLICT(email) DO NOTHING
 `);
-// In Produktion über ADMIN_EMAIL/ADMIN_PASSWORD setzen; Demo-Lerner nur anlegen,
-// wenn kein eigenes Admin-Passwort gesetzt ist (lokaler Entwicklungsmodus).
-const adminEmail = process.env.ADMIN_EMAIL || 'admin@coach.local';
-const adminPassword = process.env.ADMIN_PASSWORD || 'admin1234';
-insUser.run(adminEmail.toLowerCase(), hashPassword(adminPassword), 'Admin', 'admin');
-if (!process.env.ADMIN_PASSWORD) {
-  insUser.run('azubi@coach.local', hashPassword('azubi1234'), 'Azubi', 'learner');
-}
-
-// Demo-Accounts bekommen dauerhaften Vollzugang (damit sie auch mit aktivierter
-// Bezahlung zum Testen funktionieren).
+// Dauerhafter Vollzugang, damit Admin und Demo auch mit aktiver Bezahlung testen können.
 const grantAccess = db.prepare(`
   INSERT INTO entitlements (user_id, plan, source, granted_at)
   SELECT id, 'paid', 'admin', datetime('now') FROM users WHERE email = ?
   ON CONFLICT(user_id) DO UPDATE SET plan = 'paid', source = 'admin'
 `);
-grantAccess.run(adminEmail.toLowerCase());
-if (!process.env.ADMIN_PASSWORD) grantAccess.run('azubi@coach.local');
+const addAccount = (email: string, password: string, name: string, role: 'admin' | 'learner') => {
+  insUser.run(email.toLowerCase(), hashPassword(password), name, role);
+  grantAccess.run(email.toLowerCase());
+};
+
+// Öffentlich bekannte Demo-Zugänge gibt es nur in der lokalen Entwicklung.
+if (process.env.ADMIN_PASSWORD) {
+  const email = process.env.ADMIN_EMAIL || 'admin@coach.local';
+  addAccount(email, process.env.ADMIN_PASSWORD, 'Admin', 'admin');
+  console.log(`Admin-Account: ${email}`);
+} else if (demoAccountsEnabled()) {
+  addAccount('admin@coach.local', 'admin1234', 'Admin', 'admin');
+  addAccount('azubi@coach.local', 'azubi1234', 'Azubi', 'learner');
+  console.log('Demo-Accounts: admin@coach.local/admin1234, azubi@coach.local/azubi1234');
+} else {
+  console.warn('WARNUNG: ADMIN_PASSWORD fehlt – es wurde kein Admin-Account angelegt.');
+}
 
 const nComp = (db.prepare('SELECT COUNT(*) n FROM competencies').get() as { n: number }).n;
 const nQ = (db.prepare('SELECT COUNT(*) n FROM questions').get() as { n: number }).n;
 console.log(`Seed fertig: ${nComp} Kompetenzen, ${nQ} Fragen, ${SOURCES.length} Quellen.`);
-if (process.env.ADMIN_PASSWORD) {
-  console.log(`Admin-Account: ${adminEmail}`);
-} else {
-  console.log('Accounts: admin@coach.local/admin1234, azubi@coach.local/azubi1234');
-}
+if (adminEdited.size > 0) console.log(`${adminEdited.size} im Admin bearbeitete Fragen wurden nicht überschrieben.`);
