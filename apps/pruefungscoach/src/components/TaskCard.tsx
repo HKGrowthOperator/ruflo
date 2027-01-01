@@ -5,6 +5,7 @@
  * Antwortsicherheit (§5), gestufte Hilfen (§18) und Feedback-Anzeige.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { parseGermanNumber } from '@/lib/domain/number-input';
 
 export interface PublicQuestionDto {
   id: string;
@@ -41,7 +42,9 @@ export interface FeedbackDto {
     level: number;
   };
   aiFeedback: string | null;
+  evalSource: 'ai' | 'deterministic';
   modelAnswer: string;
+  criteria: { text: string; points: number; met: boolean }[];
   choiceExplanations: { id: string; text: string; correct: boolean; explanation: string | null }[];
   masteryAfter: number;
   statusAfter: string;
@@ -60,19 +63,23 @@ const CONFIDENCE_OPTIONS = [
   { value: 'sehr_sicher', label: 'Sehr sicher' },
 ] as const;
 
+/** Buchstabe nach Anzeigeposition, weil die Antworten gemischt werden. */
+const optionLetter = (i: number) => String.fromCharCode(65 + i);
+
 interface TaskCardProps {
   question: PublicQuestionDto;
   allowHelp: boolean;
   askConfidence: boolean;
-  /** null = Antwort nur einsammeln (Simulation), sonst Submit-Handler mit Feedback */
+  /** null = Antwort nur einsammeln (Simulation), sonst Feedback. Wirft bei Fehlern, die Aufgabe bleibt dann stehen. */
   onSubmit: (answer: AnswerPayloadDto, meta: { helpLevel: number; confidence: string | null; timeTakenSeconds: number }) => Promise<FeedbackDto | null>;
   onNext: () => void;
   /** Autosave-Handler für Simulationsmodus */
   onDraftChange?: (answer: AnswerPayloadDto) => void;
+  submitLabel?: string;
   initialAnswer?: AnswerPayloadDto | null;
 }
 
-export function TaskCard({ question, allowHelp, askConfidence, onSubmit, onNext, onDraftChange, initialAnswer }: TaskCardProps) {
+export function TaskCard({ question, allowHelp, askConfidence, onSubmit, onNext, onDraftChange, initialAnswer, submitLabel }: TaskCardProps) {
   const [selected, setSelected] = useState<string[]>([]);
   const [numberValue, setNumberValue] = useState('');
   const [numberUnit, setNumberUnit] = useState('');
@@ -84,6 +91,9 @@ export function TaskCard({ question, allowHelp, askConfidence, onSubmit, onNext,
   const [hint, setHint] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<FeedbackDto | null>(null);
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  /** Hat der Azubi selbst etwas eingegeben? Vorbelegte Reihenfolgen zählen nicht als Antwort. */
+  const [touched, setTouched] = useState(false);
   const startRef = useRef(Date.now());
 
   // Reset bei Fragenwechsel
@@ -92,10 +102,11 @@ export function TaskCard({ question, allowHelp, askConfidence, onSubmit, onNext,
     setOrder(question.orderingItems ?? []);
     setMatches({}); setText(''); setConfidence(null);
     setHelpLevel(0); setHint(null); setFeedback(null); setBusy(false);
+    setError(null); setTouched(false);
     startRef.current = Date.now();
     if (initialAnswer) {
       if (initialAnswer.kind === 'choice') setSelected(initialAnswer.selected);
-      if (initialAnswer.kind === 'number') { setNumberValue(initialAnswer.value?.toString() ?? ''); setNumberUnit(initialAnswer.unit); }
+      if (initialAnswer.kind === 'number') { setNumberValue(initialAnswer.value?.toString().replace('.', ',') ?? ''); setNumberUnit(initialAnswer.unit); }
       if (initialAnswer.kind === 'ordering' && initialAnswer.order.length) setOrder(initialAnswer.order);
       if (initialAnswer.kind === 'matching') setMatches(Object.fromEntries(initialAnswer.pairs.map((p) => [p.left, p.right])));
       if (initialAnswer.kind === 'text') setText(initialAnswer.text);
@@ -108,7 +119,7 @@ export function TaskCard({ question, allowHelp, askConfidence, onSubmit, onNext,
       case 'multiple_choice':
         return { kind: 'choice', selected };
       case 'number_unit':
-        return { kind: 'number', value: numberValue.trim() === '' ? null : Number(numberValue.replace(',', '.')), unit: numberUnit };
+        return { kind: 'number', value: parseGermanNumber(numberValue), unit: numberUnit };
       case 'ordering':
         return { kind: 'ordering', order };
       case 'matching':
@@ -119,22 +130,26 @@ export function TaskCard({ question, allowHelp, askConfidence, onSubmit, onNext,
   }, [question, selected, numberValue, numberUnit, order, matches, text]);
 
   useEffect(() => {
-    onDraftChange?.(answer);
-  }, [answer]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (touched) onDraftChange?.(answer);
+  }, [answer, touched]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const answered =
     (answer.kind === 'choice' && answer.selected.length > 0) ||
     (answer.kind === 'number' && answer.value !== null) ||
-    (answer.kind === 'ordering') ||
-    (answer.kind === 'matching' && Object.keys(matches).length > 0) ||
+    (answer.kind === 'ordering' && (touched || initialAnswer?.kind === 'ordering')) ||
+    (answer.kind === 'matching' && answer.pairs.some((p) => p.right)) ||
     (answer.kind === 'text' && answer.text.trim().length > 0);
 
   async function loadHint(level: number) {
-    setHelpLevel(level);
-    const res = await fetch(`/api/question/${question.id}/hint?level=${level}`);
-    if (res.ok) {
+    setError(null);
+    try {
+      const res = await fetch(`/api/question/${question.id}/hint?level=${level}`);
+      if (!res.ok) throw new Error();
       const data = (await res.json()) as { hint: string };
       setHint(data.hint);
+      setHelpLevel(level);
+    } catch {
+      setError('Die Hilfe konnte nicht geladen werden. Bitte versuche es noch einmal.');
     }
   }
 
@@ -142,18 +157,28 @@ export function TaskCard({ question, allowHelp, askConfidence, onSubmit, onNext,
     if (busy) return;
     setBusy(true);
     const timeTakenSeconds = Math.round((Date.now() - startRef.current) / 1000);
-    const fb = await onSubmit(answer, { helpLevel, confidence, timeTakenSeconds });
-    setFeedback(fb);
-    setBusy(false);
-    if (!fb) onNext();
+    setError(null);
+    try {
+      const fb = await onSubmit(answer, { helpLevel, confidence, timeTakenSeconds });
+      setFeedback(fb);
+      if (!fb) onNext();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
   }
 
+  const numberInvalid = numberValue.trim() !== '' && parseGermanNumber(numberValue) === null;
+
   const toggleChoice = (id: string) => {
+    setTouched(true);
     if (question.qtype === 'single_choice') setSelected([id]);
     else setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
   const move = (idx: number, dir: -1 | 1) => {
+    setTouched(true);
     setOrder((prev) => {
       const next = [...prev];
       const j = idx + dir;
@@ -183,9 +208,10 @@ export function TaskCard({ question, allowHelp, askConfidence, onSubmit, onNext,
         <div className="space-y-3">
           {(question.qtype === 'single_choice' || question.qtype === 'multiple_choice') && (
             <div className="space-y-2">
-              {question.choices.map((c) => (
+              {question.choices.map((c, i) => (
                 <button
                   key={c.id}
+                  aria-pressed={selected.includes(c.id)}
                   onClick={() => toggleChoice(c.id)}
                   className={`w-full rounded-xl border px-4 py-3 text-left text-sm transition-colors ${
                     selected.includes(c.id)
@@ -193,7 +219,7 @@ export function TaskCard({ question, allowHelp, askConfidence, onSubmit, onNext,
                       : 'border-ink-200 bg-white hover:border-ink-300'
                   }`}
                 >
-                  <span className="mr-2 font-semibold uppercase">{c.id})</span>
+                  <span className="mr-2 font-semibold">{optionLetter(i)})</span>
                   {c.text}
                 </button>
               ))}
@@ -205,12 +231,17 @@ export function TaskCard({ question, allowHelp, askConfidence, onSubmit, onNext,
 
           {question.qtype === 'number_unit' && (
             <div className="flex gap-2">
-              <input className="input flex-1" inputMode="decimal" placeholder="Wert" value={numberValue} onChange={(e) => setNumberValue(e.target.value)} />
-              <input className="input w-32" placeholder="Einheit" value={numberUnit} onChange={(e) => setNumberUnit(e.target.value)} />
+              <input className="input flex-1" inputMode="decimal" placeholder="Wert" value={numberValue} aria-label="Wert" aria-invalid={numberInvalid} onChange={(e) => { setTouched(true); setNumberValue(e.target.value); }} />
+              <input className="input w-32" placeholder="Einheit" value={numberUnit} aria-label="Einheit" onChange={(e) => { setTouched(true); setNumberUnit(e.target.value); }} />
             </div>
+          )}
+          {question.qtype === 'number_unit' && numberInvalid && (
+            <p className="text-sm text-red-700">Bitte gib nur eine Zahl ein, zum Beispiel 12,5. Die Einheit gehört ins Feld daneben.</p>
           )}
 
           {question.qtype === 'ordering' && (
+            <>
+            <p className="text-xs text-ink-500">Bringe die Schritte mit den Pfeilen in die richtige Reihenfolge.</p>
             <ol className="space-y-2">
               {order.map((step, i) => (
                 <li key={step} className="flex items-center gap-2 rounded-xl border border-ink-200 bg-white px-3 py-2 text-sm">
@@ -221,6 +252,10 @@ export function TaskCard({ question, allowHelp, askConfidence, onSubmit, onNext,
                 </li>
               ))}
             </ol>
+            {!touched && initialAnswer?.kind !== 'ordering' && (
+              <button type="button" className="btn-ghost text-sm" onClick={() => setTouched(true)}>Reihenfolge stimmt schon so</button>
+            )}
+            </>
           )}
 
           {question.qtype === 'matching' && (
@@ -228,7 +263,7 @@ export function TaskCard({ question, allowHelp, askConfidence, onSubmit, onNext,
               {(question.matchingLeft ?? []).map((l) => (
                 <div key={l} className="flex items-center gap-2">
                   <span className="flex-1 rounded-xl border border-ink-200 bg-white px-3 py-2 text-sm">{l}</span>
-                  <select className="input flex-1" value={matches[l] ?? ''} onChange={(e) => setMatches((m) => ({ ...m, [l]: e.target.value }))}>
+                  <select className="input flex-1" value={matches[l] ?? ''} aria-label={`Zuordnung für ${l}`} onChange={(e) => { setTouched(true); setMatches((m) => ({ ...m, [l]: e.target.value })); }}>
                     <option value="">– zuordnen –</option>
                     {(question.matchingRight ?? []).map((r) => (
                       <option key={r} value={r}>{r}</option>
@@ -244,10 +279,14 @@ export function TaskCard({ question, allowHelp, askConfidence, onSubmit, onNext,
               className="input min-h-32"
               placeholder="Deine Antwort — Fachbegriffe, Begründung, ggf. Reihenfolge…"
               value={text}
-              onChange={(e) => setText(e.target.value)}
+              aria-label="Deine Antwort"
+              maxLength={8000}
+              onChange={(e) => { setTouched(true); setText(e.target.value); }}
               rows={question.qtype === 'short_text' ? 4 : 8}
             />
           )}
+
+          {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
 
           {hint && (
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 whitespace-pre-wrap">
@@ -281,7 +320,7 @@ export function TaskCard({ question, allowHelp, askConfidence, onSubmit, onNext,
               </button>
             ) : <span />}
             <button className="btn-primary" onClick={submit} disabled={!answered || busy || (askConfidence && !confidence)}>
-              {busy ? 'Wird bewertet…' : 'Antwort abgeben'}
+              {busy ? (submitLabel ? 'Wird gespeichert…' : 'Wird bewertet…') : submitLabel ?? 'Antwort abgeben'}
             </button>
           </div>
         </div>
@@ -306,18 +345,38 @@ export function TaskCard({ question, allowHelp, askConfidence, onSubmit, onNext,
 
           {feedback.choiceExplanations.length > 0 && (
             <div className="space-y-1.5">
-              {feedback.choiceExplanations.map((c) => (
+              {feedback.choiceExplanations.map((c, i) => (
                 <div
                   key={c.id}
                   className={`rounded-lg border px-3 py-2 text-sm ${
                     c.correct ? 'border-emerald-300 bg-emerald-50' : 'border-ink-200 bg-white'
                   }`}
                 >
-                  <span className="mr-1 font-semibold uppercase">{c.id})</span>
+                  <span className="mr-1 font-semibold">{optionLetter(i)})</span>
                   {c.text}
+                  {selected.includes(c.id) && <span className="ml-1 text-xs font-semibold text-ink-500">(deine Antwort)</span>}
                   {c.explanation && <p className="mt-0.5 text-xs text-ink-600">{c.explanation}</p>}
                 </div>
               ))}
+            </div>
+          )}
+
+          {feedback.criteria.length > 0 && (
+            <div className="rounded-xl border border-ink-200 bg-white p-3 text-sm">
+              <p className="mb-2 font-semibold text-ink-800">Dafür gibt es Punkte</p>
+              <ul className="space-y-1.5">
+                {feedback.criteria.map((c) => (
+                  <li key={c.text} className="flex gap-2">
+                    <span className={`w-20 shrink-0 font-semibold ${c.met ? 'text-emerald-700' : 'text-red-700'}`}>{c.met ? 'Erkannt' : 'Fehlt'}</span>
+                    <span>{c.text} ({c.points} P.)</span>
+                  </li>
+                ))}
+              </ul>
+              {feedback.evalSource === 'deterministic' && (
+                <p className="mt-2 text-xs text-ink-500">
+                  Automatisch nach Fachbegriffen bewertet. Hast du es sinngemäß richtig, aber anders formuliert, vergleiche mit der Musterlösung.
+                </p>
+              )}
             </div>
           )}
 

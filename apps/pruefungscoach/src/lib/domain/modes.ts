@@ -1,3 +1,4 @@
+import { berlinDate } from './time';
 import type { PlanMode } from './types';
 
 /** Automatische Modi nach Restzeit bis zur Prüfung (Masterbrief §16). */
@@ -21,8 +22,8 @@ export const PLAN_MODE_LABELS: Record<PlanMode, string> = {
   punkterettung: 'Punkterettung',
 };
 
+/** Kalendertage bis zum Termin in deutscher Zeit (heute = 0, morgen = 1, vorbei = negativ). */
 export function daysUntil(dateIso: string, now: Date = new Date()): number {
-  const exam = new Date(`${dateIso.slice(0, 10)}T08:00:00`);
-  const ms = exam.getTime() - now.getTime();
-  return Math.max(0, Math.ceil(ms / 86_400_000));
+  const ms = Date.parse(`${dateIso.slice(0, 10)}T00:00:00Z`) - Date.parse(`${berlinDate(now)}T00:00:00Z`);
+  return Math.round(ms / 86_400_000);
 }

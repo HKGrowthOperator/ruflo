@@ -4,9 +4,12 @@
  */
 import { getDb } from '../db';
 import { assembleSimulation, blueprintFor, categoryOf, type SimCandidate, type SimKind } from '../domain/simulation';
-import type { AnswerPayload } from '../domain/scoring';
-import type { ErrorCode, MainArea, QuestionType } from '../domain/types';
-import { gradeAnswer } from './attempts';
+import { isAnswered, type AnswerPayload } from '../domain/scoring';
+import { parseDbTime } from '../domain/time';
+import type { ErrorCode, MainArea, Question, QuestionType } from '../domain/types';
+import { ConflictError } from '../errors';
+import { gradeAnswer, recordAttempt, type GradedAnswer } from './attempts';
+import { prependToTodayPlan } from './plan';
 import { loadQuestion } from './questions';
 
 export function createSimulation(userId: number, kind: SimKind): number {
@@ -50,10 +53,31 @@ export function createSimulation(userId: number, kind: SimKind): number {
   return simId;
 }
 
-export function saveSimAnswer(simId: number, questionId: string, answer: AnswerPayload, flagged: boolean): void {
+/** Nachlauf für Speicherungen, die kurz vor Schluss abgeschickt wurden. */
+const SAVE_GRACE_S = 15;
+
+export function simDeadlineMs(sim: { started_at: string; time_limit_s: number }): number {
+  return parseDbTime(sim.started_at) + sim.time_limit_s * 1000;
+}
+
+/** Autosave: nur eigene, laufende Simulationen und nur innerhalb der Prüfungszeit. */
+export function saveSimAnswer(
+  userId: number,
+  simId: number,
+  questionId: string,
+  answer: AnswerPayload | null,
+  flagged: boolean,
+  now = Date.now(),
+): void {
   const db = getDb();
+  const sim = db.prepare('SELECT started_at, time_limit_s, submitted_at FROM simulations WHERE id = ? AND user_id = ?').get(simId, userId) as
+    | { started_at: string; time_limit_s: number; submitted_at: string | null }
+    | undefined;
+  if (!sim) throw new Error('Simulation nicht gefunden');
+  if (sim.submitted_at || submitting.has(simId)) throw new Error('Simulation bereits abgegeben');
+  if (now > simDeadlineMs(sim) + SAVE_GRACE_S * 1000) throw new ConflictError('Die Prüfungszeit ist abgelaufen.');
   db.prepare('UPDATE simulation_items SET answer_json = ?, flagged = ? WHERE sim_id = ? AND question_id = ?').run(
-    JSON.stringify(answer),
+    isAnswered(answer) ? JSON.stringify(answer) : null,
     flagged ? 1 : 0,
     simId,
     questionId,
@@ -71,8 +95,39 @@ export interface SimEvaluation {
   timeUsedS: number;
 }
 
-/** Abgabe: bewertet alle Items, aktualisiert Lernstände über attempts. */
-export async function submitSimulation(userId: number, simId: number): Promise<SimEvaluation> {
+/** Laufende Abgaben: Doppelklick und Zeitablauf teilen sich dieselbe Auswertung. */
+const submitting = new Map<number, Promise<SimEvaluation>>();
+
+export function submitSimulation(userId: number, simId: number): Promise<SimEvaluation> {
+  if (!ownsSimulation(userId, simId)) return Promise.reject(new Error('Simulation nicht gefunden'));
+  const running = submitting.get(simId);
+  if (running) return running;
+  const run = evaluateSimulation(userId, simId).finally(() => submitting.delete(simId));
+  submitting.set(simId, run);
+  return run;
+}
+
+function ownsSimulation(userId: number, simId: number): boolean {
+  return Boolean(getDb().prepare('SELECT 1 FROM simulations WHERE id = ? AND user_id = ?').get(simId, userId));
+}
+
+/** Antworten parallel bewerten (KI-Aufrufe sind langsam), Reihenfolge bleibt erhalten. */
+async function gradeAll<T, R>(items: T[], grade: (item: T) => Promise<R>, parallel = 6): Promise<R[]> {
+  const out: R[] = new Array(items.length);
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(parallel, items.length) }, async () => {
+      while (next < items.length) {
+        const i = next++;
+        out[i] = await grade(items[i]!);
+      }
+    }),
+  );
+  return out;
+}
+
+/** Abgabe: erst alles bewerten, dann Versuche, Lernstände und Ergebnis in einem Zug speichern. */
+async function evaluateSimulation(userId: number, simId: number): Promise<SimEvaluation> {
   const db = getDb();
   const sim = db.prepare('SELECT * FROM simulations WHERE id = ? AND user_id = ?').get(simId, userId) as
     | { id: number; started_at: string; time_limit_s: number; submitted_at: string | null }
@@ -88,6 +143,30 @@ export async function submitSimulation(userId: number, simId: number): Promise<S
     .prepare('SELECT id, question_id, answer_json, points_max FROM simulation_items WHERE sim_id = ? ORDER BY position')
     .all(simId) as { id: number; question_id: string; answer_json: string | null; points_max: number }[];
 
+  const timeExpired = Date.now() >= simDeadlineMs(sim);
+  const graded = await gradeAll(items, async (item) => {
+    const question = loadQuestion(item.question_id);
+    if (!question) return null;
+    const answer = item.answer_json ? (JSON.parse(item.answer_json) as AnswerPayload) : null;
+    const result = await gradeAnswer(question, answer ?? { kind: 'text', text: '' });
+    // Nicht bearbeitet ist kein Wissensfehler: Ursache ist die Zeit oder die Lücke
+    if (!answer) result.outcome.errorCodes = [timeExpired ? 'F15' : 'F10'];
+    return { item, question, answer, result };
+  });
+
+  return db.transaction(() => storeEvaluation(userId, sim, graded.filter((g) => g !== null)))();
+}
+
+interface GradedItem {
+  item: { id: number; question_id: string };
+  question: Question;
+  answer: AnswerPayload | null;
+  result: GradedAnswer;
+}
+
+function storeEvaluation(userId: number, sim: { id: number; started_at: string; time_limit_s: number }, graded: GradedItem[]): SimEvaluation {
+  const db = getDb();
+  const simId = sim.id;
   let total = 0;
   let max = 0;
   const byArea = new Map<string, { points: number; max: number }>();
@@ -95,11 +174,7 @@ export async function submitSimulation(userId: number, simId: number): Promise<S
   const lostByCode = new Map<ErrorCode, number>();
   const lostByCompetency = new Map<string, { title: string; lost: number }>();
 
-  const { submitAttempt } = await import('./attempts');
-
-  for (const item of items) {
-    const question = loadQuestion(item.question_id);
-    if (!question) continue;
+  for (const { item, question, answer, result } of graded) {
     max += question.points;
 
     const area = (db
@@ -113,22 +188,21 @@ export async function submitSimulation(userId: number, simId: number): Promise<S
       id: '',
     };
 
-    const answer: AnswerPayload = item.answer_json
-      ? (JSON.parse(item.answer_json) as AnswerPayload)
-      : { kind: 'text', text: '' };
-
-    // Bewertung + Lernstands-Update über den regulären Attempt-Pfad (ohne Hilfen, §20)
-    const feedback = await submitAttempt({
-      userId,
-      questionId: item.question_id,
-      context: 'simulation',
-      answer,
-      helpLevel: 0,
-      confidence: null,
-      timeTakenSeconds: 0,
-      simId,
-    });
-    const outcome = feedback.outcome;
+    // Lernstand über den regulären Versuchs-Pfad (ohne Hilfen, §20)
+    const { outcome } = recordAttempt(
+      {
+        userId,
+        questionId: item.question_id,
+        context: 'simulation',
+        answer: answer ?? { kind: 'text', text: '' },
+        helpLevel: 0,
+        confidence: null,
+        timeTakenSeconds: null,
+        simId,
+      },
+      question,
+      result,
+    );
 
     db.prepare('UPDATE simulation_items SET points_awarded = ?, error_codes = ? WHERE id = ?').run(
       outcome.pointsAwarded,
@@ -162,8 +236,7 @@ export async function submitSimulation(userId: number, simId: number): Promise<S
     }
   }
 
-  const startedAt = new Date(`${sim.started_at.replace(' ', 'T')}Z`).getTime();
-  const timeUsedS = Math.min(sim.time_limit_s, Math.max(0, Math.round((Date.now() - startedAt) / 1000)));
+  const timeUsedS = Math.min(sim.time_limit_s, Math.max(0, Math.round((Date.now() - parseDbTime(sim.started_at)) / 1000)));
 
   const evaluation: SimEvaluation = {
     totalPoints: Math.round(total * 100) / 100,
@@ -185,5 +258,6 @@ export async function submitSimulation(userId: number, simId: number): Promise<S
     JSON.stringify(evaluation),
     simId,
   );
+  prependToTodayPlan(userId, evaluation.repairPlan.map((r) => r.competencyId));
   return evaluation;
 }

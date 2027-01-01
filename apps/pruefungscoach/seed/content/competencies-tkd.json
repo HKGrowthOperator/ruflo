@@ -70,7 +70,7 @@
       "main_area": "trockenbaukonstruktionen",
       "topic": "Deckenbeplankung",
       "title": "Verschraubt die Deckenbeplankung regelgerecht",
-      "description": "Kann die Schraubenabstände der Deckenbeplankung anwenden (einlagig 15 cm; zweilagig 1. Lage 50 cm, 2. Lage 15 cm) und die Kantenabstände (1,5 cm geschnittene, 1 cm kartonummantelte Kante) einhalten.",
+      "description": "Kann die Schraubenabstände der Deckenbeplankung anwenden (einlagig höchstens 17 cm; zweilagig 1. Lage höchstens 50 cm, 2. Lage höchstens 17 cm) und die Kantenabstände (1,5 cm geschnittene, 1 cm kartonummantelte Kante) einhalten.",
       "prerequisites": ["TKD-001"],
       "exam_relevance": 4,
       "dependency_value": 2,

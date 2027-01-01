@@ -88,20 +88,26 @@ export function gradeChoice(question: Pick<Question, 'points' | 'qtype'>, choice
 // Zahl mit Einheit
 // ---------------------------------------------------------------------------
 
-const normalizeUnit = (u: string) =>
-  u
-    .toLowerCase()
-    .replace(/\s+/g, '')
-    .replace('²', '2')
-    .replace('³', '3')
-    .replace('qm', 'm2')
-    .replace('m^2', 'm2')
-    .replace('m^3', 'm3');
+/** Übliche Schreibweisen, die fachlich dieselbe Einheit meinen. */
+const UNIT_SYNONYMS: Record<string, string> = {
+  '€': 'eur', euro: 'eur', euros: 'eur',
+  stück: 'stk', stueck: 'stk', stck: 'stk', st: 'stk', platten: 'stk', platte: 'stk', bleche: 'stk',
+  prozent: '%', vh: '%',
+  meter: 'm', lfm: 'm', lfdm: 'm', laufendemeter: 'm',
+  zentimeter: 'cm', millimeter: 'mm',
+  qm: 'm2', quadratmeter: 'm2', cbm: 'm3', kubikmeter: 'm3',
+  newton: 'n', kilonewton: 'kn',
+};
+
+const normalizeUnit = (u: string) => {
+  const s = u.toLowerCase().replace(/[\s.^]+/g, '').replace('²', '2').replace('³', '3');
+  return UNIT_SYNONYMS[s] ?? s;
+};
 
 export function gradeNumber(question: Pick<Question, 'points'>, expected: NumberAnswer, value: number | null, unit: string): GradeOutcome {
   const errorCodes: ErrorCode[] = [];
   const unitOk = normalizeUnit(unit) === normalizeUnit(expected.unit);
-  const valueOk = value !== null && Math.abs(value - expected.value) <= expected.tolerance;
+  const valueOk = value !== null && Number.isFinite(value) && Math.abs(value - expected.value) <= expected.tolerance;
 
   let points = 0;
   if (valueOk && unitOk) points = question.points;
@@ -166,8 +172,10 @@ export function gradeOrdering(question: Pick<Question, 'points'>, solution: stri
 
 export function gradeMatching(question: Pick<Question, 'points'>, solution: { left: string; right: string }[], pairs: { left: string; right: string }[]): GradeOutcome {
   const map = new Map(solution.map((p) => [p.left, p.right]));
+  // Jede linke Seite zählt höchstens einmal, auch bei doppelt gesendeten Paaren
+  const given = new Map(pairs.map((p) => [p.left, p.right]));
   let hits = 0;
-  for (const p of pairs) if (map.get(p.left) === p.right) hits++;
+  for (const [left, right] of map) if (given.get(left) === right) hits++;
   const frac = hits / solution.length;
   const points = round2(frac * question.points);
   return {
@@ -199,7 +207,48 @@ const normalizeText = (t: string) =>
 
 export function criterionMet(criterion: AnswerCriterion, answerNormalized: string): boolean {
   const terms = [...criterion.keywords, ...criterion.synonyms].map(normalizeText).filter(Boolean);
-  return terms.some((t) => answerNormalized.includes(t));
+  return terms.some((t) => containsTerm(answerNormalized, t));
+}
+
+/**
+ * Längere Begriffe dürfen Teil eines Kompositums sein ("gipsplatte" in
+ * "gipsplatten"), sehr kurze nur ganze Wörter ("ua" nicht in "qualitaet").
+ * Zahlen müssen vollständig stimmen ("15 cm" nicht in "115 cm").
+ */
+function containsTerm(text: string, term: string): boolean {
+  const wholeWord = term.length <= 3;
+  for (let i = text.indexOf(term); i >= 0; i = text.indexOf(term, i + 1)) {
+    const before = text[i - 1] ?? ' ';
+    const after = text[i + term.length] ?? ' ';
+    if (wholeWord && (/[a-z0-9]/.test(before) || /[a-z0-9]/.test(after))) continue;
+    if (/^\d/.test(term) && /\d/.test(before)) continue;
+    if (/\d$/.test(term) && /\d/.test(after)) continue;
+    return true;
+  }
+  return false;
+}
+
+/** Hat der Lernende nur die Aufgabe abgeschrieben? Dann gibt es keine Punkte. */
+function isCopyOfPrompt(answerNormalized: string, prompt: string): boolean {
+  const p = normalizeText(prompt);
+  return p.length > 0 && answerNormalized.length >= p.length * 0.6 && p.includes(answerNormalized);
+}
+
+/** Wurde überhaupt etwas geantwortet? (leere Simulationsaufgaben) */
+export function isAnswered(a: AnswerPayload | null): boolean {
+  if (!a) return false;
+  switch (a.kind) {
+    case 'choice':
+      return a.selected.length > 0;
+    case 'number':
+      return a.value !== null;
+    case 'ordering':
+      return a.order.length > 0;
+    case 'matching':
+      return a.pairs.some((p) => p.right !== '');
+    case 'text':
+      return a.text.trim().length > 0;
+  }
 }
 
 /**
@@ -241,9 +290,9 @@ export function gradeFreeTextFromHits(
   };
 }
 
-export function gradeFreeTextDeterministic(question: Pick<Question, 'points'>, criteria: AnswerCriterion[], answer: string): GradeOutcome {
+export function gradeFreeTextDeterministic(question: Pick<Question, 'points'> & { prompt?: string }, criteria: AnswerCriterion[], answer: string): GradeOutcome {
   const norm = normalizeText(answer);
-  if (norm.length < 3) {
+  if (norm.length < 2 || isCopyOfPrompt(norm, question.prompt ?? '')) {
     return {
       correct: false,
       partial: false,

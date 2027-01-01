@@ -1,4 +1,5 @@
 import { getDb } from '../db';
+import { seededShuffle, seededShuffleDifferent } from '../domain/shuffle';
 import type { AnswerCriterion, Choice, ErrorCode, NumberAnswer, Question } from '../domain/types';
 
 interface QuestionRow {
@@ -98,20 +99,12 @@ export interface PublicQuestion {
   primaryCompetencyId: string | null;
 }
 
-/** Deterministisches Mischen (seeded), damit Reihenfolgen stabil pro Frage sind. */
-function seededShuffle<T>(arr: T[], seedStr: string): T[] {
-  let seed = 0;
-  for (const ch of seedStr) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    seed = (seed * 1103515245 + 12345) >>> 0;
-    const j = seed % (i + 1);
-    [a[i], a[j]] = [a[j]!, a[i]!];
-  }
-  return a;
+/** Anzeigereihenfolge der Optionen: je Nutzer und Frage stabil, aber unabhängig von der Lösung. */
+export function displayChoices(q: Question, userId: number): Choice[] {
+  return seededShuffle(q.choices, `${userId}:${q.id}`);
 }
 
-export function toPublicQuestion(q: Question): PublicQuestion {
+export function toPublicQuestion(q: Question, userId: number): PublicQuestion {
   return {
     id: q.id,
     qtype: q.qtype,
@@ -123,10 +116,10 @@ export function toPublicQuestion(q: Question): PublicQuestion {
     timeSeconds: q.timeSeconds,
     prompt: q.prompt,
     context: q.context,
-    choices: q.choices.map((c) => ({ id: c.id, text: c.text })),
-    orderingItems: q.orderingSolution ? seededShuffle(q.orderingSolution, q.id) : null,
+    choices: displayChoices(q, userId).map((c) => ({ id: c.id, text: c.text })),
+    orderingItems: q.orderingSolution ? seededShuffleDifferent(q.orderingSolution, `${userId}:${q.id}`) : null,
     matchingLeft: q.matchingPairs ? q.matchingPairs.map((p) => p.left) : null,
-    matchingRight: q.matchingPairs ? seededShuffle(q.matchingPairs.map((p) => p.right), q.id) : null,
+    matchingRight: q.matchingPairs ? seededShuffle([...new Set(q.matchingPairs.map((p) => p.right))], `${userId}:${q.id}`) : null,
     numberUnit: q.qtype === 'number_unit' ? 'erforderlich' : null,
     primaryCompetencyId: q.competencyIds[0] ?? null,
   };

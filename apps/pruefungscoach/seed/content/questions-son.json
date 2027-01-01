@@ -23,11 +23,11 @@
       "criteria": [
         {
           "id": "K1",
-          "text": "Abhänger an der Rohdecke (max. 120 cm untereinander, max. 60 cm von der Wand)",
+          "text": "Abhänger an der Rohdecke befestigt (max. 120 cm untereinander, max. 60 cm von der Wand)",
           "points": 1.5,
           "required": false,
-          "keywords": ["abhänger", "120", "60"],
-          "synonyms": ["Abhängung"],
+          "keywords": ["abhänger", "abhängung"],
+          "synonyms": ["abgehängt", "noniusabhänger"],
           "misconception_codes": []
         },
         {
@@ -35,8 +35,8 @@
           "text": "T-Tragprofile mit Kupplungen (gelochte Stege)",
           "points": 1.5,
           "required": true,
-          "keywords": ["tragprofil", "kupplung", "t-profil"],
-          "synonyms": ["Hauptprofil"],
+          "keywords": ["tragprofil", "hauptprofil", "t-profil"],
+          "synonyms": ["trageprofil", "tragschiene", "längsprofil", "hauptschiene"],
           "misconception_codes": ["F1"]
         },
         {
@@ -44,8 +44,8 @@
           "text": "Quer eingehängte Verbindungsprofile (Einhängelaschen, Raster 600/625 mm)",
           "points": 1.5,
           "required": true,
-          "keywords": ["verbindungsprofil", "einhäng", "raster", "62,5"],
-          "synonyms": ["Querprofil"],
+          "keywords": ["verbindungsprofil", "querprofil", "einhäng"],
+          "synonyms": ["querschiene", "querverbinder", "quer eingehängt"],
           "misconception_codes": ["F2"]
         },
         {
@@ -53,14 +53,14 @@
           "text": "Wandwinkelprofil am Rand und eingelegte Mineralplatten (5 mm kleiner als Raster)",
           "points": 1.5,
           "required": false,
-          "keywords": ["wandwinkel", "eingelegt", "mineralplatte", "5 mm"],
-          "synonyms": ["Randwinkel"],
+          "keywords": ["wandwinkel", "randwinkel", "wandprofil"],
+          "synonyms": ["winkelprofil", "randprofil", "wandanschlussprofil"],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Mit CD-Unterdecke verwechselt (F2)", "Wandwinkelprofil vergessen (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-001-A2",
@@ -78,11 +78,11 @@
       "prompt": "Welche Abstände gelten für die Abhänger bei Mineralplattendecken?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Untereinander max. 120 cm, von den Wänden höchstens 60 cm entfernt", "correct": true, "explanation": "So schreibt es die Montageanleitung für Mineralplattendecken vor." },
+        { "id": "a", "text": "Untereinander max. 120 cm, von den Wänden höchstens 60 cm entfernt", "correct": true, "explanation": "So steht es in der Montageanleitung für Mineralplattendecken." },
         { "id": "b", "text": "Untereinander max. 62,5 cm, von den Wänden höchstens 15 cm entfernt", "correct": false, "error_code": "F2", "explanation": "62,5 cm ist das CW-Achsmaß, 15 cm der Tragprofil-Wandabstand der CD-Decke." },
-        { "id": "c", "text": "Untereinander max. 200 cm, Wandabstand beliebig", "correct": false, "error_code": "F12" },
+        { "id": "c", "text": "Untereinander max. 200 cm, Wandabstand beliebig", "correct": false, "error_code": "F12", "explanation": "Viel zu große Stützweite, und auch der Wandabstand ist begrenzt." },
         { "id": "d", "text": "Untereinander max. 90 cm, von den Wänden höchstens 25 cm entfernt", "correct": false, "error_code": "F2", "explanation": "Das sind Richtwerte der CD-Gipsplattendecke." },
-        { "id": "e", "text": "Abhänger sind bei Mineralplattendecken nicht erforderlich", "correct": false, "error_code": "F16" }
+        { "id": "e", "text": "Abhänger sind bei Mineralplattendecken nicht erforderlich", "correct": false, "error_code": "F16", "explanation": "Ohne Abhänger hätten die Tragprofile keinen Halt an der Rohdecke." }
       ],
       "number_answer": null,
       "ordering_solution": null,
@@ -91,7 +91,7 @@
       "criteria": [],
       "typical_errors": ["Werte der CD-Decke übertragen (F6)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-002-A1",
@@ -106,21 +106,21 @@
       "exam_relevance": 3,
       "time_seconds": 180,
       "points": 5,
-      "prompt": "Nennen Sie drei Montagevoraussetzungen (Raumklima/Material), die vor dem Verlegen von Mineralplattendecken erfüllt sein müssen.",
+      "prompt": "Nennen Sie vier Voraussetzungen, die vor dem Verlegen von Mineralplattendecken erfüllt sein müssen (Raumklima, Baustelle, Lagerung).",
       "context": null,
       "choices": [],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "1. Die kontrollierte Nutzungstemperatur der Räume soll zwischen 11 °C und 35 °C liegen. 2. Die relative Luftfeuchte darf bis zu 70 % betragen; Nassarbeiten (Estrich, Putz) sollten abgeschlossen sein, im Zweifelsfall Luftfeuchte messen. 3. Die Platten müssen den Baustellenbedingungen angepasst werden: Mindestlagerzeit 24 Stunden auf der Baustelle, Lagerung auf glattem, trockenem, sauberem Untergrund; je nach Jahreszeit sollten Fenster und Außentüren eingebaut sein.",
+      "model_answer": "1. Die Temperatur in den Räumen soll zwischen 11 °C und 35 °C liegen. 2. Die relative Luftfeuchte darf höchstens 70 % betragen; Nassarbeiten (Estrich, Putz) sollten abgeschlossen sein, im Zweifelsfall Luftfeuchte messen. 3. Die Platten müssen sich an das Baustellenklima anpassen: mindestens 24 Stunden auf der Baustelle lagern. 4. Fenster und Außentüren sollten je nach Jahreszeit eingebaut sein, der Lagerplatz muss glatt, trocken und sauber sein. Maßgeblich sind immer die Angaben des Herstellers.",
       "criteria": [
         {
           "id": "K1",
           "text": "Temperatur 11-35 °C",
           "points": 1.5,
           "required": false,
-          "keywords": ["11", "35", "temperatur"],
-          "synonyms": ["über 11 Grad"],
+          "keywords": ["temperatur", "11 °C", "35 °C"],
+          "synonyms": ["11 grad", "35 grad", "nicht zu kalt", "raum warm"],
           "misconception_codes": []
         },
         {
@@ -128,8 +128,8 @@
           "text": "Relative Luftfeuchte max. 70 % / Nassarbeiten abgeschlossen",
           "points": 1.5,
           "required": false,
-          "keywords": ["70", "luftfeucht", "nassarbeiten"],
-          "synonyms": ["Estrich fertig"],
+          "keywords": ["luftfeucht", "nassarbeit", "70 %"],
+          "synonyms": ["luftfeuchtigkeit", "estrich", "putzarbeiten", "70 prozent"],
           "misconception_codes": []
         },
         {
@@ -137,8 +137,8 @@
           "text": "Mindestlagerzeit 24 h / Anpassung an Baustellenklima",
           "points": 1,
           "required": false,
-          "keywords": ["24", "lager", "anpass"],
-          "synonyms": ["einen Tag lagern"],
+          "keywords": ["24 stunden", "24 h", "anpassen"],
+          "synonyms": ["24 std", "einen tag", "lagerzeit", "akklimatisier", "angepasst"],
           "misconception_codes": []
         },
         {
@@ -146,14 +146,14 @@
           "text": "Fenster/Außentüren eingebaut bzw. trockener, sauberer Lagerplatz",
           "points": 1,
           "required": false,
-          "keywords": ["fenster", "türen", "trocken", "sauber"],
-          "synonyms": ["Gebäude geschlossen"],
+          "keywords": ["fenster", "außentür", "sauber"],
+          "synonyms": ["trocken lagern", "trocken gelagert", "trockener untergrund", "verglast", "gebäude geschlossen", "glatt"],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Nur Temperatur genannt (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-002-A2",
@@ -171,11 +171,11 @@
       "prompt": "Welche Aussage zum Umgang mit Mineralplatten ist richtig?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Mineralplatten dürfen nicht nass gereinigt werden.", "correct": true, "explanation": "Staub mit Bürste/Staubsauger, Flecken mit Radiergummi oder leicht feuchtem Schwamm — nie nass reinigen." },
+        { "id": "a", "text": "Mineralplatten dürfen nicht nass gereinigt werden.", "correct": true, "explanation": "Staub mit Bürste oder Staubsauger entfernen, leichte Flecken mit Radiergummi oder feuchtem Schwamm." },
         { "id": "b", "text": "Verschmutzte Platten werden mit Wasser und Bürste abgewaschen.", "correct": false, "error_code": "F16", "explanation": "Nassreinigung zerstört die Platten." },
         { "id": "c", "text": "Der Zuschnitt erfolgt mit der Kappsäge.", "correct": false, "error_code": "F2", "explanation": "Zuschnitt nur mit Messer oder Falzschneider." },
         { "id": "d", "text": "Die Platten werden sofort nach Anlieferung ausgepackt und eingebaut.", "correct": false, "error_code": "F5", "explanation": "Mindestlagerzeit 24 h; Verpackung erst kurz vor dem Verlegen entfernen." },
-        { "id": "e", "text": "Platten dürfen bei jeder Raumtemperatur montiert werden.", "correct": false, "error_code": "F5" }
+        { "id": "e", "text": "Platten dürfen bei jeder Raumtemperatur montiert werden.", "correct": false, "error_code": "F5", "explanation": "Die Raumtemperatur soll bei Mineralplatten zwischen 11 °C und 35 °C liegen." }
       ],
       "number_answer": null,
       "ordering_solution": null,
@@ -184,7 +184,7 @@
       "criteria": [],
       "typical_errors": ["Nassreinigung für zulässig gehalten (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-003-A1",
@@ -202,11 +202,11 @@
       "prompt": "Welche Aussage zu Wandfedern bei Mineralplattendecken ist richtig?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Es ist eine Vorrichtung, die die Wand federn lässt.", "correct": false, "error_code": "F1" },
+        { "id": "a", "text": "Es ist eine Vorrichtung, die die Wand federn lässt.", "correct": false, "error_code": "F1", "explanation": "Die Feder wirkt auf die Deckenplatten, nicht auf die Wand." },
         { "id": "b", "text": "Wandfedern geben Platten bei Einschiebemontage die Druckspannung im Randbereich.", "correct": true, "explanation": "Beim Einschieben der letzten Platten drücken die Wandfedern die Platten in die richtige Lage." },
         { "id": "c", "text": "Wandfedern verhindern bei Einlegemontage das Abheben der Platten.", "correct": false, "error_code": "F2", "explanation": "Gegen Abheben bei Einlegemontage sichern Druck-/Federspannelemente, nicht die Wandfedern." },
-        { "id": "d", "text": "Wandfedern ermöglichen das 'Arbeiten' der Wand.", "correct": false, "error_code": "F3" },
-        { "id": "e", "text": "Wandfedern ermöglichen das 'Arbeiten' der Decke.", "correct": false, "error_code": "F3" }
+        { "id": "d", "text": "Wandfedern ermöglichen das 'Arbeiten' der Wand.", "correct": false, "error_code": "F3", "explanation": "Bewegungen der Wand nimmt nicht die Wandfeder auf." },
+        { "id": "e", "text": "Wandfedern ermöglichen das 'Arbeiten' der Decke.", "correct": false, "error_code": "F3", "explanation": "Die Wandfeder drückt die Randplatten in ihre Lage, sie ist keine Bewegungsfuge." }
       ],
       "number_answer": null,
       "ordering_solution": null,
@@ -215,7 +215,7 @@
       "criteria": [],
       "typical_errors": ["Einlege- und Einschiebemontage verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-003-A2",
@@ -230,21 +230,21 @@
       "exam_relevance": 3,
       "time_seconds": 240,
       "points": 5,
-      "prompt": "Unterscheiden Sie die sichtbare Einlegemontage und die verdeckte Konstruktion (Einschiebemontage) bei Mineralplattendecken.",
+      "prompt": "Unterscheiden Sie die sichtbare Einlegemontage und die verdeckte Konstruktion (Einschiebemontage) bei Mineralplattendecken. Gehen Sie auf Unterkonstruktion, Sichtbarkeit der Profile und Herausnehmbarkeit der Platten ein.",
       "context": null,
       "choices": [],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Sichtbare Konstruktion: einlagige, ebene Metallkonstruktion aus T-Trag- und Verbindungsprofilen; die Platten werden von unten sichtbar in das Raster eingelegt und sind einzeln herausnehmbar (leichte Revision). Verdeckte Konstruktion: Metallkonstruktion in zwei Ebenen; quer zur oberen Lage werden Z-Profile mit Federklammern aufgeklemmt (frei verschieblich, sichern den Fugenverlauf); die genuteten Platten werden eingeschoben, die Fugenprofile sind verdeckt, die Plattenfugen geschlossen aber sichtbar — die Platten sind fest eingebaut und nicht demontierbar. Beim Einschieben der letzten Platten sorgen Wandfedern für die Druckspannung im Randbereich.",
+      "model_answer": "Sichtbare Konstruktion: einlagige, ebene Metallkonstruktion aus T-Trag- und Verbindungsprofilen; die Profile sind sichtbar, die Platten werden von unten in das Raster eingelegt und sind einzeln herausnehmbar (leichte Revision). Verdeckte Konstruktion: Metallkonstruktion in zwei Ebenen; quer zur oberen Lage werden Z-Profile mit Federklammern aufgeklemmt (frei verschieblich, sichern den Fugenverlauf); die genuteten Platten werden eingeschoben, die Fugenprofile sind verdeckt, die Plattenfugen geschlossen aber sichtbar — die Platten sind fest eingebaut und nicht demontierbar. Beim Einschieben der letzten Platten sorgen Wandfedern für die Druckspannung im Randbereich.",
       "criteria": [
         {
           "id": "K1",
           "text": "Sichtbar: Platten in T-Raster eingelegt, Profile sichtbar, Platten herausnehmbar",
           "points": 1.5,
           "required": true,
-          "keywords": ["eingelegt", "sichtbar", "herausnehm", "t-profil"],
-          "synonyms": ["Rasterdecke offen"],
+          "keywords": ["raster", "eingelegt", "einzeln herausnehm"],
+          "synonyms": ["t-profil", "t-schiene", "profile sichtbar", "profile sind sichtbar", "sichtbare profile", "leicht herausnehm", "jederzeit herausnehm"],
           "misconception_codes": ["F2"]
         },
         {
@@ -252,8 +252,8 @@
           "text": "Verdeckt: zwei Ebenen, Z-Profile mit Federklammern, Platten mit genuteten Kanten eingeschoben",
           "points": 2,
           "required": true,
-          "keywords": ["z-profil", "federklammer", "eingeschoben", "genutet", "zwei ebenen"],
-          "synonyms": ["Einschiebemontage"],
+          "keywords": ["z-profil", "federklammer", "eingeschoben"],
+          "synonyms": ["genutet", "zwei ebenen", "2 ebenen", "in die nut"],
           "misconception_codes": ["F1"]
         },
         {
@@ -261,14 +261,14 @@
           "text": "Verdeckt: Fugenprofile verdeckt, Platten fest eingebaut / nicht demontierbar",
           "points": 1.5,
           "required": false,
-          "keywords": ["verdeckt", "nicht demontierbar", "fest"],
-          "synonyms": ["keine Revision möglich"],
+          "keywords": ["nicht demontierbar", "fest eingebaut", "nicht herausnehm"],
+          "synonyms": ["nicht mehr herausnehm", "nicht austauschbar", "profile verdeckt", "profile sind verdeckt", "nicht sichtbar", "unsichtbar", "keine revision"],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Demontierbarkeit beider Systeme gleichgesetzt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-004-A1",
@@ -283,7 +283,7 @@
       "exam_relevance": 3,
       "time_seconds": 240,
       "points": 5,
-      "prompt": "Beschreiben Sie Zweck und Montage-Besonderheiten einer Bandrasterdecke.",
+      "prompt": "Beschreiben Sie Zweck und Montage-Besonderheiten einer Bandrasterdecke. Gehen Sie auch auf die zusätzliche Maßnahme bei Brandschutzanforderungen ein.",
       "context": null,
       "choices": [],
       "number_answer": null,
@@ -296,8 +296,8 @@
           "text": "Zweck: Auflager für Deckenplatten, ggf. Befestigung von Trennwänden",
           "points": 2,
           "required": true,
-          "keywords": ["auflager", "trennwand", "befestigung"],
-          "synonyms": ["Platten liegen auf dem Bandraster"],
+          "keywords": ["auflager", "trennwand", "trennwände"],
+          "synonyms": ["auflage", "aufliegen", "liegen auf"],
           "misconception_codes": ["F3"]
         },
         {
@@ -305,8 +305,8 @@
           "text": "Drucksteife Abhänger und Schrägaussteifungen ca. alle 2 m",
           "points": 1.5,
           "required": false,
-          "keywords": ["drucksteif", "schrägaussteifung", "2 m"],
-          "synonyms": ["ausgesteift"],
+          "keywords": ["drucksteif", "aussteifung", "alle 2 m"],
+          "synonyms": ["ausgesteift", "aussteifen", "noniusabhänger", "schräg"],
           "misconception_codes": []
         },
         {
@@ -314,14 +314,14 @@
           "text": "Bei Brandschutz: zusätzliche Mineralplattenstreifen in die Profile einlegen",
           "points": 1.5,
           "required": false,
-          "keywords": ["mineralplattenstreifen", "brandschutz", "einlegen", "streifen"],
-          "synonyms": ["Brandschutzstreifen"],
+          "keywords": ["streifen aus mineralplatten", "mineralplattenstreifen", "streifen"],
+          "synonyms": ["zusätzliche mineralplatten"],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Bandraster mit T-Rasterdecke gleichgesetzt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-004-A2",
@@ -339,11 +339,11 @@
       "prompt": "Wie werden Bandrasterdecken bei Brandschutzanforderungen ertüchtigt?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Zusätzliche Streifen aus Mineralplatten werden in die Bandrasterprofile eingelegt.", "correct": true, "explanation": "So wird die Profilzone brandschutztechnisch geschlossen." },
-        { "id": "b", "text": "Die Profile werden mit PE-Folie umwickelt.", "correct": false, "error_code": "F16", "explanation": "PE-Folie ist brennbar und hat keine Brandschutzwirkung." },
-        { "id": "c", "text": "Eine Dampfbremse wird über dem Raster verlegt.", "correct": false, "error_code": "F2", "explanation": "Die Dampfbremse ist Feuchteschutz, kein Brandschutz." },
-        { "id": "d", "text": "Die Abhänger werden durch Schnellabhänger ersetzt.", "correct": false, "error_code": "F3" },
-        { "id": "e", "text": "Die Platten werden zusätzlich verklebt.", "correct": false, "error_code": "F12" }
+        { "id": "a", "text": "Streifen aus Mineralplatten werden in die Bandrasterprofile eingelegt.", "correct": true, "explanation": "So wird die Profilzone brandschutztechnisch geschlossen." },
+        { "id": "b", "text": "Die Bandrasterprofile werden vollständig mit PE-Folie umwickelt.", "correct": false, "error_code": "F16", "explanation": "PE-Folie ist brennbar und hat keine Brandschutzwirkung." },
+        { "id": "c", "text": "Eine Dampfbremse wird oberhalb des Bandrasters verlegt und verklebt.", "correct": false, "error_code": "F2", "explanation": "Die Dampfbremse ist Feuchteschutz, kein Brandschutz." },
+        { "id": "d", "text": "Die drucksteifen Abhänger werden durch Schnellabhänger ersetzt.", "correct": false, "error_code": "F3", "explanation": "Ein anderer Abhänger schützt die Profilzone nicht, und Bandrasterprofile brauchen drucksteife Abhänger." },
+        { "id": "e", "text": "Die Mineralplatten werden zusätzlich mit den Profilen verklebt.", "correct": false, "error_code": "F12", "explanation": "Verkleben verbessert den Feuerwiderstand nicht und verhindert das Herausnehmen der Platten." }
       ],
       "number_answer": null,
       "ordering_solution": null,
@@ -352,7 +352,7 @@
       "criteria": [],
       "typical_errors": ["Feuchteschutz und Brandschutz verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-005-A1",
@@ -370,8 +370,8 @@
       "prompt": "Welche Plattendicke (in mm) ist laut Tabelle bei einem U/A-Wert von 280 m⁻¹ erforderlich, wenn ein Stahlträger die Feuerwiderstandsklasse EI 90 (F 90) erhalten soll?",
       "context": "Tabelle 'Mindestdicken für Gipsvliesplatten in Abhängigkeit vom U/A-Wert' (Auszug, Zeile EI 90): zulässiger Verhältniswert U/A des Stahlprofils je Plattendicke — 15 mm: bis 48 m⁻¹; 20 mm: bis 130 m⁻¹; 25 mm: bis 270 m⁻¹; 30 mm: bis 300 m⁻¹.",
       "choices": [
-        { "id": "a", "text": "15 mm", "correct": false, "error_code": "F7" },
-        { "id": "b", "text": "20 mm", "correct": false, "error_code": "F7" },
+        { "id": "a", "text": "15 mm", "correct": false, "error_code": "F7", "explanation": "15 mm reicht nach der Tabelle nur bis 48 m⁻¹." },
+        { "id": "b", "text": "20 mm", "correct": false, "error_code": "F7", "explanation": "20 mm reicht nach der Tabelle nur bis 130 m⁻¹." },
         { "id": "c", "text": "25 mm", "correct": false, "error_code": "F7", "explanation": "25 mm deckt nur U/A-Werte bis 270 m⁻¹ ab — 280 liegt darüber." },
         { "id": "d", "text": "30 mm", "correct": true, "explanation": "280 m⁻¹ liegt über 270 (25 mm) und innerhalb von 300 (30 mm) — also 30 mm." },
         { "id": "e", "text": "35 mm", "correct": false, "error_code": "F7", "explanation": "Mehr als nötig — die Tabelle verlangt 30 mm." }
@@ -383,7 +383,7 @@
       "criteria": [],
       "typical_errors": ["Tabellenzeile falsch gelesen (F7)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-005-A2",
@@ -404,15 +404,15 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Stahl verliert bei Temperaturen über 500 °C seine Tragfähigkeit und verformt sich unter Belastung stark — tragende und aussteifende Bauteile verlieren so ihre Standsicherheit. Nicht die Brennbarkeit, sondern das Bauteilverhalten im Brandfall ist entscheidend. Deshalb erhalten Stahlbauteile brandschützende Bekleidungen (z. B. GKF-, Gipsvlies- oder Calciumsilicatplatten). U/A ist das Verhältnis von erwärmtem Bekleidungsumfang U zur Querschnittsfläche A des Profils: Je größer der U/A-Wert (schlankes Profil, viel beflammte Oberfläche), desto schneller erwärmt sich der Stahl und desto dicker muss die Bekleidung für eine geforderte Feuerwiderstandsklasse sein.",
+      "model_answer": "Stahl verliert ab etwa 500 °C rund die Hälfte seiner Tragfähigkeit, bei weiter steigender Temperatur noch mehr, und verformt sich unter Belastung stark: Tragende und aussteifende Bauteile verlieren so ihre Standsicherheit. Nicht die Brennbarkeit, sondern das Verhalten des Bauteils im Brandfall ist entscheidend. Deshalb erhalten Stahlbauteile brandschützende Bekleidungen (z. B. GKF-, Gipsvlies- oder Calciumsilicatplatten). U/A ist das Verhältnis von erwärmtem Bekleidungsumfang U zur Querschnittsfläche A des Profils: Je größer der U/A-Wert (schlankes Profil, viel beflammte Oberfläche), desto schneller erwärmt sich der Stahl und desto dicker muss die Bekleidung für eine geforderte Feuerwiderstandsklasse sein.",
       "criteria": [
         {
           "id": "K1",
-          "text": "Stahl verliert über ca. 500 °C die Tragfähigkeit / verformt sich — Standsicherheit gefährdet",
+          "text": "Stahl verliert ab etwa 500 °C stark an Tragfähigkeit und verformt sich, die Standsicherheit ist gefährdet",
           "points": 2,
           "required": true,
-          "keywords": ["500", "tragfähigkeit", "verform", "standsicherheit"],
-          "synonyms": ["wird bei Hitze weich"],
+          "keywords": ["500", "tragfähigkeit", "verform"],
+          "synonyms": ["standsicher", "festigkeit", "weich", "knickt", "einsturz", "stürzt ein", "biegt"],
           "misconception_codes": ["F3"]
         },
         {
@@ -420,8 +420,8 @@
           "text": "Nichtbrennbarkeit ist nicht entscheidend — Bauteilverhalten im Brandfall zählt",
           "points": 1.5,
           "required": false,
-          "keywords": ["brennbar", "bauteil", "verhalten"],
-          "synonyms": ["brennt nicht, versagt trotzdem"],
+          "keywords": ["verhalten des bauteils", "nicht die brennbarkeit", "bauteilverhalten"],
+          "synonyms": ["brennt nicht", "brennt zwar nicht", "versagt trotzdem", "verhalten im brandfall", "versagt"],
           "misconception_codes": ["F3"]
         },
         {
@@ -429,14 +429,14 @@
           "text": "U/A = Bekleidungsumfang zu Querschnittsfläche; je größer, desto dickere Bekleidung nötig",
           "points": 1.5,
           "required": true,
-          "keywords": ["u/a", "umfang", "querschnitt", "dicker"],
-          "synonyms": ["Profilfaktor"],
+          "keywords": ["umfang", "querschnitt", "dicker"],
+          "synonyms": ["profilfaktor", "schneller erwärmt", "erwärmt sich schneller", "schlank", "plattendicke"],
           "misconception_codes": ["F1"]
         }
       ],
       "typical_errors": ["'Stahl brennt nicht, braucht keinen Schutz' (F16)", "U/A-Wert falsch herum gedeutet (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-005-A3",
@@ -451,7 +451,7 @@
       "exam_relevance": 3,
       "time_seconds": 240,
       "points": 5,
-      "prompt": "Nennen Sie die wichtigsten Montageregeln für die Bekleidung einer Stahlstütze mit GKF-Platten.",
+      "prompt": "Nennen Sie vier Montageregeln für die zweilagige Bekleidung einer Stahlstütze mit GKF-Platten.",
       "context": null,
       "choices": [],
       "number_answer": null,
@@ -464,8 +464,8 @@
           "text": "Unterkonstruktion aus CD-Profilen mit Clips am Stützenflansch",
           "points": 1,
           "required": false,
-          "keywords": ["cd", "clips", "flansch"],
-          "synonyms": ["aufgeklipste Profile"],
+          "keywords": ["cd-profil", "clip", "flansch"],
+          "synonyms": ["unterkonstruktion"],
           "misconception_codes": []
         },
         {
@@ -473,8 +473,8 @@
           "text": "Versetzte Plattenstöße (≥ 40 cm)",
           "points": 1.5,
           "required": true,
-          "keywords": ["versetzt", "40"],
-          "synonyms": ["Stoßversatz"],
+          "keywords": ["versetzt", "versatz", "40 cm"],
+          "synonyms": ["keine kreuzfuge", "stöße versetzen"],
           "misconception_codes": ["F5"]
         },
         {
@@ -482,8 +482,8 @@
           "text": "Jede Lage getrennt verschrauben (≤ 25 cm, 1. Lage ≤ 75 cm) und verspachteln",
           "points": 1.5,
           "required": true,
-          "keywords": ["getrennt", "25", "75", "lage"],
-          "synonyms": ["lagenweise schrauben"],
+          "keywords": ["getrennt", "jede lage", "25 cm"],
+          "synonyms": ["lagenweise", "einzeln verschraub", "75 cm", "schraubabstand", "schraubenabstand"],
           "misconception_codes": ["F4"]
         },
         {
@@ -492,13 +492,13 @@
           "points": 1,
           "required": false,
           "keywords": ["eckschutz"],
-          "synonyms": ["Kantenschutz"],
+          "synonyms": ["kantenschutz", "eckschiene", "eckprofil"],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Beide Lagen gemeinsam verschraubt (F4)", "Stoßversatz vergessen (F5)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-006-A1",
@@ -518,9 +518,9 @@
       "choices": [
         { "id": "a", "text": "Gipsplatte, Mineralwolle und Profile", "correct": true, "explanation": "Das Plattenschott wird wie eine kleine Trockenbauwand im Hohlraum aus Profilen, Gipsplatten und Mineralwolle gebaut." },
         { "id": "b", "text": "Beton, PS-Hartschaumplatte und Ansetzbinder", "correct": false, "error_code": "F16", "explanation": "PS-Hartschaum ist brennbar — im Brandschott unzulässig." },
-        { "id": "c", "text": "Kalksandsteine und Faserdämmstoff", "correct": false, "error_code": "F2" },
-        { "id": "d", "text": "Gipswandbauplatten und Profile", "correct": false, "error_code": "F2" },
-        { "id": "e", "text": "Holz, Lehm und Stroh", "correct": false, "error_code": "F12" }
+        { "id": "c", "text": "Kalksandsteine und Faserdämmstoff", "correct": false, "error_code": "F2", "explanation": "Massivbauweise, kein Plattenschott in Trockenbauweise." },
+        { "id": "d", "text": "Gipswandbauplatten und Profile", "correct": false, "error_code": "F2", "explanation": "Gipswandbauplatten sind massive Wandbauplatten und werden nicht auf Profile montiert." },
+        { "id": "e", "text": "Holz, Lehm und Stroh", "correct": false, "error_code": "F12", "explanation": "Holz und Stroh sind brennbar und für ein Brandschott ungeeignet." }
       ],
       "number_answer": null,
       "ordering_solution": null,
@@ -529,7 +529,7 @@
       "criteria": [],
       "typical_errors": ["Brennbare Materialien gewählt (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-006-A2",
@@ -550,15 +550,15 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Lüftungsleitung: Einbau einer Brandschutzklappe, die im Brandfall selbsttätig schließt. Kabelbündel: Kabelabschottung (geprüftes Kabelschott), damit der Brand nicht entlang der Kabel weitergeleitet wird. Rohrleitung: Leitungs-/Rohrschott; metallische Rohre leiten Wärme weiter, brennbare Rohre sind zusätzlich brandgefährlich — deshalb Schott mit nicht brennbarer Dämmung mit hohem Schmelzpunkt. Grundsatz: Öffnungen auf das Mindestmaß begrenzen und nur geprüfte, zugelassene Verschlüsse verwenden.",
+      "model_answer": "Lüftungsleitung: Einbau einer Brandschutzklappe, die im Brandfall selbsttätig schließt. Kabelbündel: Kabelabschottung (geprüftes Kabelschott), damit der Brand nicht entlang der Kabel weitergeleitet wird. Rohrleitung: Rohrschott (Leitungsschott). Bei Metallrohren mit nicht brennbarer Dämmung mit hohem Schmelzpunkt, weil sie Wärme weiterleiten; bei brennbaren Rohren mit Brandschutzmanschette, die das schmelzende Rohr verschließt. Grundsatz: Öffnungen auf das Mindestmaß begrenzen und nur geprüfte, zugelassene Verschlüsse verwenden.",
       "criteria": [
         {
           "id": "K1",
           "text": "Lüftungsleitung: Brandschutzklappe",
           "points": 2,
           "required": true,
-          "keywords": ["brandschutzklappe"],
-          "synonyms": ["selbstschließende Klappe"],
+          "keywords": ["brandschutzklappe", "feuerschutzklappe"],
+          "synonyms": ["selbstschließende klappe", "k90", "k 90", "absperrvorrichtung"],
           "misconception_codes": ["F1"]
         },
         {
@@ -567,22 +567,22 @@
           "points": 2,
           "required": true,
           "keywords": ["kabelabschottung", "kabelschott"],
-          "synonyms": ["Kabeldurchführung abschotten"],
+          "synonyms": ["kabel abschotten", "weichschott", "mörtelschott", "kabelbox", "brandschutzkissen"],
           "misconception_codes": ["F1"]
         },
         {
           "id": "K3",
-          "text": "Rohrleitung: Leitungs-/Rohrschott mit nicht brennbarer Dämmung (hoher Schmelzpunkt)",
+          "text": "Rohrleitung: Rohrschott, bei Metallrohren mit nicht brennbarer Dämmung (hoher Schmelzpunkt), bei brennbaren Rohren mit Brandschutzmanschette",
           "points": 2,
           "required": true,
-          "keywords": ["rohrschott", "leitungsschott", "nicht brennbar", "schmelzpunkt"],
-          "synonyms": ["Rohrabschottung"],
+          "keywords": ["rohrschott", "leitungsschott", "manschette"],
+          "synonyms": ["rohrabschottung", "rohr abschotten", "schmelzpunkt", "steinwolle", "mineralwolle"],
           "misconception_codes": ["F16"]
         }
       ],
       "typical_errors": ["PU-Schaum als Abschottung genannt (F16)", "Maßnahmen den Durchführungen falsch zugeordnet (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-006-A3",
@@ -610,8 +610,8 @@
           "text": "Aufbau: Abschottung/Wand im Deckenhohlraum bis zur Rohdecke entlang der Wandachse",
           "points": 1.5,
           "required": true,
-          "keywords": ["hohlraum", "rohdecke", "wandachse", "bis zur"],
-          "synonyms": ["Wand über der Unterdecke"],
+          "keywords": ["rohdecke", "wandachse", "im prinzip eine wand"],
+          "synonyms": ["wie eine wand", "gipsplatte", "trennwand", "bis zur decke", "massivdecke"],
           "misconception_codes": ["F1"]
         },
         {
@@ -619,8 +619,8 @@
           "text": "Verhindert Brandausbreitung im Hohlraum",
           "points": 1.5,
           "required": true,
-          "keywords": ["brand", "ausbreitung"],
-          "synonyms": ["Feuer läuft nicht über die Decke"],
+          "keywords": ["brandausbreitung", "feuer", "rauch"],
+          "synonyms": ["brand", "flammen"],
           "misconception_codes": []
         },
         {
@@ -628,14 +628,14 @@
           "text": "Verhindert Schalllängsleitung über den Hohlraum in Nachbarräume",
           "points": 2,
           "required": false,
-          "keywords": ["schall", "längsleitung", "nebenweg"],
-          "synonyms": ["Schall über die Decke"],
+          "keywords": ["schall", "längsleitung"],
+          "synonyms": ["nebenweg"],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Nur Brandschutzfunktion genannt, Schall vergessen (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-007-A1",
@@ -656,15 +656,15 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Über Kanäle und Leitungen der Haustechnik können Brände in andere Räume, Geschosse, Brandabschnitte oder in Fluchtwege (Flure, Treppenhäuser) übertragen werden; Kurzschlüsse in Elektroleitungen können selbst Brände verursachen. Die Ummantelung verhindert die Brandübertragung und kann bei Kabelkanälen zusätzlich die Funktion der Kabel im Brandfall sichern (Funktionserhalt, z. B. E 30). Aufbau: kastenförmige Ummantelung aus Brandschutzplatten der Baustoffklasse A (z. B. Calciumsilicatplatten, GKF, Gipsfaser), aufgelagert auf Traversen aus Stahl-Winkelprofilen, die mit Gewindestangen von der Rohdecke abgehängt werden; die Platten werden stirnseitig verklammert, Stöße mit Plattenstreifen (Muffen) gesichert; für Revisionsarbeiten kann ein loser Deckel ausgeführt werden.",
+      "model_answer": "Über Kanäle und Leitungen der Haustechnik können Brände in andere Räume, Geschosse, Brandabschnitte oder in Fluchtwege (Flure, Treppenhäuser) übertragen werden; Kurzschlüsse in Elektroleitungen können selbst Brände verursachen. Die Ummantelung verhindert die Brandübertragung und kann bei Kabelkanälen zusätzlich die Funktion der Kabel im Brandfall sichern (Funktionserhalt, z. B. E 30) und Räume vor Kabelbränden schützen. Aufbau: kastenförmige Ummantelung aus Brandschutzplatten der Baustoffklasse A (z. B. Calciumsilicatplatten, GKF, Gipsfaser), aufgelagert auf Traversen aus Stahl-Winkelprofilen, die mit Gewindestangen von der Rohdecke abgehängt werden; die Platten werden stirnseitig verklammert, Stöße mit Plattenstreifen (Muffen) gesichert; für Revisionsarbeiten kann ein loser Deckel ausgeführt werden.",
       "criteria": [
         {
           "id": "K1",
           "text": "Grund: Brandübertragung über Kanäle in andere Räume/Geschosse/Brandabschnitte/Fluchtwege",
           "points": 2,
           "required": true,
-          "keywords": ["übertrag", "brandabschnitt", "geschoss", "fluchtweg"],
-          "synonyms": ["Feuer wandert durch den Kanal"],
+          "keywords": ["übertrag", "brandabschnitt", "fluchtweg"],
+          "synonyms": ["ausbreit", "weiterleit", "geschoss", "andere räume", "anderen raum", "treppenh"],
           "misconception_codes": ["F3"]
         },
         {
@@ -672,8 +672,8 @@
           "text": "Kabelbrände durch Kurzschluss / Funktionserhalt der Kabel (z. B. E 30)",
           "points": 1.5,
           "required": false,
-          "keywords": ["kurzschluss", "kabel", "funktionserhalt", "e 30"],
-          "synonyms": ["Kabel funktionieren weiter"],
+          "keywords": ["kurzschlüsse", "funktionserhalt", "kabelbr"],
+          "synonyms": ["kurzschluss", "kabelbränd", "kabel funktion", "funktion der kabel", "e 30", "e30", "e 90", "e90"],
           "misconception_codes": []
         },
         {
@@ -681,14 +681,14 @@
           "text": "Aufbau: Brandschutzplatten (Baustoffklasse A, z. B. Calciumsilicat) auf abgehängten Traversen, Stöße verklammert/mit Muffen",
           "points": 1.5,
           "required": false,
-          "keywords": ["calciumsilicat", "traverse", "gewindestange", "verklammer", "baustoffklasse a"],
-          "synonyms": ["Kasten aus Brandschutzplatten"],
+          "keywords": ["brandschutzplatte", "calciumsilicat", "traverse"],
+          "synonyms": ["calciumsilikat", "gewindestange", "gkf", "feuerschutzplatte", "klammer", "kasten", "baustoffklasse a"],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Nur Optik als Grund genannt (F3)", "Brennbare Platten vorgeschlagen (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-007-A2",
@@ -707,10 +707,10 @@
       "context": null,
       "choices": [
         { "id": "a", "text": "Mit einer geprüften und zugelassenen Kabelabschottung", "correct": true, "explanation": "Nur zugelassene Schottsysteme erhalten die Klassifizierung des Bauteils." },
-        { "id": "b", "text": "Mit PU-Montageschaum ausschäumen", "correct": false, "error_code": "F16", "explanation": "PU-Schaum ist brennbar und kein zugelassenes Schott." },
-        { "id": "c", "text": "Mit Mineralwolle lose ausstopfen", "correct": false, "error_code": "F4", "explanation": "Loses Ausstopfen ist kein geprüftes Schottsystem." },
-        { "id": "d", "text": "Mit Gips glatt zuspachteln", "correct": false, "error_code": "F6" },
-        { "id": "e", "text": "Offen lassen, wenn das Bündel dünn ist", "correct": false, "error_code": "F16" }
+        { "id": "b", "text": "Mit handelsüblichem PU-Montageschaum vollständig ausschäumen", "correct": false, "error_code": "F16", "explanation": "PU-Schaum ist brennbar und kein zugelassenes Schott." },
+        { "id": "c", "text": "Mit Mineralwolle dicht ausstopfen, ohne weitere Maßnahmen", "correct": false, "error_code": "F4", "explanation": "Ausstopfen allein ist kein geprüftes Schottsystem." },
+        { "id": "d", "text": "Mit Gipsspachtel glatt schließen und danach schleifen", "correct": false, "error_code": "F6", "explanation": "Gipsspachtel allein ist kein nachgewiesenes Kabelschott, Kabel brauchen ein geprüftes System." },
+        { "id": "e", "text": "Offen lassen, sofern das Kabelbündel nur dünn ist", "correct": false, "error_code": "F16", "explanation": "Auch kleine Öffnungen lassen Feuer und Rauch durch." }
       ],
       "number_answer": null,
       "ordering_solution": null,
@@ -719,7 +719,7 @@
       "criteria": [],
       "typical_errors": ["Bauschaum als Brandschutz angesehen (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-008-A1",
@@ -734,21 +734,21 @@
       "exam_relevance": 3,
       "time_seconds": 180,
       "points": 5,
-      "prompt": "Ein brandschutztechnisch klassifizierter Installationsschacht muss für Wartungsarbeiten zugänglich bleiben. Erläutern Sie die Anforderungen an die Revisionsklappe.",
+      "prompt": "Ein brandschutztechnisch klassifizierter Installationsschacht muss für Wartungsarbeiten zugänglich bleiben. Erläutern Sie die Anforderungen an die Revisionsklappe (Brandschutz, Öffnung, Lage und Einbau).",
       "context": null,
       "choices": [],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Der Einbau der Revisionsklappe darf die bauphysikalischen Funktionen des Bauteils nicht beeinträchtigen — besonders den Brandschutz. Es ist deshalb ein geprüfter und zugelassener Revisionsverschluss in der Feuerwiderstandsqualität des Schachts einzusetzen, der dicht schließt. Öffnungen sind auf das unvermeidbare Mindestmaß zu begrenzen, die Lage ist so zu planen, dass die Installationen erreichbar sind, und der Einbau erfolgt nach Zulassung/Herstellervorgabe.",
+      "model_answer": "Der Einbau der Revisionsklappe darf die bauphysikalischen Funktionen des Bauteils nicht beeinträchtigen — besonders den Brandschutz. Es ist deshalb ein geprüfter und zugelassener Revisionsverschluss in der Feuerwiderstandsqualität des Schachts einzusetzen, der dicht schließt. Öffnungen sind auf das unvermeidbare Mindestmaß zu begrenzen, die Klappe ist so anzuordnen, dass die Installationen gut erreichbar sind, und der Einbau erfolgt nach Zulassung/Herstellervorgabe.",
       "criteria": [
         {
           "id": "K1",
           "text": "Geprüfter/zugelassener Verschluss in gleichwertiger Feuerwiderstandsqualität, Funktion des Bauteils nicht beeinträchtigen",
           "points": 2,
           "required": true,
-          "keywords": ["geprüft", "zugelassen", "feuerwiderstand", "beeinträchtig"],
-          "synonyms": ["klassifizierte Klappe"],
+          "keywords": ["geprüft", "zugelassen", "feuerwiderstand"],
+          "synonyms": ["gleichwertig", "beeinträchtig", "prüfzeugnis", "ei 90", "i 90", "f 90", "f90"],
           "misconception_codes": ["F16"]
         },
         {
@@ -756,8 +756,8 @@
           "text": "Dicht schließend, Öffnungen auf das Mindestmaß begrenzen",
           "points": 1.5,
           "required": false,
-          "keywords": ["dicht", "mindestmaß", "begrenzen"],
-          "synonyms": ["so klein wie möglich"],
+          "keywords": ["dicht schließ", "mindestmaß", "dicht"],
+          "synonyms": ["so klein", "möglichst klein", "nicht größer als"],
           "misconception_codes": ["F5"]
         },
         {
@@ -765,14 +765,14 @@
           "text": "Lage planen (Zugänglichkeit) und Einbau nach Zulassung/Herstellervorgabe",
           "points": 1.5,
           "required": false,
-          "keywords": ["lage", "hersteller", "zulassung", "zugänglich"],
-          "synonyms": ["an der richtigen Stelle"],
+          "keywords": ["erreichbar", "hersteller", "nach zulassung"],
+          "synonyms": ["richtige stelle", "richtigen stelle", "montageanleitung", "einbauanleitung", "gut zugänglich"],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["Beliebige Kunststoffklappe eingeplant (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-008-A2",
@@ -790,11 +790,11 @@
       "prompt": "Warum dürfen in Bauteile mit Brandschutzanforderung keine ungeprüften Revisionsöffnungen eingebaut werden?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Jede ungeprüfte Öffnung durchbricht den Raumabschluss — der Feuerwiderstand des gesamten Bauteils geht verloren.", "correct": true, "explanation": "Der Einbau darf die bauphysikalischen Funktionen, besonders den Brandschutz, nicht beeinträchtigen." },
-        { "id": "b", "text": "Ungeprüfte Klappen sind nur ein optisches Problem.", "correct": false, "error_code": "F3" },
-        { "id": "c", "text": "Kleine Öffnungen sind ohne Nachweis immer zulässig.", "correct": false, "error_code": "F6" },
-        { "id": "d", "text": "Kunststoffklappen rosten zu schnell.", "correct": false, "error_code": "F12" },
-        { "id": "e", "text": "Revisionsöffnungen sind in klassifizierten Bauteilen generell verboten.", "correct": false, "error_code": "F6", "explanation": "Zugelassene, klassifizierte Revisionsverschlüsse sind zulässig." }
+        { "id": "a", "text": "Weil dadurch der Raumabschluss und damit der Feuerwiderstand verloren geht", "correct": true, "explanation": "Der Einbau darf die bauphysikalischen Funktionen, besonders den Brandschutz, nicht beeinträchtigen." },
+        { "id": "b", "text": "Weil ungeprüfte Klappen nach einiger Zeit optisch stören und vergilben", "correct": false, "error_code": "F3", "explanation": "Es geht um den Feuerwiderstand, nicht um die Optik." },
+        { "id": "c", "text": "Weil ungeprüfte Öffnungen nur bis zu einer Größe von 30 × 30 cm zulässig sind", "correct": false, "error_code": "F6", "explanation": "Auch kleine Öffnungen brauchen in klassifizierten Bauteilen einen Nachweis." },
+        { "id": "d", "text": "Weil ungeprüfte Klappen aus Kunststoff zu schnell rosten", "correct": false, "error_code": "F12", "explanation": "Kunststoff rostet nicht, und das ist auch nicht der Grund." },
+        { "id": "e", "text": "Weil Revisionsöffnungen in klassifizierten Bauteilen generell verboten sind", "correct": false, "error_code": "F6", "explanation": "Zugelassene, klassifizierte Revisionsverschlüsse sind zulässig." }
       ],
       "number_answer": null,
       "ordering_solution": null,
@@ -803,7 +803,7 @@
       "criteria": [],
       "typical_errors": ["Kleine Öffnungen für harmlos gehalten (F6)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-009-A1",
@@ -824,24 +824,24 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Ein dicker Holzbalken verhält sich im Brandfall günstiger als ein Stahlträger: Holz brennt außen ab, der verbleibende Restquerschnitt trägt weiter (beim Nachweis wird der durch Abbrand reduzierte Restquerschnitt angesetzt). Stahl dagegen verliert über ca. 500 °C schlagartig seine Tragfähigkeit und verformt sich stark. Dennoch ist Holz brennbar: Als tragendes Bauteil braucht es für die geforderte Feuerwiderstandsklasse entweder ausreichende Mindestabmessungen oder eine Bekleidung mit Brandschutzplatten (z. B. GKF/Gipsvlies, Holzwerkstoffplatten für F 30-B). Mit Bekleidung sind je nach Plattenart und -dicke Klassen bis F 90-B erreichbar; die Bekleidung verzögert die Entzündung und den Abbrand (Kristallwasser des Gipses).",
+      "model_answer": "Ein dicker Holzbalken verhält sich im Brandfall günstiger als ein Stahlträger: Holz brennt außen ab, der verbleibende Restquerschnitt trägt weiter (beim Nachweis wird der durch Abbrand reduzierte Restquerschnitt angesetzt). Stahl dagegen leitet die Hitze schnell, verliert ab etwa 500 °C rund die Hälfte seiner Tragfähigkeit und verformt sich stark. Dennoch ist Holz brennbar: Als tragendes Bauteil braucht es für die geforderte Feuerwiderstandsklasse entweder ausreichende Mindestabmessungen oder eine Bekleidung mit Brandschutzplatten (z. B. GKF/Gipsvlies, Holzwerkstoffplatten für F 30-B). Mit Bekleidung sind je nach Plattenart und -dicke Klassen bis F 90-B erreichbar; die Bekleidung verzögert die Entzündung und den Abbrand (Kristallwasser des Gipses).",
       "criteria": [
         {
           "id": "K1",
           "text": "Holzbalken günstiger: Abbrand außen, Restquerschnitt trägt weiter",
           "points": 2,
           "required": true,
-          "keywords": ["abbrand", "restquerschnitt", "günstiger", "trägt"],
-          "synonyms": ["verkohlt außen"],
+          "keywords": ["restquerschnitt", "abbrand", "günstiger"],
+          "synonyms": ["verkohl", "kohleschicht", "brennt außen", "trägt weiter", "hält länger", "brennt langsam"],
           "misconception_codes": ["F3"]
         },
         {
           "id": "K2",
-          "text": "Stahl verliert bei Hitze (über ca. 500 °C) die Tragfähigkeit",
+          "text": "Stahl verliert bei Hitze (ab etwa 500 °C) stark an Tragfähigkeit",
           "points": 1.5,
           "required": false,
-          "keywords": ["stahl", "500", "tragfähigkeit"],
-          "synonyms": ["Stahl wird weich"],
+          "keywords": ["500", "verformt", "stahl verliert"],
+          "synonyms": ["weich", "knickt", "verbiegt", "biegt sich", "stahl versagt", "verliert seine trag", "verliert die trag", "verliert schnell"],
           "misconception_codes": []
         },
         {
@@ -849,14 +849,14 @@
           "text": "Holz ist brennbar — Bekleidung mit Brandschutzplatten für geforderte Klasse (bis F 90-B)",
           "points": 1.5,
           "required": true,
-          "keywords": ["brennbar", "bekleidung", "f 90", "brandschutzplatte"],
-          "synonyms": ["mit Gipsplatten ummanteln"],
+          "keywords": ["brennbar", "f 90", "brandschutzplatten"],
+          "synonyms": ["f90", "f 30", "f30", "entzünd", "gkf", "gipsplatten", "kristallwasser", "feuerwiderstandsklasse"],
           "misconception_codes": ["F10"]
         }
       ],
       "typical_errors": ["'Holz brennt, also immer schlechter als Stahl' (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-SON-009-A2",
@@ -874,11 +874,11 @@
       "prompt": "Welche Eigenschaft macht Feuerschutzplatten (GKF/Typ DF) besonders geeignet für Brandschutzbekleidungen?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Die Kernarmierung mit Glasfasern sichert den Gefügezusammenhalt des Gipskerns im Brandfall.", "correct": true, "explanation": "GKF-Platten haben eine Glasfaser-Kernarmierung — der entwässerte Gipskern fällt nicht auseinander." },
-        { "id": "b", "text": "Die grüne Imprägnierung des Kartons.", "correct": false, "error_code": "F2", "explanation": "Grün = imprägniert (Feuchtraum), nicht Feuerschutz." },
-        { "id": "c", "text": "Das geringere Gewicht gegenüber Standardplatten.", "correct": false, "error_code": "F12" },
-        { "id": "d", "text": "Die glattere Oberfläche.", "correct": false, "error_code": "F12" },
-        { "id": "e", "text": "Der höhere Porenanteil des Gipskerns.", "correct": false, "error_code": "F3" }
+        { "id": "a", "text": "Die Glasfasern im Gipskern halten ihn im Brandfall zusammen.", "correct": true, "explanation": "GKF-Platten haben eine Glasfaser-Kernarmierung — der entwässerte Gipskern fällt nicht auseinander." },
+        { "id": "b", "text": "Die grüne Imprägnierung des Kartons hält die Flammen ab.", "correct": false, "error_code": "F2", "explanation": "Grün = imprägniert (Feuchtraum), nicht Feuerschutz." },
+        { "id": "c", "text": "Das geringere Gewicht entlastet im Brandfall die Profile.", "correct": false, "error_code": "F12", "explanation": "Feuerschutzplatten sind nicht leichter, ihr Kern muss eine Mindestrohdichte haben." },
+        { "id": "d", "text": "Die glattere Oberfläche bietet den Flammen weniger Angriff.", "correct": false, "error_code": "F12", "explanation": "Die Oberfläche hat keinen Einfluss auf den Zusammenhalt des Kerns." },
+        { "id": "e", "text": "Der höhere Porenanteil des Gipskerns dämmt die Hitze.", "correct": false, "error_code": "F3", "explanation": "Entscheidend ist der Gefügezusammenhalt durch die Fasern, nicht der Porenanteil." }
       ],
       "number_answer": null,
       "ordering_solution": null,
@@ -887,7 +887,7 @@
       "criteria": [],
       "typical_errors": ["Feuchtraum- und Feuerschutzkennzeichnung verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     }
   ]
 }

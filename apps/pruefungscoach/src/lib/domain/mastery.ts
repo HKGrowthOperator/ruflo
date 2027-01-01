@@ -144,7 +144,9 @@ export function applyAttempt(prev: CompetencyScores, input: MasteryUpdateInput):
   }
 
   // Zeitdruck: Erfolg innerhalb der Sollzeit verbessert speedScore
-  if (success && !result.overTime) {
+  if (result.timeTakenSeconds === null) {
+    // keine Einzelzeit gemessen: weder belohnen noch bestrafen
+  } else if (success && !result.overTime) {
     s.speedScore = clamp01(s.speedScore + 0.25 * (1 - s.speedScore));
   } else if (result.overTime) {
     s.speedScore = clamp01(s.speedScore - 0.15);

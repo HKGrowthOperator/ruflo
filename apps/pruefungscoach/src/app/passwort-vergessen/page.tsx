@@ -2,26 +2,27 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { api } from '@/lib/client-api';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
   const [done, setDone] = useState(false);
   const [devLink, setDevLink] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
-    const res = await fetch('/api/auth/request-reset', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ email }),
-    });
-    setBusy(false);
-    if (res.ok) {
-      const data = (await res.json()) as { devLink?: string };
+    setError(null);
+    try {
+      const data = await api<{ devLink?: string }>('/api/auth/request-reset', { method: 'POST', body: { email } });
       setDevLink(data.devLink ?? null);
       setDone(true);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -45,6 +46,7 @@ export default function ForgotPasswordPage() {
             <label className="label" htmlFor="email">E-Mail</label>
             <input id="email" type="email" className="input" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </div>
+          {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           <button className="btn-primary w-full" disabled={busy}>{busy ? 'Senden…' : 'Link anfordern'}</button>
           <Link href="/login" className="block text-center text-sm text-ink-500 hover:text-ink-800">Zurück zur Anmeldung</Link>
         </form>

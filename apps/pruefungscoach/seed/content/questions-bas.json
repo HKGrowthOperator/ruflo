@@ -49,6 +49,7 @@
     },
     {
       "id": "Q-BAS-002-A1",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 5,
       "exam_part": "tk",
@@ -62,16 +63,17 @@
       "points": 2,
       "prompt": "Welche Funktion hat das CD-Profil bei einer abgehängten Unterdecke (z. B. Unterkonstruktion aus UD/CD-Profilen)?",
       "choices": [
-        { "id": "a", "text": "Es ist das Tragprofil, das abgehängt wird und die Beplankung aufnimmt.", "correct": true },
+        { "id": "a", "text": "Es ist das abgehängte Tragprofil für die Beplankung.", "correct": true },
         { "id": "b", "text": "Es ist das Wandanschlussprofil am Rand der Decke.", "correct": false, "error_code": "F2", "explanation": "Das ist das UD-Profil." },
         { "id": "c", "text": "Es ist der lotrechte Ständer der Montagewand.", "correct": false, "error_code": "F2", "explanation": "Das ist das CW-Profil." },
-        { "id": "d", "text": "Es hält ausschließlich die Dämmstoffauflage.", "correct": false, "error_code": "F3" },
+        { "id": "d", "text": "Es hält ausschließlich die Dämmstoffauflage in der Decke.", "correct": false, "error_code": "F3" },
         { "id": "e", "text": "Es dient als Randdämmstreifen der Decke.", "correct": false, "error_code": "F1" }
       ],
       "model_answer": "Das CD-Profil ist das Tragprofil der Unterdecke: Es wird über Abhänger an der Rohdecke befestigt und nimmt die Beplankung auf; das UD-Profil bildet den Wandanschluss."
     },
     {
       "id": "Q-BAS-002-A2",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -85,16 +87,17 @@
       "points": 2,
       "prompt": "In einer Montagewand soll ein Waschtisch mit Stützklappgriffen befestigt werden. Was müssen Sie in der Unterkonstruktion vorsehen?",
       "choices": [
-        { "id": "a", "text": "Sanitär-Traversen bzw. UA-Profile, da die Gipsplatte allein die hohen Hebelkräfte nicht aufnehmen kann.", "correct": true },
-        { "id": "b", "text": "Nichts – Hohlraumdübel in der Beplankung reichen für Waschtische aus.", "correct": false, "error_code": "F16", "explanation": "Schwere Konsollasten dürfen nie allein über die Beplankung abgetragen werden." },
-        { "id": "c", "text": "Eine dickere Spachtelschicht im Befestigungsbereich.", "correct": false, "error_code": "F3" },
-        { "id": "d", "text": "Zusätzliche Mineralwolle hinter der Beplankung.", "correct": false, "error_code": "F3" },
-        { "id": "e", "text": "Ein zusätzliches UW-Profil in halber Raumhöhe genügt immer.", "correct": false, "error_code": "F6" }
+        { "id": "a", "text": "Sanitär-Traversen bzw. UA-Profile, die die hohen Hebelkräfte aufnehmen.", "correct": true },
+        { "id": "b", "text": "Nichts, denn Hohlraumdübel in der Beplankung reichen für Waschtische aus.", "correct": false, "error_code": "F16", "explanation": "Schwere Konsollasten dürfen nie allein über die Beplankung abgetragen werden." },
+        { "id": "c", "text": "Eine dickere Spachtelschicht und Fugenbewehrung im Befestigungsbereich.", "correct": false, "error_code": "F3" },
+        { "id": "d", "text": "Zusätzliche Mineralwolle hoher Rohdichte hinter der Beplankung.", "correct": false, "error_code": "F3" },
+        { "id": "e", "text": "Ein waagerecht eingestelltes UW-Profil in halber Raumhöhe.", "correct": false, "error_code": "F6" }
       ],
       "model_answer": "Für schwere Sanitärlasten werden Sanitär-Traversen oder UA-Profile (Tragständer) in die Unterkonstruktion eingebaut, weil die Gipsplatte allein die hohen Hebelkräfte nicht halten kann. Die Lasten werden über die Tragständer in den Boden abgeleitet."
     },
     {
       "id": "Q-BAS-003-A1",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 1,
       "exam_part": "tk",
@@ -111,7 +114,7 @@
         { "id": "a", "text": "Es ist eine Flurwand.", "correct": false, "error_code": "F12" },
         { "id": "b", "text": "Es ist eine Installationswand.", "correct": false, "error_code": "F2", "explanation": "Installationswände haben eine deutlich größere Wanddicke mit Installationshohlraum, z. B. CW 50+50/270." },
         { "id": "c", "text": "Es ist eine Doppelständerwand.", "correct": true, "explanation": "Zwei getrennte CW-50-Ständerreihen, Gesamtwanddicke 155 mm." },
-        { "id": "d", "text": "Die Wand ist auf jeder Seite einfach beplankt.", "correct": false, "error_code": "F1" },
+        { "id": "d", "text": "Die Wand ist auf jeder Seite einfach beplankt.", "correct": false, "error_code": "F1", "explanation": "Aus 2 × 50 mm Profil, ca. 5 mm Trennung und 50 mm Platten folgt: je Seite doppelt beplankt (2 × 12,5 mm)." },
         { "id": "e", "text": "Es ist eine Wand mit einem Feuerwiderstand von 155 Minuten.", "correct": false, "error_code": "F2", "explanation": "155 ist die Wanddicke in mm, keine Feuerwiderstandsdauer." }
       ],
       "model_answer": "CW 50+50/155 bezeichnet eine Doppelständerwand: zwei getrennte Reihen aus CW-50-Profilen, fertige Wanddicke 155 mm. Eine Installationswand hätte einen deutlich größeren Abstand der Ständerreihen (z. B. CW 50+50/270).",
@@ -119,6 +122,7 @@
     },
     {
       "id": "Q-BAS-003-A2",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 1,
       "exam_part": "tk",
@@ -138,10 +142,11 @@
         { "id": "d", "text": "Wohnung mit Trennwand", "correct": false, "error_code": "F12" },
         { "id": "e", "text": "Wand, die Wohnungen voneinander trennt", "correct": true }
       ],
-      "model_answer": "Eine Wohnungstrennwand trennt zwei fremde Wohnungen voneinander; an sie werden deshalb erhöhte Schallschutzanforderungen gestellt."
+      "model_answer": "Eine Wohnungstrennwand trennt zwei fremde Wohnungen voneinander; deshalb gelten für sie Anforderungen an die Luftschalldämmung (Mindestwert nach DIN 4109-1: R'w ≥ 53 dB)."
     },
     {
       "id": "Q-BAS-003-A3",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 5,
       "exam_part": "tk",
@@ -153,7 +158,7 @@
       "exam_relevance": 5,
       "time_seconds": 120,
       "points": 3,
-      "prompt": "In einer Leistungsbeschreibung steht \"Montagewand CW 75/125\". Erklären Sie, was die beiden Zahlen bedeuten.",
+      "prompt": "In einer Leistungsbeschreibung steht \"Montagewand CW 75/125\". Erklären Sie, welches Maß jede der beiden Zahlen angibt.",
       "model_answer": "75 = Breite des CW-Ständerprofils in mm (CW 75). 125 = fertige Wanddicke in mm (75 mm Profil + beidseitig doppelte Beplankung 2 × 12,5 mm = 125 mm).",
       "criteria": [
         {
@@ -161,8 +166,8 @@
           "text": "75 als Profilbreite des CW-Ständers (in mm) erkannt",
           "points": 1.5,
           "required": true,
-          "keywords": ["75", "profilbreit", "ständer"],
-          "synonyms": ["CW-75-Profil", "Breite des Profils"],
+          "keywords": ["profilbreit", "ständerbreit", "profilmaß", "breite des"],
+          "synonyms": ["Breite vom Profil", "Breite der Ständer", "75er Profil", "75er Ständer", "CW-Profil", "Steghöhe", "Profil ist 75", "Ständerprofil"],
           "misconception_codes": ["F2"]
         },
         {
@@ -170,8 +175,8 @@
           "text": "125 als fertige Wanddicke (in mm) erkannt",
           "points": 1.5,
           "required": true,
-          "keywords": ["125", "wanddick", "gesamtdick"],
-          "synonyms": ["Dicke der fertigen Wand"],
+          "keywords": ["wanddick", "gesamtdick", "wandstärk"],
+          "synonyms": ["Dicke der Wand", "Dicke der fertigen Wand", "Gesamtstärke", "fertige Wand", "Gesamtwand", "Wand ist 125"],
           "misconception_codes": ["F2"]
         }
       ],
@@ -179,6 +184,7 @@
     },
     {
       "id": "Q-BAS-004-A1",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 1,
       "exam_part": "tk",
@@ -192,15 +198,15 @@
       "points": 10,
       "prompt": "Bestimmen Sie für die Wand, die den Flur von den WCs trennt, die Plattenarten für die Beplankung. Begründen Sie Ihre Auswahl für beide Wandseiten.",
       "context": "Projekt \"Ausbau einer Lagerhalle\" (Umbau zur Gaststätte): Die Flurwände sind Montagewände CW 100/150 mit EI 90 und Schalldämmung R'w 55 dB. Auf der einen Wandseite liegt der Flur (Rettungsweg), auf der anderen Seite liegen die WC-Räume.",
-      "model_answer": "Flurseite: Feuerschutzplatte (GKF bzw. Typ DF), weil der Flur als Rettungsweg dient und die Wand die Brandschutzanforderung EI 90 erfüllen muss; die glasfaserarmierten Feuerschutzplatten sichern den Gefügezusammenhalt im Brandfall. WC-Seite: imprägnierte Platte (grün, feuchtraumgeeignet), weil im WC/Feuchtraum Spritzwasser und erhöhte Luftfeuchte auftreten; die Imprägnierung verzögert die Wasseraufnahme und verhindert das Aufquellen. Wo beides gefordert ist, feuchtraumgeeignete Feuerschutzplatte einsetzen.",
+      "model_answer": "Flurseite: Feuerschutzplatte (GKF bzw. Typ DF), weil der Flur als Rettungsweg dient und die Wand die Brandschutzanforderung EI 90 erfüllen muss; die glasfaserarmierten Feuerschutzplatten sichern den Gefügezusammenhalt im Brandfall. WC-Seite: imprägnierte Feuerschutzplatte (GKFI bzw. Typ DFH2), weil im WC Spritzwasser und erhöhte Luftfeuchtigkeit auftreten; die Imprägnierung verzögert die Wasseraufnahme. Eine nur imprägnierte Platte ohne Feuerschutz (GKBI) reicht hier nicht, denn EI 90 gilt für die ganze Wand, also für beide Seiten.",
       "criteria": [
         {
           "id": "K1",
-          "text": "WC-Seite: imprägnierte Platte (grün) genannt",
+          "text": "WC-Seite: imprägnierte Platte genannt (wegen EI 90 als Feuerschutzplatte: GKFI bzw. Typ DFH2)",
           "points": 2.5,
           "required": true,
-          "keywords": ["imprägniert", "grün", "feuchtraum"],
-          "synonyms": ["H2-Platte", "feuchtraumgeeignete Platte"],
+          "keywords": ["imprägniert", "gkfi", "dfh2", "grüne"],
+          "synonyms": ["H2", "GKBI", "Feuchtraumplatte", "feuchtraumgeeignet"],
           "misconception_codes": ["F2"]
         },
         {
@@ -208,8 +214,8 @@
           "text": "Begründung WC-Seite: Feuchte/Spritzwasser, verzögerte Wasseraufnahme",
           "points": 2.5,
           "required": false,
-          "keywords": ["feucht", "spritzwasser", "wasseraufnahme"],
-          "synonyms": ["hohe Luftfeuchte im Bad", "quillt nicht auf"],
+          "keywords": ["feuchtigkeit", "luftfeucht", "spritzwasser", "wasseraufnahme"],
+          "synonyms": ["Feuchte", "Nässe", "nass", "Wasserdampf", "feuchter Raum", "quillt nicht auf", "nimmt weniger Wasser auf"],
           "misconception_codes": ["F3"]
         },
         {
@@ -217,8 +223,8 @@
           "text": "Flurseite: Feuerschutzplatte (GKF/Typ DF) genannt",
           "points": 2.5,
           "required": true,
-          "keywords": ["feuerschutz", "gkf", "df"],
-          "synonyms": ["Brandschutzplatte"],
+          "keywords": ["feuerschutz", "gkf", "typ df"],
+          "synonyms": ["Brandschutzplatte", "Platte DF", "DF-Platte"],
           "misconception_codes": ["F2"]
         },
         {
@@ -226,8 +232,8 @@
           "text": "Begründung Flurseite: Rettungsweg/Brandschutzanforderung EI 90",
           "points": 2.5,
           "required": false,
-          "keywords": ["brand", "rettungsweg", "ei 90", "feuerwiderstand"],
-          "synonyms": ["Flur muss feuerhemmend sein"],
+          "keywords": ["brandschutz", "brandfall", "rettungsweg", "feuerwiderstand"],
+          "synonyms": ["EI 90", "F 90", "Fluchtweg", "Brandschutzanforderung", "bei Feuer", "hält dem Feuer stand"],
           "misconception_codes": ["F5"]
         }
       ],
@@ -235,6 +241,7 @@
     },
     {
       "id": "Q-BAS-004-A2",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -255,7 +262,7 @@
           "points": 2,
           "required": true,
           "keywords": ["glasfaser", "kernarmierung", "armiert"],
-          "synonyms": ["faserarmierter Gipskern", "Glasfaservlies"],
+          "synonyms": ["Fasern im Kern", "Fasern im Gips", "faserverstärkt"],
           "misconception_codes": ["F1"]
         },
         {
@@ -263,8 +270,8 @@
           "text": "Wirkung: Gefügezusammenhalt des Gipskerns im Brandfall gesichert",
           "points": 2,
           "required": false,
-          "keywords": ["gefügezusammenhalt", "zusammenhalt", "stabil"],
-          "synonyms": ["Kern zerfällt nicht", "Platte bleibt länger tragfähig"],
+          "keywords": ["zusammenhalt", "stabil", "zusammengehalten"],
+          "synonyms": ["hält zusammen", "Kern zerfällt nicht", "bricht nicht", "reißt nicht", "fällt nicht", "länger tragfähig", "hält länger"],
           "misconception_codes": ["F3"]
         }
       ],
@@ -272,6 +279,7 @@
     },
     {
       "id": "Q-BAS-004-A3",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -285,7 +293,7 @@
       "points": 1,
       "prompt": "Welcher Baustoffklasse werden Gipskartonbauplatten zugeordnet?",
       "choices": [
-        { "id": "a", "text": "A1", "correct": false, "error_code": "F2", "explanation": "A1 gilt z. B. für Mineralwolle; Gipskartonplatten haben brennbaren Karton." },
+        { "id": "a", "text": "A1 (nicht brennbar)", "correct": false, "error_code": "F2", "explanation": "A1 gilt z. B. für Mineralwolle; Gipskartonplatten haben brennbaren Karton." },
         { "id": "b", "text": "A2 (nicht brennbar)", "correct": true },
         { "id": "c", "text": "B1 (schwer entflammbar)", "correct": false, "error_code": "F1" },
         { "id": "d", "text": "B2 (normal entflammbar)", "correct": false, "error_code": "F1" },
@@ -295,6 +303,7 @@
     },
     {
       "id": "Q-BAS-005-A1",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -306,16 +315,16 @@
       "exam_relevance": 4,
       "time_seconds": 240,
       "points": 4,
-      "prompt": "Erklären Sie, warum Gipsplatten im Brandfall eine schützende Wirkung haben.",
+      "prompt": "Erklären Sie, warum Gipsplatten im Brandfall eine schützende Wirkung haben. Gehen Sie auf den Inhaltsstoff, den Vorgang beim Erhitzen und die Wirkung der ausgetrockneten Schicht ein.",
       "model_answer": "Gips enthält ca. 20 % gebundenes Kristallwasser (eine 15 mm dicke Gipsplatte enthält ca. 3 l/m²). Bei Brandeinwirkung verdampft das Kristallwasser; dafür wird Energie verbraucht und der entstehende Dampfschleier zwischen Feuer und Platte verzögert den Brandfortschritt. Zusätzlich wirkt die entwässerte Gipsschicht als Isolator, da sie einen niedrigeren Wärmeleitwert besitzt.",
       "criteria": [
         {
           "id": "K1",
-          "text": "Gebundenes Kristallwasser (ca. 20 %) genannt",
+          "text": "Gebundenes Kristallwasser im Gips genannt (ca. 20 %)",
           "points": 1.5,
           "required": true,
-          "keywords": ["kristallwasser", "20"],
-          "synonyms": ["gebundenes Wasser im Gips"],
+          "keywords": ["kristallwasser"],
+          "synonyms": ["gebundenes Wasser", "Wasser gebunden", "Wasser im Gips", "Gips enthält Wasser", "enthaltenes Wasser", "chemisch gebunden"],
           "misconception_codes": ["F1"]
         },
         {
@@ -323,8 +332,8 @@
           "text": "Wirkung: Verdampfen verbraucht Energie / Dampfschleier verzögert Brandfortschritt",
           "points": 1.5,
           "required": true,
-          "keywords": ["verdampf", "energie", "dampf"],
-          "synonyms": ["kühlt das Bauteil", "bremst das Feuer"],
+          "keywords": ["verdampf", "dampf", "energie"],
+          "synonyms": ["verdunstet", "kühlt", "bremst das Feuer", "verbraucht Wärme"],
           "misconception_codes": ["F3"]
         },
         {
@@ -333,7 +342,7 @@
           "points": 1,
           "required": false,
           "keywords": ["isolator", "isolier", "wärmeleit"],
-          "synonyms": ["niedrigerer Wärmeleitwert nach Entwässerung"],
+          "synonyms": ["dämmt", "dämmend", "leitet die Wärme schlecht", "Isolationsschicht"],
           "misconception_codes": []
         }
       ],
@@ -364,6 +373,7 @@
     },
     {
       "id": "Q-BAS-006-A1",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 1,
       "exam_part": "tk",
@@ -385,7 +395,7 @@
           "points": 2.5,
           "required": false,
           "keywords": ["schall", "masse"],
-          "synonyms": ["bessere Schalldämmung", "höheres Schalldämmmaß"],
+          "synonyms": ["Lärmschutz", "mehr Gewicht"],
           "misconception_codes": ["F3"]
         },
         {
@@ -394,7 +404,7 @@
           "points": 2.5,
           "required": false,
           "keywords": ["brand", "feuerwiderstand"],
-          "synonyms": ["mehr Gips schützt länger im Brandfall"],
+          "synonyms": ["Feuerschutz", "hält dem Feuer länger stand"],
           "misconception_codes": []
         },
         {
@@ -403,7 +413,7 @@
           "points": 2.5,
           "required": false,
           "keywords": ["stabil", "tragfähig", "konsollast"],
-          "synonyms": ["steifere Wand", "mehr Last anbringbar"],
+          "synonyms": ["steifer", "Steifigkeit", "mehr Last", "höhere Last", "schwere Lasten", "widerstandsfähig", "stoßfest"],
           "misconception_codes": []
         },
         {
@@ -412,7 +422,7 @@
           "points": 2.5,
           "required": false,
           "keywords": ["riss", "fugenversatz", "oberfläch"],
-          "synonyms": ["keine durchgehenden Fugen", "robustere Wand"],
+          "synonyms": ["keine durchgehenden Fugen", "versetzte Fugen", "Fugen versetzt", "robuster"],
           "misconception_codes": []
         }
       ],
@@ -420,6 +430,7 @@
     },
     {
       "id": "Q-BAS-006-A2",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -437,12 +448,13 @@
         { "id": "b", "text": "20 cm", "correct": false, "error_code": "F12" },
         { "id": "c", "text": "40 cm", "correct": true },
         { "id": "d", "text": "62,5 cm", "correct": false, "error_code": "F2", "explanation": "62,5 cm ist der Regelachsabstand der Ständer, nicht der Mindestversatz." },
-        { "id": "e", "text": "Ein Versatz ist nicht erforderlich, wenn verspachtelt wird.", "correct": false, "error_code": "F6" }
+        { "id": "e", "text": "Kein Versatz nötig", "correct": false, "error_code": "F6" }
       ],
       "model_answer": "Die Stöße der ersten zur zweiten Lage müssen mindestens 40 cm versetzt werden, damit keine durchgehenden Fugen entstehen."
     },
     {
       "id": "Q-BAS-006-A3",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -456,17 +468,18 @@
       "points": 2,
       "prompt": "Bei einer doppelt beplankten Trennwand wurden die Stöße der zweiten Lage direkt über die Stöße der ersten Lage gesetzt. Welche Folge hat dieser Fehler?",
       "choices": [
-        { "id": "a", "text": "Es entstehen durchgehende Fugen: erhöhte Rissgefahr und verminderter Schall- und Brandschutz.", "correct": true },
-        { "id": "b", "text": "Keine Folge, das Verspachteln gleicht alles aus.", "correct": false, "error_code": "F6" },
-        { "id": "c", "text": "Nur ein optisches Problem an der Oberfläche.", "correct": false, "error_code": "F3" },
-        { "id": "d", "text": "Die Wand wird dadurch steifer und tragfähiger.", "correct": false, "error_code": "F12" },
-        { "id": "e", "text": "Das ist nur in Feuchträumen ein Problem.", "correct": false, "error_code": "F2" }
+        { "id": "a", "text": "Durchgehende Fugen: mehr Rissgefahr, weniger Schall- und Brandschutz.", "correct": true },
+        { "id": "b", "text": "Keine Folge, weil das Verspachteln beider Lagen die Fugen ausgleicht.", "correct": false, "error_code": "F6" },
+        { "id": "c", "text": "Nur ein optisches Problem, weil sich die Fugen abzeichnen.", "correct": false, "error_code": "F3" },
+        { "id": "d", "text": "Die Wand wird steifer, weil beide Stöße auf einem Ständer liegen.", "correct": false, "error_code": "F12" },
+        { "id": "e", "text": "Nur in Feuchträumen ein Problem, weil dort Wasser eindringt.", "correct": false, "error_code": "F2" }
       ],
       "model_answer": "Ohne Fugenversatz (mind. 40 cm) entstehen durchgehende Fugen durch beide Lagen. Folgen: Rissbildung, Schwächung der Wand sowie verminderter Schall- und Brandschutz, weil die Fuge eine durchgehende Schwachstelle bildet.",
       "typical_errors": ["Fehler als rein optisch eingeschätzt (F3)"]
     },
     {
       "id": "Q-BAS-007-A1",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -483,13 +496,14 @@
         { "id": "a", "text": "1. Lage ca. 75 cm, 2. Lage ca. 25 cm", "correct": true },
         { "id": "b", "text": "1. Lage ca. 25 cm, 2. Lage ca. 75 cm", "correct": false, "error_code": "F2", "explanation": "Vertauscht: Die sichtbare Endlage braucht den engen Abstand." },
         { "id": "c", "text": "Beide Lagen ca. 75 cm", "correct": false, "error_code": "F5" },
-        { "id": "d", "text": "Beide Lagen ca. 15 cm", "correct": false, "error_code": "F2", "explanation": "15 cm gilt an der Decke." },
-        { "id": "e", "text": "1. Lage ca. 50 cm, 2. Lage ca. 15 cm", "correct": false, "error_code": "F2", "explanation": "Das sind die Abstände bei zweilagiger Deckenbeplankung." }
+        { "id": "d", "text": "Beide Lagen ca. 15 cm", "correct": false, "error_code": "F2", "explanation": "15 bis 17 cm ist der Abstand an der Decke." },
+        { "id": "e", "text": "1. Lage ca. 50 cm, 2. Lage ca. 17 cm", "correct": false, "error_code": "F2", "explanation": "Das sind die Abstände bei zweilagiger Deckenbeplankung." }
       ],
       "model_answer": "Bei zweilagiger Wandbeplankung: 1. Lage ca. 75 cm, 2. Lage (Endlage) ca. 25 cm Schraubenabstand."
     },
     {
       "id": "Q-BAS-007-A2",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -501,18 +515,19 @@
       "exam_relevance": 4,
       "time_seconds": 30,
       "points": 1,
-      "prompt": "Welcher Schraubenabstand gilt bei einlagiger Deckenbeplankung?",
+      "prompt": "Welcher Schraubenabstand ist bei einlagiger Deckenbeplankung mit Gipsplatten höchstens zulässig?",
       "choices": [
-        { "id": "a", "text": "15 cm", "correct": true },
+        { "id": "a", "text": "17 cm", "correct": true, "explanation": "Schraubabstand an der Decke höchstens 170 mm. Die oft gelehrten 15 cm liegen auf der sicheren Seite." },
         { "id": "b", "text": "25 cm", "correct": false, "error_code": "F2", "explanation": "25 cm gilt für die Endlage an der Wand." },
         { "id": "c", "text": "50 cm", "correct": false, "error_code": "F2", "explanation": "50 cm gilt für die 1. Lage bei zweilagiger Deckenbeplankung." },
         { "id": "d", "text": "62,5 cm", "correct": false, "error_code": "F2" },
         { "id": "e", "text": "75 cm", "correct": false, "error_code": "F2" }
       ],
-      "model_answer": "An der Decke gilt einlagig ein Schraubenabstand von 15 cm (zweilagig: 1. Lage 50 cm, 2. Lage 15 cm), da über Kopf höhere Anforderungen an die Befestigung gelten."
+      "model_answer": "An der Decke beträgt der Schraubenabstand einlagig höchstens 17 cm (in der Praxis oft 15 cm); zweilagig 1. Lage 50 cm, 2. Lage höchstens 17 cm. Der Abstand ist enger als an der Wand (25 cm), weil die Platten nach unten hängen."
     },
     {
       "id": "Q-BAS-007-A3",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 1,
       "exam_part": "tk",
@@ -533,7 +548,7 @@
           "points": 2,
           "required": false,
           "keywords": ["fugenversatz", "kreuzfug", "versetz"],
-          "synonyms": ["Stöße übereinander"],
+          "synonyms": ["ohne Versatz", "kein Versatz", "Versatz nicht", "Stöße übereinander", "Fugen übereinander"],
           "misconception_codes": []
         },
         {
@@ -541,8 +556,8 @@
           "text": "Schraubenabstand falsch oder Schrauben zu tief/zu lang/zu kurz",
           "points": 2,
           "required": false,
-          "keywords": ["schraub", "abstand", "tief"],
-          "synonyms": ["Karton durchschlagen", "zu wenige Schrauben"],
+          "keywords": ["schraubenabst", "schraubabst", "schraubenläng"],
+          "synonyms": ["Abstand der Schrauben", "Abstände der Schrauben", "zu tief", "zu lang", "zu kurz", "Karton durch", "zu wenige Schrauben", "zu wenig Schrauben", "falsche Schrauben", "schief geschraubt"],
           "misconception_codes": []
         },
         {
@@ -550,8 +565,8 @@
           "text": "Kantenabstände der Verschraubung missachtet",
           "points": 2,
           "required": false,
-          "keywords": ["kante", "plattenkante", "randabstand"],
-          "synonyms": ["zu nah an der Kante geschraubt"],
+          "keywords": ["kantenabst", "randabst", "plattenkante"],
+          "synonyms": ["Abstand zur Kante", "Abstand zum Rand", "nah an der Kante", "nah am Rand", "Kantenausbruch", "Kante ausgebrochen"],
           "misconception_codes": []
         },
         {
@@ -560,7 +575,7 @@
           "points": 2,
           "required": false,
           "keywords": ["temperatur", "untergrund", "feucht", "staub"],
-          "synonyms": ["bei Kälte gespachtelt", "Untergrund nicht gereinigt"],
+          "synonyms": ["zu kalt", "Kälte", "nicht grundiert", "schmutzig", "nicht gereinigt"],
           "misconception_codes": []
         },
         {
@@ -568,8 +583,8 @@
           "text": "Fugenbewehrung fehlt / Fugen nicht vollständig gefüllt",
           "points": 2,
           "required": false,
-          "keywords": ["bewehrungsstreifen", "fugenbewehr", "gefüllt"],
-          "synonyms": ["Gewebestreifen vergessen", "Hohlstellen in der Fuge"],
+          "keywords": ["bewehrungsstreifen", "fugenbewehr", "gewebestreifen", "papierstreifen"],
+          "synonyms": ["Fugenstreifen", "Fugendeckstreifen", "Armierungsstreifen", "nicht vollständig gefüllt", "nicht ganz gefüllt", "Hohlstellen"],
           "misconception_codes": []
         }
       ],
@@ -577,6 +592,7 @@
     },
     {
       "id": "Q-BAS-007-A4",
+      "version": 2,
       "source_ref": "hauptdatei",
       "source_level": 4,
       "exam_part": "tk",
@@ -588,19 +604,20 @@
       "exam_relevance": 4,
       "time_seconds": 60,
       "points": 2,
-      "prompt": "Eine Wand wird doppelt mit Gipsplatten 12,5 mm beplankt. Welche Schnellbauschrauben wählen Sie für die beiden Lagen?",
+      "prompt": "Eine Wand aus CW-Profilen wird doppelt mit Gipsplatten 12,5 mm beplankt. Welche Schnellbauschrauben wählen Sie für die beiden Lagen?",
       "choices": [
-        { "id": "a", "text": "1. Lage TN 25, 2. Lage mindestens TN 35 – die Schraube der zweiten Lage muss durch beide Platten ins Profil greifen.", "correct": true },
-        { "id": "b", "text": "Beide Lagen TN 25 – die Schraubenlänge spielt keine Rolle.", "correct": false, "error_code": "F5", "explanation": "TN 25 erreicht durch zwei Lagen das Profil nicht ausreichend." },
-        { "id": "c", "text": "1. Lage TN 35, 2. Lage TN 25.", "correct": false, "error_code": "F2", "explanation": "Vertauscht: Die längere Schraube gehört zur zweiten (äußeren) Lage." },
-        { "id": "d", "text": "Beide Lagen TN 45 – je länger, desto besser.", "correct": false, "error_code": "F6" },
-        { "id": "e", "text": "Die zweite Lage wird nur geklebt, nicht geschraubt.", "correct": false, "error_code": "F1" }
+        { "id": "a", "text": "1. Lage TN 25, 2. Lage mindestens TN 35", "correct": true, "explanation": "Die Schraube der 2. Lage muss durch beide Platten (25 mm) und mindestens 10 mm ins Profil greifen." },
+        { "id": "b", "text": "1. Lage TN 25, 2. Lage ebenfalls TN 25", "correct": false, "error_code": "F5", "explanation": "TN 25 erreicht durch zwei Lagen (25 mm) das Profil nicht." },
+        { "id": "c", "text": "1. Lage TN 35, 2. Lage TN 25", "correct": false, "error_code": "F2", "explanation": "Vertauscht: Die längere Schraube gehört zur zweiten (äußeren) Lage." },
+        { "id": "d", "text": "1. Lage keine Schrauben, 2. Lage TN 25", "correct": false, "error_code": "F6", "explanation": "Jede Lage wird getrennt verschraubt, und TN 25 ist für die 2. Lage zu kurz." },
+        { "id": "e", "text": "1. Lage TN 25, 2. Lage nur geklebt", "correct": false, "error_code": "F1" }
       ],
       "model_answer": "Beide Beplankungslagen werden immer getrennt verschraubt: 1. Lage mit TN 25, 2. Lage mit Schnellbauschrauben ≥ TN 35, damit die Schraube durch beide Plattenlagen (2 × 12,5 mm) ausreichend tief ins Profil eindringt. Für die 1. Lage ist der dreifache Schraubabstand (75 cm) zulässig.",
       "typical_errors": ["Schraubenlänge nicht an die Lagenzahl angepasst (F5)"]
     },
     {
       "id": "Q-BAS-008-A1",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 1,
       "exam_part": "tk",
@@ -612,19 +629,21 @@
       "exam_relevance": 5,
       "time_seconds": 90,
       "points": 2,
-      "prompt": "Welche Dämmstoffrohdichte muss ein Mineralwolle-Dämmstoff mit 60 mm Dicke mindestens aufweisen, damit er in eine Montagewand mit der Feuerwiderstandsklasse EI 90 eingebaut werden kann?",
+      "prompt": "Welche Dämmstoffrohdichte muss ein Mineralwolle-Dämmstoff mit 60 mm Dicke nach der angegebenen Tabelle mindestens aufweisen, damit er in eine Montagewand mit der Feuerwiderstandsklasse EI 90 eingebaut werden kann?",
+      "context": "Tabellenauszug Montagewand EI 90, Mineralwolle mit Schmelzpunkt ≥ 1000 °C (Dicke / Mindestrohdichte): 80 mm / 30 kg/m³; 60 mm / 50 kg/m³; 40 mm / 100 kg/m³.",
       "choices": [
         { "id": "a", "text": "20 kg/m³", "correct": false, "error_code": "F5" },
-        { "id": "b", "text": "30 kg/m³", "correct": false, "error_code": "F12" },
-        { "id": "c", "text": "40 kg/m³", "correct": true, "explanation": "Systemwert für Brandschutz-Mineralwolle: Rohdichte ≥ 40 kg/m³, Schmelzpunkt > 1000 °C." },
-        { "id": "d", "text": "50 kg/m³", "correct": false, "error_code": "F12" },
-        { "id": "e", "text": "100 kg/m³", "correct": false, "error_code": "F12" }
+        { "id": "b", "text": "30 kg/m³", "correct": false, "error_code": "F12", "explanation": "30 kg/m³ reichen erst bei 80 mm Dicke." },
+        { "id": "c", "text": "40 kg/m³", "correct": false, "error_code": "F2", "explanation": "Dieser Wert gehört nicht zur Zeile 60 mm. Manche Systeme mit 2 × 12,5 mm GKF je Seite kommen mit 40 kg/m³ aus; maßgebend ist immer die Tabelle bzw. der Nachweis des Systems." },
+        { "id": "d", "text": "50 kg/m³", "correct": true, "explanation": "Zeile 60 mm: mindestens 50 kg/m³." },
+        { "id": "e", "text": "100 kg/m³", "correct": false, "error_code": "F12", "explanation": "100 kg/m³ sind bei nur 40 mm Dicke gefordert." }
       ],
-      "model_answer": "Mindestens 40 kg/m³. Für Brandschutzkonstruktionen gelten Systemwerte der Mineralwolle: Schmelzpunkt > 1000 °C und Rohdichte ≥ 40 kg/m³ (vgl. Fußnote der Feuerwiderstandstabellen).",
+      "model_answer": "Mindestens 50 kg/m³. Dicke und Rohdichte gehören zusammen: Je dünner die Mineralwolle, desto höher muss die Rohdichte sein (80 mm / 30 kg/m³, 60 mm / 50 kg/m³, 40 mm / 100 kg/m³). Zusätzlich gilt: Schmelzpunkt ≥ 1000 °C. Bei Wänden mit 2 × 12,5 mm GKF je Seite lassen neuere Tabellen auch 40 mm / 40 kg/m³ zu, deshalb immer die Werte des ausgeführten Systems nachschlagen.",
       "typical_errors": ["Rohdichte mit Dämmstoffdicke verwechselt (F2)"]
     },
     {
       "id": "Q-BAS-008-A2",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -638,7 +657,7 @@
       "points": 2,
       "prompt": "Warum ist Mineralwolle der Standard-Dämmstoff für Trennwände mit Schall- und Brandschutzanforderung?",
       "choices": [
-        { "id": "a", "text": "Sie ist nicht brennbar (Baustoffklasse A1) und wirkt schallabsorbierend und wärmedämmend.", "correct": true },
+        { "id": "a", "text": "Sie ist nicht brennbar und wirkt schallabsorbierend.", "correct": true, "explanation": "Baustoffklasse A1 bzw. A2, zusätzlich wärmedämmend." },
         { "id": "b", "text": "Sie ist dampfdicht und ersetzt die Dampfsperre.", "correct": false, "error_code": "F3" },
         { "id": "c", "text": "Sie hat eine besonders hohe Druckfestigkeit.", "correct": false, "error_code": "F2" },
         { "id": "d", "text": "Sie ist brennbar, wird aber durch die Beplankung geschützt.", "correct": false, "error_code": "F1" },
@@ -648,6 +667,7 @@
     },
     {
       "id": "Q-BAS-008-A3",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -668,7 +688,7 @@
           "points": 1.5,
           "required": true,
           "keywords": ["klemm", "lückenlos", "hohlraum", "passgenau"],
-          "synonyms": ["sitzt fest", "sackt nicht ab"],
+          "synonyms": ["eingeklemmt", "sitzt fest", "hält von selbst", "sackt nicht", "absacken", "rutscht nicht", "verrutsch", "fällt nicht heraus", "keine Lücken", "stramm"],
           "misconception_codes": []
         },
         {
@@ -708,6 +728,7 @@
     },
     {
       "id": "Q-BAS-009-A2",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -719,19 +740,20 @@
       "exam_relevance": 4,
       "time_seconds": 90,
       "points": 2,
-      "prompt": "Ein Kollege will ein UW-Profil mit normalen Spreizdübeln an einer Lochsteinwand befestigen. Warum ist das falsch?",
+      "prompt": "Ein Kollege will das CW-Anschlussprofil mit Metall-Spreizankern für Beton an einer Lochsteinwand befestigen. Warum ist das falsch?",
       "choices": [
-        { "id": "a", "text": "Die Stege des Lochsteins haben geringe Festigkeit; der Spreizdruck zerstört das Material und der Dübel findet keinen sicheren Halt.", "correct": true },
-        { "id": "b", "text": "Spreizdübel sind nur für Holzuntergründe zugelassen.", "correct": false, "error_code": "F2" },
-        { "id": "c", "text": "Lochsteine sind zu hart für Spreizdübel.", "correct": false, "error_code": "F1" },
+        { "id": "a", "text": "Der Spreizdruck zerstört die dünnen Stege, der Anker hält nicht.", "correct": true },
+        { "id": "b", "text": "Spreizanker sind nur für Untergründe aus Holz zugelassen.", "correct": false, "error_code": "F2" },
+        { "id": "c", "text": "Lochsteine sind zu hart, der Anker kann sich nicht spreizen.", "correct": false, "error_code": "F1" },
         { "id": "d", "text": "Es ist nur unwirtschaftlich, technisch aber in Ordnung.", "correct": false, "error_code": "F12" },
-        { "id": "e", "text": "Spreizdübel dürfen generell nicht für Profile verwendet werden.", "correct": false, "error_code": "F6" }
+        { "id": "e", "text": "Metallprofile dürfen generell nur geklebt werden.", "correct": false, "error_code": "F6" }
       ],
-      "model_answer": "In Lochsteinen trifft der Dübel auf Hohlkammern und dünne Stege mit geringer Festigkeit. Der Spreizdruck zerstört die Stege, die Verankerung hält nicht. Richtig sind Injektionsanker mit Siebhülse oder spezielle Lochsteindübel.",
+      "model_answer": "In Lochsteinen trifft der Anker auf Hohlkammern und dünne Stege mit geringer Festigkeit. Der Spreizdruck zerstört die Stege, die Verankerung hält nicht. Richtig sind für Lochstein geeignete Spezialdübel oder, bei höheren Lasten, Injektionsanker mit Siebhülse.",
       "typical_errors": ["Untergrund bei der Dübelwahl gar nicht berücksichtigt (F5)"]
     },
     {
       "id": "Q-BAS-009-A3",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -752,7 +774,7 @@
           "points": 1,
           "required": true,
           "keywords": ["untergrund", "baustoff", "wandmaterial"],
-          "synonyms": ["worin gedübelt wird"],
+          "synonyms": ["Art der Wand", "Mauerwerk", "Material der Wand", "worin gedübelt wird"],
           "misconception_codes": []
         },
         {
@@ -769,8 +791,8 @@
           "text": "Zulassung / bauliche Anforderungen (Feuchte, Risse) genannt",
           "points": 1,
           "required": false,
-          "keywords": ["zulassung", "feucht", "riss", "eta"],
-          "synonyms": ["bauaufsichtliche Zulassung", "Herstellerangaben"],
+          "keywords": ["zulassung", "feucht", "risse"],
+          "synonyms": ["zugelassen", "Brandschutz", "Randabstand", "Achsabstand", "Herstellerangaben", "Umgebungsbedingungen", "Korrosion", "Innen- oder Außenbereich"],
           "misconception_codes": []
         }
       ]
@@ -800,6 +822,7 @@
     },
     {
       "id": "Q-BAS-010-A2",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -820,7 +843,7 @@
           "points": 1.5,
           "required": true,
           "keywords": ["schockartig", "temperaturanstieg", "luftfeuchte"],
-          "synonyms": ["zu schnelles Aufheizen", "schnelle Austrocknung"],
+          "synonyms": ["zu schnell", "schnelles Aufheizen", "schnelle Austrocknung", "plötzlich", "schlagartig", "langsam", "Temperaturschwankung", "Temperaturunterschied"],
           "misconception_codes": []
         },
         {
@@ -829,13 +852,14 @@
           "points": 1.5,
           "required": true,
           "keywords": ["riss", "spannung", "längenänderung"],
-          "synonyms": ["Fugen reißen auf"],
+          "synonyms": ["reißen", "reißt", "ausdehn", "dehnt sich", "schwinden"],
           "misconception_codes": ["F3"]
         }
       ]
     },
     {
       "id": "Q-BAS-011-A1",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -849,7 +873,7 @@
       "points": 2,
       "prompt": "Welche Aufgabe hat der Bewehrungsstreifen, der beim Verspachteln in die Plattenfuge eingelegt wird?",
       "choices": [
-        { "id": "a", "text": "Er armiert die Fuge, überbrückt Bewegungen und beugt Rissen in der Spachtelfuge vor.", "correct": true },
+        { "id": "a", "text": "Er armiert die Fuge und beugt Rissen vor.", "correct": true },
         { "id": "b", "text": "Er verklebt die Platten dauerhaft miteinander.", "correct": false, "error_code": "F3" },
         { "id": "c", "text": "Er stellt den Brandschutz der Fuge her.", "correct": false, "error_code": "F2" },
         { "id": "d", "text": "Er ersetzt den Fugenspachtel.", "correct": false, "error_code": "F1" },
@@ -860,6 +884,7 @@
     },
     {
       "id": "Q-BAS-011-A2",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -877,12 +902,13 @@
         { "id": "b", "text": "ca. alle 10–12 m", "correct": false, "error_code": "F2", "explanation": "Dieser reduzierte Abstand wird für Bauwerke mit größeren Verformungen (z. B. Stahlleichtbau) empfohlen." },
         { "id": "c", "text": "ca. alle 15 m", "correct": true },
         { "id": "d", "text": "ca. alle 25 m", "correct": false, "error_code": "F12" },
-        { "id": "e", "text": "Dehnungsfugen sind bei Gipsplatten nicht nötig.", "correct": false, "error_code": "F5" }
+        { "id": "e", "text": "nicht nötig", "correct": false, "error_code": "F5", "explanation": "Lange Wände brauchen Bewegungsfugen, sonst entstehen Risse." }
       ],
       "model_answer": "Bei Gipsplatten im Massivbau sind Dehnungs-/Bewegungsfugen i. d. R. im Abstand von ca. 15 m zu planen; bei Bauwerken mit größeren Verformungen (Stahlleichtbau) reduziert auf 10–12 m, bei Gipsfaserplatten noch geringer (Herstellerangaben)."
     },
     {
       "id": "Q-BAS-012-A1",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -894,7 +920,7 @@
       "exam_relevance": 5,
       "time_seconds": 180,
       "points": 4,
-      "prompt": "Erklären Sie die Funktion der Anschlussdichtung (Dichtungsband) am Anschlussprofil einer leichten Trennwand.",
+      "prompt": "Erklären Sie zwei Aufgaben der Anschlussdichtung (Dichtungsband) bei einer leichten Trennwand und geben Sie an, wo genau sie eingebaut wird.",
       "model_answer": "Die Anschlussdichtung (Dichtungsband aus Schaumstoff, Filz oder Mineralwolle bzw. spritzbarer Dichtstoff) wird zwischen Anschlussprofil (UW/CW) und angrenzendem Bauteil eingebaut. Sie verhindert den Schall- und Rauchdurchgang durch die Anschlussfuge, entkoppelt die Wand vom Bauteil (keine Schallbrücken) und sorgt für einen dichten, luftdichten Anschluss.",
       "criteria": [
         {
@@ -902,8 +928,8 @@
           "text": "Schallschutz: verhindert Schalldurchgang / Schallbrücken, entkoppelt",
           "points": 1.5,
           "required": true,
-          "keywords": ["schall", "schallbrück", "entkoppel"],
-          "synonyms": ["Schallübertragung vermeiden"],
+          "keywords": ["schall", "entkoppel"],
+          "synonyms": ["Entkopplung", "Lärm"],
           "misconception_codes": ["F3"]
         },
         {
@@ -911,8 +937,8 @@
           "text": "Rauch-/Luftdichtheit des Anschlusses genannt",
           "points": 1.5,
           "required": true,
-          "keywords": ["rauch", "luftdicht", "dicht"],
-          "synonyms": ["kein Rauchdurchgang"],
+          "keywords": ["rauch", "luftdicht", "zugluft"],
+          "synonyms": ["keine Luft durch", "luftundurchlässig", "Brandgase", "dichtet ab", "abdichten", "abgedichtet", "Unebenheiten"],
           "misconception_codes": []
         },
         {
@@ -920,8 +946,8 @@
           "text": "Einbauort: zwischen Anschlussprofil und angrenzendem Bauteil",
           "points": 1,
           "required": false,
-          "keywords": ["anschlussprofil", "angrenzend", "bauteil"],
-          "synonyms": ["unter dem UW-Profil"],
+          "keywords": ["zwischen", "angrenzend", "uw-profil"],
+          "synonyms": ["unter dem Profil", "auf das Profil", "auf die Profile", "Rückseite der Profile", "Anschlussprofil", "flankierend"],
           "misconception_codes": []
         }
       ],
@@ -929,6 +955,7 @@
     },
     {
       "id": "Q-BAS-012-A2",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -942,8 +969,8 @@
       "points": 1,
       "prompt": "Wann und wo wird das Anschlussdichtband angebracht?",
       "choices": [
-        { "id": "a", "text": "Vor der Montage auf die Anschlussprofile (UW/CW) zu allen angrenzenden Bauteilen.", "correct": true },
-        { "id": "b", "text": "Nachträglich von außen in die fertige Anschlussfuge gedrückt.", "correct": false, "error_code": "F2", "explanation": "Nachträglich wird allenfalls Dichtstoff gespritzt; das Band gehört unter das Profil." },
+        { "id": "a", "text": "Vor der Montage auf die Rückseite der Anschlussprofile.", "correct": true, "explanation": "UW an Boden und Decke, CW am Wandanschluss: Das Band liegt zwischen Profil und angrenzendem Bauteil." },
+        { "id": "b", "text": "Nachträglich von außen in die fertige Anschlussfuge.", "correct": false, "error_code": "F2", "explanation": "Nachträglich wird allenfalls Dichtstoff gespritzt; das Band gehört unter das Profil." },
         { "id": "c", "text": "Auf die fertige Beplankung im Anschlussbereich.", "correct": false, "error_code": "F3" },
         { "id": "d", "text": "Nur bei Wänden in Feuchträumen.", "correct": false, "error_code": "F6" },
         { "id": "e", "text": "Zwischen erster und zweiter Beplankungslage.", "correct": false, "error_code": "F2" }
@@ -975,6 +1002,7 @@
     },
     {
       "id": "Q-BAS-013-A2",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -986,7 +1014,7 @@
       "exam_relevance": 4,
       "time_seconds": 240,
       "points": 4,
-      "prompt": "Beim Verlegen eines Fertigteilestrichs wurde der Randdämmstreifen vergessen. Beschreiben Sie die Folgen.",
+      "prompt": "Beim Verlegen eines Fertigteilestrichs wurde der Randdämmstreifen vergessen. Beschreiben Sie zwei Folgen.",
       "model_answer": "Der Estrich hat direkten Kontakt zu Wänden und flankierenden Bauteilen. Folgen: 1. Es entstehen Schallbrücken – der Trittschall wird in die Wände übertragen, der Trittschallschutz ist unwirksam. 2. Der Estrich kann Bewegungen (Ausdehnung) nicht aufnehmen – es entstehen Zwängungen und Risse.",
       "criteria": [
         {
@@ -995,7 +1023,7 @@
           "points": 2,
           "required": true,
           "keywords": ["schallbrücke", "trittschall", "körperschall"],
-          "synonyms": ["Schall wird in die Wand übertragen"],
+          "synonyms": ["Schall wird", "Schallübertragung", "Schallschutz", "Schall geht", "überträgt Schall"],
           "misconception_codes": ["F3"]
         },
         {
@@ -1003,8 +1031,8 @@
           "text": "Bewegungen nicht aufnehmbar, Zwängungen/Risse",
           "points": 2,
           "required": false,
-          "keywords": ["bewegung", "riss", "zwängung", "ausdehnung"],
-          "synonyms": ["Estrich kann nicht arbeiten"],
+          "keywords": ["bewegung", "risse", "zwängung", "ausdehn"],
+          "synonyms": ["reißt", "reißen", "nicht arbeiten", "Spannungen", "dehnen"],
           "misconception_codes": []
         }
       ],
@@ -1012,6 +1040,7 @@
     },
     {
       "id": "Q-BAS-014-A1",
+      "version": 2,
       "source_ref": "pruefung-44",
       "source_level": 1,
       "exam_part": "tk",
@@ -1028,13 +1057,14 @@
         "value": 21,
         "unit": "Stück",
         "tolerance": 0,
-        "solution_path": "Einheiten angleichen: 7,5 kN = 7 500 N. Anzahl = 7 500 N ÷ 357 N/Platte = 21,0 → 21 Platten. Es wird immer abgerundet, da die Tragkraft nicht überschritten werden darf."
+        "solution_path": "Einheiten angleichen: 7,5 kN = 7 500 N. Anzahl = 7 500 N ÷ 357 N/Platte = 21,01 → 21 Platten. Es wird immer abgerundet, da die Tragkraft nicht überschritten werden darf."
       },
-      "model_answer": "7,5 kN = 7 500 N; 7 500 N ÷ 357 N = 21,0 → Der Kran kann 21 Platten heben (abrunden, nie aufrunden).",
+      "model_answer": "7,5 kN = 7 500 N; 7 500 N ÷ 357 N = 21,01. Der Kran kann 21 Platten heben (abrunden, nie aufrunden).",
       "typical_errors": ["kN nicht in N umgerechnet (F14)", "Aufgerundet statt abgerundet (F8)"]
     },
     {
       "id": "Q-BAS-014-A2",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -1048,16 +1078,17 @@
       "points": 2,
       "prompt": "Wie werden Platten (Gips- und Mineralplatten) auf der Baustelle richtig gelagert?",
       "choices": [
-        { "id": "a", "text": "Flach liegend auf glattem, trockenem und sauberem Untergrund; Verpackung erst kurz vor der Verarbeitung entfernen.", "correct": true },
-        { "id": "b", "text": "Hochkant an die Wand gelehnt, um Platz zu sparen.", "correct": false, "error_code": "F16", "explanation": "Kippgefahr und Verformung der Platten." },
-        { "id": "c", "text": "Im Freien, eine lose Folie reicht als Schutz immer aus.", "correct": false, "error_code": "F6" },
-        { "id": "d", "text": "Direkt auf dem Rohboden ohne Unterlage, Hauptsache eben.", "correct": false, "error_code": "F5" },
-        { "id": "e", "text": "Beliebig, da die Platten unempfindlich sind.", "correct": false, "error_code": "F12" }
+        { "id": "a", "text": "Flach liegend auf ebener, trockener Unterlage, vor Feuchte geschützt.", "correct": true },
+        { "id": "b", "text": "Hochkant an die Wand gelehnt, um auf der Baustelle Platz zu sparen.", "correct": false, "error_code": "F16", "explanation": "Kippgefahr und Verformung der Platten." },
+        { "id": "c", "text": "Im Freien, eine lose aufgelegte Folie reicht als Schutz aus.", "correct": false, "error_code": "F6" },
+        { "id": "d", "text": "Direkt auf dem feuchten Rohboden, wenn dieser eben ist.", "correct": false, "error_code": "F5" },
+        { "id": "e", "text": "Beliebig, da die Platten gegen Feuchte unempfindlich sind.", "correct": false, "error_code": "F12" }
       ],
       "model_answer": "Platten flach liegend auf glattem, trockenem, sauberem Untergrund lagern (vor Feuchte schützen); Mineralplatten mind. 24 Stunden an die Baustellenbedingungen anpassen und die Verpackung erst kurz vor dem Verlegen entfernen."
     },
     {
       "id": "Q-BAS-014-A3",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -1069,7 +1100,7 @@
       "exam_relevance": 3,
       "time_seconds": 300,
       "points": 4,
-      "prompt": "In einem Altbau sollen Gipsplatten auf einer Holzbalkendecke zwischengelagert werden. Beurteilen Sie, was dabei zu beachten ist.",
+      "prompt": "In einem Altbau sollen Gipsplatten auf einer Holzbalkendecke zwischengelagert werden. Nennen Sie das Risiko und beschreiben Sie, wie Sie die Platten lagern.",
       "model_answer": "Die Tragfähigkeit einer alten Holzbalkendecke ist begrenzt, ein Plattenstapel ist aber sehr schwer (eine Platte wiegt z. B. rund 357 N, ein großer Stapel mehrere kN). Deshalb: Last begrenzen und verteilen – nur kleine Stapel bilden, Stapel über bzw. nahe den Balken/Auflagern anordnen, nicht mittig im Feld konzentrieren; im Zweifel Tragfähigkeit klären (Bauleitung/Statiker).",
       "criteria": [
         {
@@ -1077,8 +1108,8 @@
           "text": "Begrenzte Tragfähigkeit der Holzbalkendecke / hohes Stapelgewicht erkannt",
           "points": 2,
           "required": true,
-          "keywords": ["tragfähig", "last", "gewicht"],
-          "synonyms": ["Decke kann überlastet werden"],
+          "keywords": ["tragfähig", "tragkraft", "überlast"],
+          "synonyms": ["Gewicht", "schwer", "zu hohe Last", "Last ist begrenzt", "Belastung", "Decke kann einstürzen", "Durchbiegung", "durchbiegen"],
           "misconception_codes": ["F16"]
         },
         {
@@ -1086,8 +1117,8 @@
           "text": "Maßnahme: Last verteilen, kleine Stapel, über den Balken lagern, ggf. Statik klären",
           "points": 2,
           "required": true,
-          "keywords": ["verteil", "stapel", "balken", "auflager"],
-          "synonyms": ["nicht mittig im Feld", "Statiker fragen"],
+          "keywords": ["verteil", "kleine stapel", "kleinere stapel", "statik"],
+          "synonyms": ["über den Balken", "quer zu den Balken", "auf den Balken", "Auflager", "nahe der Wand", "an der Wand", "nicht mittig", "nicht in der Mitte", "wenige Platten", "Bauleitung", "niedrige Stapel", "nicht alle auf einen"],
           "misconception_codes": []
         }
       ],
@@ -1095,6 +1126,7 @@
     },
     {
       "id": "Q-BAS-015-A1",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -1106,7 +1138,7 @@
       "exam_relevance": 4,
       "time_seconds": 60,
       "points": 2,
-      "prompt": "Bis zu welcher Konsollast je Meter Wandlänge dürfen leichte Lasten an beliebiger Stelle direkt in die Beplankung einer Trennwand eingeleitet werden?",
+      "prompt": "Eine Trennwand ist je Seite mit 1 × 12,5 mm Gipsplatten beplankt. Bis zu welcher Konsollast je Meter Wandlänge dürfen leichte Lasten an beliebiger Stelle direkt in die Beplankung eingeleitet werden?",
       "choices": [
         { "id": "a", "text": "0,15 kN/m", "correct": false, "error_code": "F12" },
         { "id": "b", "text": "0,4 kN/m", "correct": true },
@@ -1118,6 +1150,7 @@
     },
     {
       "id": "Q-BAS-015-A2",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -1131,11 +1164,11 @@
       "points": 2,
       "prompt": "Ein Wandhänge-WC soll an einer Montagewand befestigt werden. Wie werden die Lasten fachgerecht abgetragen?",
       "choices": [
-        { "id": "a", "text": "Über Tragständer (z. B. Sanitär-Element), die die Last über die Ständer in den Boden ableiten.", "correct": true },
+        { "id": "a", "text": "Über Tragständer (Sanitär-Element) in den Boden.", "correct": true },
         { "id": "b", "text": "Mit Hohlraumdübeln direkt in der doppelten Beplankung.", "correct": false, "error_code": "F16", "explanation": "Schwere Konsollasten dürfen nicht allein über die Beplankung abgetragen werden." },
         { "id": "c", "text": "Durch dickere Gipsplatten ohne weitere Maßnahmen.", "correct": false, "error_code": "F3" },
         { "id": "d", "text": "Durch dichteres Ausstopfen des Hohlraums mit Mineralwolle.", "correct": false, "error_code": "F12" },
-        { "id": "e", "text": "Durch Verkleben des WCs mit Montageschaum.", "correct": false, "error_code": "F1" }
+        { "id": "e", "text": "Durch Verkleben der Keramik mit Montageschaum.", "correct": false, "error_code": "F1" }
       ],
       "model_answer": "Schwere Konsollasten bis 1,5 kN/m wie Waschtische und Wandhänge-WCs werden über Tragständer abgetragen: Die Last geht über die Ständer in den Boden. Raumhohe Tragsysteme (z. B. für Schultafeln) werden in Decke und Boden verankert."
     },
@@ -1164,6 +1197,7 @@
     },
     {
       "id": "Q-BAS-016-A2",
+      "version": 2,
       "source_ref": "wissensbuendelung",
       "source_level": 4,
       "exam_part": "tk",
@@ -1177,8 +1211,8 @@
       "points": 1,
       "prompt": "Welcher Regelachsabstand gilt für CW-Ständer einer Montagewand?",
       "choices": [
-        { "id": "a", "text": "40 cm", "correct": false, "error_code": "F12" },
-        { "id": "b", "text": "50 cm", "correct": false, "error_code": "F12" },
+        { "id": "a", "text": "31,25 cm", "correct": false, "error_code": "F12", "explanation": "Halber Regelabstand, nur bei erhöhten Anforderungen." },
+        { "id": "b", "text": "41,7 cm", "correct": false, "error_code": "F12", "explanation": "Ein Drittel der Plattenbreite, nur bei erhöhten Anforderungen." },
         { "id": "c", "text": "62,5 cm", "correct": true, "explanation": "Passt zum Plattenraster (1,25 m Plattenbreite), Stöße liegen auf den Ständern." },
         { "id": "d", "text": "80 cm", "correct": false, "error_code": "F2", "explanation": "80 cm ist z. B. der Achsabstand einer Holzbalkenlage, nicht der CW-Ständer." },
         { "id": "e", "text": "100 cm", "correct": false, "error_code": "F12" }

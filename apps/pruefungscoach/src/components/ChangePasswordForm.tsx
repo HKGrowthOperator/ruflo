@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { api } from '@/lib/client-api';
 
 export function ChangePasswordForm() {
   const [current, setCurrent] = useState('');
@@ -13,20 +14,17 @@ export function ChangePasswordForm() {
     e.preventDefault();
     setBusy(true);
     setMsg(null);
-    const res = await fetch('/api/account/password', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ currentPassword: current, newPassword: next }),
-    });
-    setBusy(false);
-    if (res.ok) {
+    try {
+      await api('/api/account/password', { method: 'POST', body: { currentPassword: current, newPassword: next } });
       setOk(true);
-      setMsg('Passwort geändert.');
+      setMsg('Passwort geändert. Auf anderen Geräten wurdest du abgemeldet.');
       setCurrent('');
       setNext('');
-    } else {
+    } catch (err) {
       setOk(false);
-      setMsg((await res.json() as { error?: string }).error ?? 'Fehler');
+      setMsg((err as Error).message);
+    } finally {
+      setBusy(false);
     }
   }
 

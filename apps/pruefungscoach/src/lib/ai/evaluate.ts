@@ -15,6 +15,18 @@ const zAiVerdict = z.object({
   short_feedback: z.string().default(''),
 });
 
+/** Gleiches Format als JSON-Schema, damit das Modell nichts anderes antworten kann. */
+const VERDICT_SCHEMA = {
+  type: 'object',
+  properties: {
+    met_criteria: { type: 'array', items: { type: 'string' } },
+    misconceptions: { type: 'array', items: { type: 'string', enum: [...ERROR_CODES] } },
+    short_feedback: { type: 'string' },
+  },
+  required: ['met_criteria', 'misconceptions', 'short_feedback'],
+  additionalProperties: false,
+} as const;
+
 export interface FreeTextEvaluation {
   outcome: GradeOutcome;
   evalSource: 'ai' | 'deterministic';
@@ -38,7 +50,7 @@ export async function evaluateFreeText(
       console.error('[ai-eval] Fallback auf deterministischen Matcher:', (err as Error).message);
     }
   }
-  const outcome = gradeFreeTextDeterministic({ points: question.points }, criteria, answer);
+  const outcome = gradeFreeTextDeterministic({ points: question.points, prompt: question.prompt }, criteria, answer);
   return { outcome, evalSource: 'deterministic', aiFeedback: null };
 }
 
@@ -80,14 +92,17 @@ ANTWORT DES AZUBIS:
     },
     body: JSON.stringify({
       model,
-      max_tokens: 600,
+      // Reicht für das kurze JSON samt Denkschritten, die auf das Limit angerechnet werden
+      max_tokens: 4000,
+      output_config: { effort: 'low', format: { type: 'json_schema', schema: VERDICT_SCHEMA } },
       system,
       messages: [{ role: 'user', content: userMsg }],
     }),
-    signal: AbortSignal.timeout(20_000),
+    signal: AbortSignal.timeout(30_000),
   });
   if (!res.ok) throw new Error(`Anthropic API ${res.status}`);
-  const data = (await res.json()) as { content: { type: string; text?: string }[] };
+  const data = (await res.json()) as { stop_reason: string; content: { type: string; text?: string }[] };
+  if (data.stop_reason !== 'end_turn') throw new Error(`Antwort unvollständig (${data.stop_reason})`);
   const text = data.content.find((b) => b.type === 'text')?.text ?? '';
   const jsonMatch = text.match(/\{[\s\S]*\}/);
   if (!jsonMatch) throw new Error('Keine JSON-Antwort vom Bewertungsagenten');

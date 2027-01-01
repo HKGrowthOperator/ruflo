@@ -22,8 +22,6 @@ services:
         sync: false # beim ersten Deploy im Render-Dashboard eintragen
       - key: ADMIN_PASSWORD
         sync: false
-      - key: SESSION_SECRET
-        generateValue: true
       - key: APP_BASE_URL
         sync: false # nach dem ersten Deploy auf die Render-URL setzen
       - key: ANTHROPIC_API_KEY

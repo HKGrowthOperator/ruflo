@@ -6,9 +6,9 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { currentUser } from '@/lib/auth';
 import { getDb } from '@/lib/db';
-import { daysUntil, PLAN_MODE_LABELS } from '@/lib/domain/modes';
+import { daysUntil, PLAN_MODE_LABELS, planModeForDaysLeft } from '@/lib/domain/modes';
 import { READINESS_LABELS } from '@/lib/domain/readiness';
-import { ERROR_CODE_LABELS, MAIN_AREA_LABELS, type ErrorCode, type MainArea, type PlanMode } from '@/lib/domain/types';
+import { ERROR_CODE_LABELS, MAIN_AREA_LABELS, type ErrorCode, type MainArea } from '@/lib/domain/types';
 import { areaStats, errorProfile, readinessFor, riskAndLever } from '@/lib/services/stats';
 import { getOrCreateTodayPlan } from '@/lib/services/plan';
 import { accessFor } from '@/lib/services/entitlements';
@@ -22,7 +22,7 @@ export default async function DashboardPage() {
 
   const db = getDb();
   const profile = db.prepare('SELECT * FROM learner_profiles WHERE user_id = ?').get(user.id) as
-    | { exam_date: string; mode: PlanMode; onboarded_at: string | null; diagnosed_at: string | null }
+    | { exam_date: string; onboarded_at: string | null; diagnosed_at: string | null }
     | undefined;
   if (!profile?.onboarded_at) redirect('/onboarding');
   if (!profile.diagnosed_at) redirect('/diagnose');
@@ -57,12 +57,21 @@ export default async function DashboardPage() {
       {/* Kopf: Countdown + Hauptaktion */}
       <section className="card flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm text-ink-500">Schriftliche Prüfung in</p>
-          <p className="text-4xl font-bold tracking-tight">
-            {daysLeft} {daysLeft === 1 ? 'Tag' : 'Tagen'}
-          </p>
+          {daysLeft < 0 ? (
+            <>
+              <p className="text-lg font-bold">Dein Prüfungstermin ist vorbei</p>
+              <Link href="/onboarding" className="text-sm font-semibold text-brand-700 hover:underline">Neuen Termin eintragen</Link>
+            </>
+          ) : (
+            <>
+              <p className="text-sm text-ink-500">Schriftliche Prüfung</p>
+              <p className="text-4xl font-bold tracking-tight">
+                {daysLeft === 0 ? 'heute' : `in ${daysLeft} ${daysLeft === 1 ? 'Tag' : 'Tagen'}`}
+              </p>
+            </>
+          )}
           <p className="mt-1 text-sm text-ink-600">
-            Modus: <span className="font-semibold">{PLAN_MODE_LABELS[profile.mode]}</span>
+            Modus: <span className="font-semibold">{PLAN_MODE_LABELS[planModeForDaysLeft(daysLeft)]}</span>
             {plan && <> · heute {plan.minutesTarget} min · {plan.doneCount}/{plan.items.length} erledigt</>}
           </p>
         </div>

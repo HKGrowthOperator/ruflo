@@ -47,7 +47,14 @@ coach.deine-domain.de {
 }
 ```
 
-## Variante C: Railway / Fly.io
+## Variante C: Coolify
+
+Neue Anwendung aus dem Repository, Build-Art **Dockerfile**, Basisordner = Ordner
+dieser App, Port **3100**. Einen dauerhaften Speicher auf `/data` einbinden, sonst
+gehen Lernstände beim nächsten Deploy verloren. Variablen wie unten; HTTPS
+übernimmt Coolify.
+
+## Variante D: Railway / Fly.io
 
 Beide funktionieren analog zu Render (Node 22, Volume für `DATABASE_PATH`,
 Start: `npm run migrate && npm run seed && npm run start`). Das `Dockerfile`
@@ -59,8 +66,8 @@ in diesem Ordner wird von beiden automatisch erkannt.
 |---|---|---|
 | `DATABASE_PATH` | ja | Pfad auf dem persistenten Volume |
 | `APP_BASE_URL` | ja | öffentliche URL (für Zahlungs-Redirects & Reset-Links) |
-| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | ja | dein Admin-Konto; verhindert die Demo-Accounts |
-| `SESSION_SECRET` | ja | Zufallswert für Cookie-Sicherheit |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | ja | dein Admin-Konto; ohne Passwort wird in Produktion kein Konto angelegt |
+| `TRUSTED_PROXY_HOPS` | nein | Anzahl eigener Proxys vor der App (Standard 1) |
 | `ANTHROPIC_API_KEY` | nein | KI-Bewertung freier Antworten (empfohlen) |
 | `STRIPE_SECRET_KEY` / `STRIPE_PRICE_ID` | nein | aktivieren die Bezahlung (sonst Free-Live) |
 | `STRIPE_WEBHOOK_SECRET` | bei Stripe | Signaturprüfung des Zahlungs-Webhooks |
@@ -76,7 +83,8 @@ kostenlos. So kannst du sie sofort für Testnutzer online stellen. Zum Verkaufen
    **Einmalpreis** anlegen → du erhältst eine `price_...`-ID → als `STRIPE_PRICE_ID`.
 3. Den geheimen API-Schlüssel (`sk_live_...`) als `STRIPE_SECRET_KEY` setzen.
 4. Einen **Webhook** einrichten: Endpoint `https://DEINE-DOMAIN/api/stripe/webhook`,
-   Event `checkout.session.completed`. Das Webhook-Secret (`whsec_...`) als
+   Events `checkout.session.completed` und `checkout.session.async_payment_succeeded`
+   (das zweite für SEPA und andere Zahlarten, die später bestätigt werden). Das Webhook-Secret (`whsec_...`) als
    `STRIPE_WEBHOOK_SECRET` setzen.
 5. `PRICE_DISPLAY_EUR` auf den angezeigten Preis setzen (z. B. `39`).
 
@@ -105,5 +113,5 @@ oder Bezahlung über die Stores wollt — das wäre ein separates Projekt
 Die App ist bereits mehrbenutzerfähig (Registrierung, getrennte Lernstände).
 Für einen öffentlichen Betrieb mit vielen fremden Nutzern wären die nächsten
 Ausbaustufen: PostgreSQL statt SQLite (Service-Schicht ist vorbereitet),
-E-Mail-Bestätigung/Passwort-Reset, Rate-Limiting und ein Impressum/Datenschutz
-(DSGVO) auf einer Landingpage.
+E-Mail-Bestätigung bei der Registrierung sowie ausgefüllte und geprüfte
+Rechtstexte (Impressum, Datenschutz, AGB, Widerruf).

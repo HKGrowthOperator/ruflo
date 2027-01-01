@@ -26,7 +26,7 @@ export async function GET(): Promise<NextResponse> {
             kind: item.kind,
             competencyTitle: item.competencyTitle,
             progress: { done: plan.doneCount, total: plan.items.length },
-            question: toPublicQuestion(q),
+            question: toPublicQuestion(q, user.id),
           };
         }
       }

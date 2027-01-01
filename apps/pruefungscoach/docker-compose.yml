@@ -11,7 +11,7 @@ services:
       # ADMIN_EMAIL: du@example.de
       # ADMIN_PASSWORD: sicheres-passwort
       # ANTHROPIC_API_KEY: sk-ant-...
-      # SESSION_SECRET: langer-zufallswert
+      # APP_BASE_URL: https://coach.deine-domain.de
     restart: unless-stopped
 
 volumes:

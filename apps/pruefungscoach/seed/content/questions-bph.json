@@ -16,20 +16,20 @@
       "prompt": "Welche Aussage beschreibt den Unterschied zwischen Baustoffklasse und Feuerwiderstandsklasse richtig?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Die Baustoffklasse beschreibt die Brennbarkeit eines Baustoffs, die Feuerwiderstandsklasse das Verhalten eines ganzen Bauteils über eine bestimmte Zeit im Normbrand.", "correct": true, "explanation": "Baustoffklasse = Stoffeigenschaft (z. B. A nicht brennbar), Feuerwiderstandsklasse = Bauteilverhalten mit Zeitangabe (z. B. F30, EI 90)." },
-        { "id": "b", "text": "Beide Begriffe bezeichnen dasselbe, nur nach unterschiedlichen Normen.", "correct": false, "error_code": "F2", "explanation": "Klassische Verwechslung: Stoffeigenschaft und Bauteilverhalten sind verschiedene Ebenen." },
+        { "id": "a", "text": "Die Baustoffklasse gibt die Brennbarkeit eines Baustoffs an, die Feuerwiderstandsklasse die Widerstandsdauer eines Bauteils.", "correct": true, "explanation": "Baustoffklasse = Stoffeigenschaft (z. B. A nicht brennbar), Feuerwiderstandsklasse = Bauteilverhalten mit Zeitangabe (z. B. F30, EI 90)." },
+        { "id": "b", "text": "Beide Begriffe geben die Brennbarkeit eines Baustoffs an, sie stammen nur aus unterschiedlichen Normen.", "correct": false, "error_code": "F2", "explanation": "Klassische Verwechslung: Stoffeigenschaft und Bauteilverhalten sind verschiedene Ebenen." },
         { "id": "c", "text": "Die Feuerwiderstandsklasse beschreibt die Brennbarkeit des Baustoffs, die Baustoffklasse die Widerstandsdauer des Bauteils.", "correct": false, "error_code": "F2", "explanation": "Genau vertauscht." },
-        { "id": "d", "text": "Nicht brennbare Baustoffe ergeben automatisch Bauteile mit hohem Feuerwiderstand.", "correct": false, "error_code": "F6", "explanation": "Glas ist nicht brennbar, versagt aber im Brandfall — die Brennbarkeit allein entscheidet nicht." },
-        { "id": "e", "text": "Die Baustoffklasse gilt nur für tragende Bauteile.", "correct": false, "error_code": "F1", "explanation": "Baustoffklassen gelten für Baustoffe, unabhängig von der Tragfunktion." }
+        { "id": "d", "text": "Die Baustoffklasse gibt den Feuerwiderstand vor: Nicht brennbare Baustoffe ergeben immer Bauteile mit hohem Feuerwiderstand.", "correct": false, "error_code": "F6", "explanation": "Glas ist nicht brennbar, zerspringt aber im Brandfall. Die Brennbarkeit allein entscheidet nicht." },
+        { "id": "e", "text": "Die Baustoffklasse gilt nur für tragende Bauteile, die Feuerwiderstandsklasse nur für nicht tragende Bauteile.", "correct": false, "error_code": "F1", "explanation": "Baustoffklassen gelten für Baustoffe, Feuerwiderstandsklassen für tragende und nicht tragende Bauteile." }
       ],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist a: Die Baustoffklasse kennzeichnet die Brennbarkeit des einzelnen Baustoffs (A nicht brennbar, B brennbar), die Feuerwiderstandsklasse kennzeichnet, wie lange ein ganzes Bauteil im Normbrand (ETK) seine Funktion behält.",
+      "model_answer": "Die Baustoffklasse kennzeichnet die Brennbarkeit des einzelnen Baustoffs (A nicht brennbar, B brennbar), die Feuerwiderstandsklasse kennzeichnet, wie lange ein ganzes Bauteil im Normbrand (ETK) seine Funktion behält.",
       "criteria": [],
       "typical_errors": ["Baustoffklasse und Feuerwiderstandsklasse gleichgesetzt (F2)", "Von Nichtbrennbarkeit auf Feuerwiderstand geschlossen (F6)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-001-A2",
@@ -52,13 +52,14 @@
       "matching_pairs": null,
       "model_answer": "Die Baustoffklasse beschreibt die Brennbarkeit eines Baustoffs (z. B. Baustoffklasse A = nicht brennbar wie Mineralwolle, B = brennbar). Die Feuerwiderstandsklasse beschreibt, wie lange ein ganzes Bauteil unter Normbrandbedingungen seine Funktion (Tragfähigkeit, Raumabschluss, Wärmedämmung) behält, z. B. F30 = feuerhemmend, EI 90. Weil sich Baustoffe im Brandfall gegenseitig beeinflussen, entscheidet das Verhalten des gesamten Bauteils, nicht die Brennbarkeit allein.",
       "criteria": [
-        { "id": "K1", "text": "Baustoffklasse = Brennbarkeit des Baustoffs (mit Beispiel A/B)", "points": 1.5, "required": true, "keywords": ["baustoffklasse", "brennbar", "nicht brennbar"], "synonyms": ["klasse a", "klasse b"], "misconception_codes": ["F2"] },
-        { "id": "K2", "text": "Feuerwiderstandsklasse = Verhalten des ganzen Bauteils über eine Zeitdauer in Minuten (mit Beispiel F30/EI 90)", "points": 1.5, "required": true, "keywords": ["feuerwiderstand", "bauteil", "minuten"], "synonyms": ["f30", "ei 90", "widerstandsdauer"], "misconception_codes": ["F2"] },
-        { "id": "K3", "text": "Abgrenzung: Brennbarkeit allein entscheidet nicht über den Brandschutz-Einsatz", "points": 1, "required": false, "keywords": ["allein", "gesamt", "zusammenwirk"], "synonyms": ["glas zerspringt", "bauteilverhalten entscheidend"], "misconception_codes": ["F6"] }
+        { "id": "K1", "text": "Baustoffklasse = Brennbarkeit des einzelnen Baustoffs", "points": 1, "required": true, "keywords": ["brennbar", "entflammbar"], "synonyms": ["brennt", "brandverhalten des baustoffs"], "misconception_codes": ["F2"] },
+        { "id": "K2", "text": "Passendes Beispiel zur Baustoffklasse (z. B. A nicht brennbar: Mineralwolle, B brennbar: Holz)", "points": 1, "required": false, "keywords": ["a1", "a2", "b1", "b2", "mineralwolle", "holz"], "synonyms": ["a = nicht brennbar", "b = brennbar", "gips", "stahl", "beton", "polystyrol", "styropor"], "misconception_codes": ["F2"] },
+        { "id": "K3", "text": "Feuerwiderstandsklasse = wie lange ein ganzes Bauteil dem Normbrand widersteht", "points": 1, "required": true, "keywords": ["bauteil", "minuten", "wie lange"], "synonyms": ["widerstandsdauer", "zeitdauer", "normbrand"], "misconception_codes": ["F2"] },
+        { "id": "K4", "text": "Passendes Beispiel zur Feuerwiderstandsklasse (z. B. F 30, F 90, EI 90)", "points": 1, "required": false, "keywords": ["f30", "f 30", "f60", "f 60", "f90", "f 90"], "synonyms": ["ei 30", "ei30", "ei 60", "ei60", "ei 90", "ei90", "t30", "t 30", "f120", "f 120"], "misconception_codes": ["F2"] }
       ],
       "typical_errors": ["Begriffe vertauscht (F2)", "Nur ein Begriff erklärt (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-002-A1",
@@ -79,7 +80,7 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": [
-        { "left": "F30", "right": "feuerhemmend" },
+        { "left": "F30", "right": "feuerhemmend (z. B. Wand oder Decke)" },
         { "left": "F60", "right": "hochfeuerhemmend" },
         { "left": "F90", "right": "feuerbeständig" },
         { "left": "F180", "right": "höchstfeuerbeständig" },
@@ -89,7 +90,7 @@
       "criteria": [],
       "typical_errors": ["F90 mit hochfeuerhemmend verwechselt (F2)", "T-Kennbuchstabe unbekannt (F1)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-002-A2",
@@ -107,11 +108,11 @@
       "prompt": "Was bedeutet die Kurzbezeichnung F 30-AB?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Die Kriterien sind 30 Minuten erfüllt; die wesentlichen Teile (tragende und aussteifende Teile) bestehen aus nicht brennbaren Baustoffen.", "correct": true, "explanation": "-AB kennzeichnet: wesentliche Teile nicht brennbar." },
-        { "id": "b", "text": "Das Bauteil besteht vollständig aus brennbaren Baustoffen und hält 30 Minuten stand.", "correct": false, "error_code": "F2", "explanation": "Das wäre F 30-B." },
-        { "id": "c", "text": "Das Bauteil hält 30 Minuten stand und ist anschließend brandgeschädigt auszutauschen (A = Austausch, B = Bauteil).", "correct": false, "error_code": "F1", "explanation": "Die Buchstaben stehen für Baustoffklassen, nicht für Austauschregeln." },
-        { "id": "d", "text": "Es handelt sich um eine Feuerwiderstandsklasse für Türen mit 30 Minuten Widerstandsdauer.", "correct": false, "error_code": "F2", "explanation": "Türen erhalten den Kennbuchstaben T (T30)." },
-        { "id": "e", "text": "Das Bauteil erfüllt die Anforderungen 30 Jahre lang.", "correct": false, "error_code": "F1", "explanation": "Die Zahl gibt Minuten im Normbrand an, keine Jahre." }
+        { "id": "a", "text": "Das Bauteil hält 30 Minuten stand und besteht in den wesentlichen Teilen aus nicht brennbaren Baustoffen.", "correct": true, "explanation": "-AB kennzeichnet: Die wesentlichen Teile (z. B. tragende und aussteifende Teile) sind nicht brennbar, übrige Teile dürfen brennbar sein." },
+        { "id": "b", "text": "Das Bauteil hält 30 Minuten stand und besteht auch in den wesentlichen Teilen aus brennbaren Baustoffen.", "correct": false, "error_code": "F2", "explanation": "Das wäre F 30-B." },
+        { "id": "c", "text": "Das Bauteil hält 30 Minuten stand und muss danach ausgetauscht werden (A = Austausch, B = Bauteil).", "correct": false, "error_code": "F1", "explanation": "Die Buchstaben stehen für Baustoffklassen, nicht für Austauschregeln." },
+        { "id": "d", "text": "Die Tür hält 30 Minuten stand und besteht außen aus nicht brennbaren Baustoffen.", "correct": false, "error_code": "F2", "explanation": "Türen erhalten den Kennbuchstaben T (T30)." },
+        { "id": "e", "text": "Das Bauteil hält dem Feuer 30 Sekunden stand und ist auf der Außenseite nicht brennbar.", "correct": false, "error_code": "F1", "explanation": "Die Zahl gibt Minuten im Normbrand an, und der Zusatz bezieht sich auf die wesentlichen Teile." }
       ],
       "number_answer": null,
       "ordering_solution": null,
@@ -120,7 +121,7 @@
       "criteria": [],
       "typical_errors": ["-B und -AB verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-003-A1",
@@ -141,17 +142,17 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "EI 90: E = Raumabschluss — das Bauteil verhindert 90 Minuten lang den Durchtritt von Feuer und Rauch auf die feuerabgewandte Seite. I = Wärmedämmung (Isolation) — der Temperaturanstieg auf der feuerabgewandten Seite bleibt begrenzt (max. 140 K im Mittel, 180 K an einer Einzelstelle), damit sich dort keine Stoffe entzünden. 90 = Feuerwiderstandsdauer in Minuten unter Normbrandbedingungen (ETK). Brandbeanspruchung von unten: Das Feuer wirkt aus dem darunterliegenden Raum auf die Unterseite der Decke; die Konstruktion muss für diese Beanspruchungsrichtung geprüft und klassifiziert sein. In Verbindung mit der Rohdecke: Die Unterdecke erreicht die Klassifizierung EI 90 nur zusammen mit der Rohdecke als geprüftes Gesamtsystem — sie schützt die Rohdecke mit, erfüllt die Anforderung aber nicht selbstständig.",
+      "model_answer": "EI 90: E = Raumabschluss — das Bauteil verhindert 90 Minuten lang den Durchtritt von Flammen und heißen Gasen auf die feuerabgewandte Seite. I = Wärmedämmung (Isolation) — der Temperaturanstieg auf der feuerabgewandten Seite bleibt begrenzt (max. 140 K im Mittel, 180 K an einer Einzelstelle), damit sich dort keine Stoffe entzünden. 90 = Feuerwiderstandsdauer in Minuten unter Normbrandbedingungen (ETK). Brandbeanspruchung von unten: Das Feuer wirkt aus dem darunterliegenden Raum (dem Raum darunter) auf die Unterseite der Decke; die Konstruktion muss für diese Beanspruchungsrichtung geprüft und klassifiziert sein. In Verbindung mit der Rohdecke: Die Unterdecke erreicht die Klassifizierung EI 90 nur zusammen mit der Rohdecke als geprüftes Gesamtsystem — sie schützt die Rohdecke mit, erfüllt die Anforderung aber nicht selbstständig.",
       "criteria": [
-        { "id": "K1", "text": "E = Raumabschluss (kein Feuer-/Rauchdurchtritt)", "points": 2, "required": true, "keywords": ["raumabschluss", "feuerdurchgang", "rauch"], "synonyms": ["kein durchtritt von flammen"], "misconception_codes": ["F2"] },
-        { "id": "K2", "text": "I = Wärmedämmung / Begrenzung des Temperaturanstiegs auf der feuerabgewandten Seite", "points": 2, "required": true, "keywords": ["wärmedämmung", "isolation", "temperaturanstieg"], "synonyms": ["140 k", "180 k", "feuerabgewandte seite bleibt kühl"], "misconception_codes": ["F2"] },
-        { "id": "K3", "text": "90 = Feuerwiderstandsdauer in Minuten", "points": 2, "required": true, "keywords": ["90", "minuten", "dauer"], "synonyms": ["widerstandsdauer"], "misconception_codes": [] },
-        { "id": "K4", "text": "Brandbeanspruchung von unten erläutert (Feuer wirkt aus dem Raum darunter auf die Deckenunterseite)", "points": 2, "required": false, "keywords": ["unten", "unterseite", "raum darunter"], "synonyms": ["beanspruchungsrichtung"], "misconception_codes": [] },
-        { "id": "K5", "text": "In Verbindung mit der Rohdecke = Klassifizierung nur als Gesamtsystem mit der Rohdecke, nicht selbstständig", "points": 2, "required": false, "keywords": ["rohdecke", "gesamtsystem", "zusammen"], "synonyms": ["nicht selbstständig", "unterdecke schützt rohdecke mit"], "misconception_codes": ["F3"] }
+        { "id": "K1", "text": "E = Raumabschluss (kein Durchtritt von Flammen und heißen Gasen)", "points": 1.5, "required": true, "keywords": ["raumabschluss", "feuerdurchgang", "heiße gase"], "synonyms": ["raumabschließend", "flammen", "durchtritt", "durchbrand", "rauch", "feuer nicht durch"], "misconception_codes": ["F2"] },
+        { "id": "K2", "text": "I = Wärmedämmung / Begrenzung des Temperaturanstiegs auf der feuerabgewandten Seite", "points": 1.5, "required": true, "keywords": ["wärmedämmung", "isolation", "temperaturanstieg"], "synonyms": ["isolierung", "140 k", "180 k", "feuerabgewandte", "hitzedurchgang", "wärmedurchgang"], "misconception_codes": ["F2"] },
+        { "id": "K3", "text": "90 = Feuerwiderstandsdauer in Minuten", "points": 1, "required": true, "keywords": ["minuten", "90 min", "widerstandsdauer"], "synonyms": ["anderthalb stunden", "1,5 stunden", "eineinhalb stunden"], "misconception_codes": [] },
+        { "id": "K4", "text": "Brandbeanspruchung von unten erläutert (Feuer wirkt aus dem Raum darunter auf die Deckenunterseite)", "points": 3, "required": false, "keywords": ["unterseite", "raum darunter", "darunterliegend"], "synonyms": ["darunter liegend", "von unten nach oben", "unterhalb der", "unteren raum", "raum unter der", "beanspruchungsrichtung"], "misconception_codes": [] },
+        { "id": "K5", "text": "In Verbindung mit der Rohdecke = Klassifizierung nur als Gesamtsystem mit der Rohdecke, nicht selbstständig", "points": 3, "required": false, "keywords": ["gesamtsystem", "zusammen", "gemeinsam"], "synonyms": ["nicht selbstständig", "nicht allein", "nur mit der rohdecke", "gesamte decke", "gesamtkonstruktion", "mitwirk"], "misconception_codes": ["F3"] }
       ],
       "typical_errors": ["E und I vertauscht (F2)", "Minutenangabe vergessen (F10)", "'in Verbindung mit der Rohdecke' mit selbstständiger Decke verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-003-A2",
@@ -178,11 +179,11 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist e: Selbstständige Brandschutzdecken erfüllen die Brandschutzanforderungen allein, ohne Mitwirkung der Rohdecke — im Gegensatz zu Decken, die nur 'in Verbindung mit der Rohdecke' klassifiziert sind.",
+      "model_answer": "Selbstständige Brandschutzdecken erfüllen die Brandschutzanforderungen allein, ohne Mitwirkung der Rohdecke — im Gegensatz zu Decken, die nur 'in Verbindung mit der Rohdecke' klassifiziert sind.",
       "criteria": [],
       "typical_errors": ["Mit 'in Verbindung mit der Rohdecke' verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-003-A3",
@@ -201,10 +202,10 @@
       "context": null,
       "choices": [
         { "id": "a", "text": "Wärmedämmung (Isolation)", "correct": true, "explanation": "I begrenzt den Temperaturanstieg auf der feuerabgewandten Seite." },
-        { "id": "b", "text": "Raumabschluss", "correct": false, "error_code": "F2", "explanation": "Der Raumabschluss ist das E." },
-        { "id": "c", "text": "Installation", "correct": false, "error_code": "F1", "explanation": "Hat nichts mit Installationen zu tun." },
-        { "id": "d", "text": "Imprägnierung", "correct": false, "error_code": "F1", "explanation": "Imprägnierung betrifft Feuchtraumplatten." },
-        { "id": "e", "text": "Innenausbau", "correct": false, "error_code": "F12", "explanation": "Kein Klassifizierungskriterium." }
+        { "id": "b", "text": "Raumabschluss (Dichtheit)", "correct": false, "error_code": "F2", "explanation": "Der Raumabschluss ist das E." },
+        { "id": "c", "text": "Installation (Leitungen)", "correct": false, "error_code": "F1", "explanation": "Hat nichts mit Installationen zu tun." },
+        { "id": "d", "text": "Imprägnierung (Feuchte)", "correct": false, "error_code": "F1", "explanation": "Imprägnierung betrifft Feuchtraumplatten." },
+        { "id": "e", "text": "Innenausbau (Raumseite)", "correct": false, "error_code": "F12", "explanation": "Kein Klassifizierungskriterium." }
       ],
       "number_answer": null,
       "ordering_solution": null,
@@ -213,7 +214,7 @@
       "criteria": [],
       "typical_errors": ["E und I vertauscht (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-004-A1",
@@ -236,13 +237,13 @@
       "matching_pairs": null,
       "model_answer": "Der Feuerwiderstand wird für das gesamte Bauteil unter Normbrandbedingungen geprüft. Das Prüfzeugnis bzw. die Zulassung gilt nur für die geprüfte Kombination aller Komponenten (Profile, Platten, Dämmstoff, Schrauben, Spachtel). Baustoffe beeinflussen sich im Brandfall gegenseitig — wird eine Komponente ausgetauscht, ist das Brandverhalten des Bauteils nicht mehr nachgewiesen: Der Feuerwiderstand kann versagen (Sicherheitsrisiko) und der Nachweis gegenüber Bauaufsicht/Auftraggeber entfällt (Haftung).",
       "criteria": [
-        { "id": "K1", "text": "Zulassung/Prüfzeugnis gilt nur für das geprüfte Gesamtsystem", "points": 2, "required": true, "keywords": ["zulassung", "prüfzeugnis", "system"], "synonyms": ["geprüfte kombination", "herstellerangaben"], "misconception_codes": [] },
-        { "id": "K2", "text": "Ursache: Baustoffe beeinflussen sich im Brandfall gegenseitig, Feuerwiderstand gilt für das Bauteil als Ganzes", "points": 2, "required": true, "keywords": ["gegenseitig", "bauteil", "zusammenwirk"], "synonyms": ["brandverhalten des ganzen bauteils"], "misconception_codes": ["F3"] },
-        { "id": "K3", "text": "Wirkung: Nachweis/Schutzwirkung entfällt, Sicherheits- und Haftungsrisiko", "points": 1, "required": false, "keywords": ["nachweis", "haftung", "versagen"], "synonyms": ["schutzziel nicht mehr sichergestellt"], "misconception_codes": ["F16"] }
+        { "id": "K1", "text": "Zulassung/Prüfzeugnis gilt nur für das geprüfte Gesamtsystem", "points": 2, "required": true, "keywords": ["zulassung", "prüfzeugnis", "gesamtsystem"], "synonyms": ["zugelassen", "geprüfte system", "geprüften system", "geprüfte kombination", "herstellerangaben", "verwendbarkeitsnachweis"], "misconception_codes": [] },
+        { "id": "K2", "text": "Ursache: Baustoffe beeinflussen sich im Brandfall gegenseitig, Feuerwiderstand gilt für das Bauteil als Ganzes", "points": 2, "required": true, "keywords": ["gegenseitig", "zusammenwirk", "ganze bauteil"], "synonyms": ["zusammenspiel", "gesamte bauteil", "gesamten bauteil", "brandverhalten", "aufeinander abgestimmt", "als ganzes"], "misconception_codes": ["F3"] },
+        { "id": "K3", "text": "Wirkung: Nachweis/Schutzwirkung entfällt, Sicherheits- und Haftungsrisiko", "points": 1, "required": false, "keywords": ["nachweis", "haftung", "versag"], "synonyms": ["haftet", "erlischt", "verliert", "gewährleistung", "nicht mehr sicher", "schutzwirkung"], "misconception_codes": ["F16"] }
       ],
       "typical_errors": ["Nur 'ist verboten' ohne Begründung (F10)", "Annahme, gleichwertige Optik reiche aus (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-004-A2",
@@ -260,8 +261,8 @@
       "prompt": "Auf der Baustelle fehlen für eine EI-90-Montagewand die im Prüfzeugnis vorgesehenen Brandschutzplatten. Wie verhalten Sie sich richtig?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Nur die im Prüfzeugnis/System festgelegten Platten nachbestellen und einbauen.", "correct": true, "explanation": "Systemtreue: Der Nachweis gilt nur für die geprüften Komponenten." },
-        { "id": "b", "text": "Beliebige Gipsplatten gleicher Dicke einbauen — die Dicke ist entscheidend.", "correct": false, "error_code": "F16", "explanation": "Plattenart und Systemzugehörigkeit sind Teil der Prüfung; das ist ein kritischer Fachfehler." },
+        { "id": "a", "text": "Nur die im Prüfzeugnis festgelegten Platten nachbestellen und einbauen.", "correct": true, "explanation": "Systemtreue: Der Nachweis gilt nur für die geprüften Komponenten." },
+        { "id": "b", "text": "Beliebige Gipsplatten gleicher Dicke einbauen, denn die Dicke ist entscheidend.", "correct": false, "error_code": "F16", "explanation": "Plattenart und Systemzugehörigkeit sind Teil der Prüfung; das ist ein kritischer Fachfehler." },
         { "id": "c", "text": "Normale Platten einbauen und dafür eine Lage mehr spachteln.", "correct": false, "error_code": "F6", "explanation": "Spachtelmasse ersetzt keine geprüfte Beplankung." },
         { "id": "d", "text": "Imprägnierte Platten verwenden, da diese hochwertiger sind.", "correct": false, "error_code": "F2", "explanation": "Imprägnierte Platten sind für Feuchtraum, nicht für Brandschutz klassifiziert." },
         { "id": "e", "text": "Die Wand ohne Beplankung fertigstellen und später nachrüsten lassen.", "correct": false, "error_code": "F12", "explanation": "Keine fachgerechte Lösung." }
@@ -269,11 +270,11 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist a: Es dürfen nur die im geprüften System vorgesehenen Komponenten verwendet werden, sonst ist der Feuerwiderstand nicht mehr nachgewiesen.",
+      "model_answer": "Es dürfen nur die im geprüften System vorgesehenen Komponenten verwendet werden, sonst ist der Feuerwiderstand nicht mehr nachgewiesen.",
       "criteria": [],
       "typical_errors": ["Plattenart nach Dicke statt nach System gewählt (F16)", "Feuchtraumplatte mit Feuerschutzplatte verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-005-A1",
@@ -288,21 +289,21 @@
       "exam_relevance": 4,
       "time_seconds": 240,
       "points": 6,
-      "prompt": "Nennen Sie drei Maßnahmen, mit denen Brandwände ihr Schutzziel (Verhinderung der Brandausbreitung auf andere Gebäude oder Brandabschnitte) erreichen.",
+      "prompt": "Brandwände sollen die Brandausbreitung auf andere Gebäude oder Brandabschnitte verhindern. Nennen Sie je eine Anforderung an eine Brandwand zu: 1. Baustoffe, 2. Standsicherheit, 3. Öffnungen und Durchführungen.",
       "context": null,
       "choices": [],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "1. Verwendung nicht brennbarer Baustoffe (Baustoffklasse A) und feuerwiderstandsfähige Bauart. 2. Ausreichend stabile Bauart, damit einstürzende Gebäudeteile die Brandwand nicht zerstören. 3. Möglichst öffnungslose Ausführung; unvermeidbare Öffnungen auf das Mindestmaß begrenzen und mit geprüften, zugelassenen feuerwiderstandsfähigen Abschlüssen sichern (z. B. T-Türen); Durchführungen abschotten.",
+      "model_answer": "1. Baustoffe: nicht brennbar (Baustoffklasse A), die Wand ist feuerbeständig. 2. Standsicherheit: so stabile Bauart, dass die Brandwand auch bei mechanischer Beanspruchung, z. B. durch einstürzende Gebäudeteile, stehen bleibt. 3. Öffnungen: möglichst öffnungslos ausführen; unvermeidbare Öffnungen auf das Mindestmaß begrenzen und mit zugelassenen, selbstschließenden Abschlüssen sichern (z. B. Brandschutztür T 90), Durchführungen abschotten.",
       "criteria": [
-        { "id": "K1", "text": "Nicht brennbare Baustoffe (Klasse A) / feuerwiderstandsfähige Bauteile", "points": 2, "required": true, "keywords": ["nicht brennbar", "baustoffklasse a", "feuerwiderstand"], "synonyms": ["klasse a"], "misconception_codes": [] },
-        { "id": "K2", "text": "Stabile Bauart (kein Versagen durch einstürzende Bauteile / mechanische Widerstandsfähigkeit)", "points": 2, "required": false, "keywords": ["stabil", "einsturz", "standsicher"], "synonyms": ["mechanisch widerstandsfähig"], "misconception_codes": [] },
-        { "id": "K3", "text": "Öffnungslos bzw. Öffnungen minimieren und mit zugelassenen Abschlüssen/Abschottungen sichern", "points": 2, "required": true, "keywords": ["öffnungslos", "abschluss", "abschott"], "synonyms": ["brandschutztür", "schott", "zugelassene verschlüsse"], "misconception_codes": [] }
+        { "id": "K1", "text": "Nicht brennbare Baustoffe (Klasse A) / feuerwiderstandsfähige Bauteile", "points": 2, "required": true, "keywords": ["nicht brennbar", "nichtbrennbar", "klasse a"], "synonyms": ["unbrennbar", "nicht brennen", "feuerbeständig", "f 90", "f90"], "misconception_codes": [] },
+        { "id": "K2", "text": "Stabile Bauart (kein Versagen durch einstürzende Bauteile / mechanische Widerstandsfähigkeit)", "points": 2, "required": false, "keywords": ["stabil", "einstürz", "mechanisch"], "synonyms": ["einsturz", "stehen bleib", "standfest", "umfallen", "umkippen", "stoßbeanspruch"], "misconception_codes": [] },
+        { "id": "K3", "text": "Öffnungslos bzw. Öffnungen minimieren und mit zugelassenen Abschlüssen/Abschottungen sichern", "points": 2, "required": true, "keywords": ["öffnungslos", "abschluss", "abschott"], "synonyms": ["keine öffnung", "ohne öffnung", "schott", "brandschutztür", "selbstschließ", "mindestmaß", "t 90", "t90", "brandschutzklappe"], "misconception_codes": [] }
       ],
       "typical_errors": ["Nur 'dicke Wand bauen' ohne Fachbegriffe (F11)", "Öffnungen/Durchführungen vergessen (F5)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-005-A2",
@@ -321,7 +322,7 @@
       "context": null,
       "choices": [
         { "id": "a", "text": "Gipsplatte, Mineralwolle und Profile", "correct": true, "explanation": "Plattenschotts im Deckenhohlraum werden systemgerecht aus Gipsplatten, Mineralwolle und Profilen gebaut." },
-        { "id": "b", "text": "Beton, PS-Hartschaumplatte und Ansetzbinder", "correct": false, "error_code": "F16", "explanation": "PS-Hartschaum ist brennbar — im Brandschutt-Schott ein kritischer Fehler." },
+        { "id": "b", "text": "Beton, PS-Hartschaumplatte und Ansetzbinder", "correct": false, "error_code": "F16", "explanation": "PS-Hartschaum ist brennbar, im Brandschutz-Schott ein kritischer Fehler." },
         { "id": "c", "text": "Kalksandsteine und Faserdämmstoff", "correct": false, "error_code": "F2", "explanation": "Massivbauweise, kein Trockenbau-Plattenschott." },
         { "id": "d", "text": "Gipswandbauplatten und Profile", "correct": false, "error_code": "F2", "explanation": "Gipswandbauplatten sind massive Wandplatten, nicht das geprüfte Schott-System." },
         { "id": "e", "text": "Holz, Lehm und Stroh", "correct": false, "error_code": "F12", "explanation": "Brennbare Baustoffe sind für Abschottungen ungeeignet." }
@@ -329,11 +330,11 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist a: Ein Plattenschott im Deckenhohlraum wird aus Gipsplatten, Mineralwolle und Profilen als geprüftes System hergestellt.",
+      "model_answer": "Ein Plattenschott im Deckenhohlraum wird aus Gipsplatten, Mineralwolle und Profilen als geprüftes System hergestellt.",
       "criteria": [],
       "typical_errors": ["Brennbare Dämmstoffe im Schott gewählt (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-005-A3",
@@ -348,21 +349,21 @@
       "exam_relevance": 4,
       "time_seconds": 300,
       "points": 6,
-      "prompt": "In einer klassifizierten Brandwand wurden nachträglich Installationen geführt. Beschreibung der Ausführung: Ein Kabelbündel wurde durch eine Kernbohrung gezogen, der Restspalt mit PU-Montageschaum verschlossen. Ein brennbares Abwasserrohr durchdringt die Wand ohne weitere Maßnahme. Finden und benennen Sie die Fehler und geben Sie jeweils die fachgerechte Lösung an.",
+      "prompt": "In einer klassifizierten Brandwand wurden nachträglich Installationen geführt. Beschreibung der Ausführung: Ein Kabelbündel wurde durch eine Kernbohrung gezogen, der Restspalt mit PU-Montageschaum verschlossen. Ein brennbares Abwasserrohr durchdringt die Wand ohne weitere Maßnahme. Finden und benennen Sie die Fehler und geben Sie jeweils die fachgerechte Lösung an. Nennen Sie außerdem die Folge im Brandfall.",
       "context": null,
       "choices": [],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Fehler 1: Kabeldurchführung ohne zugelassene Kabelabschottung — PU-Montageschaum ist kein geprüfter feuerwiderstandsfähiger Verschluss; im Brandfall werden Feuer und Rauch in den Nachbar-Brandabschnitt weitergeleitet. Lösung: zugelassenes Kabelschott einbauen. Fehler 2: Brennbares Rohr ohne Abschottung — das Rohr brennt durch und öffnet die Wand. Lösung: zugelassenes Leitungsschott/Brandschutzmanschette; bei metallischen Rohren zusätzlich nicht brennbare Dämmung mit hohem Schmelzpunkt gegen Wärmeleitung.",
+      "model_answer": "Fehler 1: Kabeldurchführung ohne zugelassene Kabelabschottung — PU-Montageschaum ist kein geprüfter feuerwiderstandsfähiger Verschluss; im Brandfall werden Feuer und Rauch in den Nachbar-Brandabschnitt weitergeleitet. Lösung: zugelassenes Kabelschott einbauen. Fehler 2: Brennbares Rohr ohne Abschottung — das Rohr brennt durch und öffnet die Wand. Lösung: zugelassene Rohrabschottung mit Brandschutzmanschette, die das schmelzende Rohr im Brandfall zudrückt. (Nicht brennbare Rohre, z. B. aus Metall, erhalten dagegen eine Abschottung mit nicht brennbarer Dämmung mit hohem Schmelzpunkt, weil sie Wärme weiterleiten.)",
       "criteria": [
-        { "id": "K1", "text": "PU-Schaum als unzulässigen Verschluss erkannt, zugelassenes Kabelschott gefordert", "points": 2.5, "required": true, "keywords": ["schaum", "kabelschott", "zugelassen"], "synonyms": ["kein geprüfter verschluss", "kabelabschottung"], "misconception_codes": ["F16"] },
-        { "id": "K2", "text": "Brennbares Rohr ohne Schott als Fehler erkannt, Leitungsschott/Manschette gefordert", "points": 2.5, "required": true, "keywords": ["rohr", "leitungsschott", "manschette"], "synonyms": ["rohrabschottung"], "misconception_codes": ["F16"] },
-        { "id": "K3", "text": "Ursache-Wirkung benannt: Öffnungen leiten Feuer/Rauch in den Nachbar-Brandabschnitt weiter", "points": 1, "required": false, "keywords": ["brandabschnitt", "weiterleit", "rauch"], "synonyms": ["brandübertragung"], "misconception_codes": ["F3"] }
+        { "id": "K1", "text": "PU-Schaum als unzulässigen Verschluss erkannt, zugelassenes Kabelschott gefordert", "points": 2.5, "required": true, "keywords": ["kabelschott", "kabelabschott", "kein geprüfter"], "synonyms": ["nicht zugelassen", "kein zugelassen", "kabelbox", "weichschott", "mörtelschott", "brandschutzschaum", "schaum ist brennbar", "schaum brennt"], "misconception_codes": ["F16"] },
+        { "id": "K2", "text": "Brennbares Rohr ohne Schott als Fehler erkannt, Leitungsschott/Manschette gefordert", "points": 2.5, "required": true, "keywords": ["rohrabschott", "manschette", "rohrschott"], "synonyms": ["leitungsschott", "rohr brennt", "rohr schmilzt"], "misconception_codes": ["F16"] },
+        { "id": "K3", "text": "Ursache-Wirkung benannt: Öffnungen leiten Feuer/Rauch in den Nachbar-Brandabschnitt weiter", "points": 1, "required": false, "keywords": ["brandabschnitt", "weitergeleitet", "rauch"], "synonyms": ["weiterleit", "ausbreit", "übertrag", "nachbarraum"], "misconception_codes": ["F3"] }
       ],
       "typical_errors": ["PU-Schaum für ausreichend gehalten (F16)", "Nur ein Fehler gefunden (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-006-A1",
@@ -385,13 +386,13 @@
       "matching_pairs": null,
       "model_answer": "Gips enthält ca. 20 % gebundenes Kristallwasser. Bei Brandeinwirkung wird der Gips entwässert: Das Kristallwasser verdampft, dieser Vorgang verbraucht viel Energie und der entstehende Dampfschleier zwischen Feuer und Platte verzögert den Brandfortschritt. Zusätzlich wirkt die entwässerte Gipsschicht als Isolator, weil sie eine geringere Wärmeleitfähigkeit besitzt. Feuerschutzplatten (GKF) besitzen außerdem eine Glasfaser-Kernarmierung, die den Gefügezusammenhalt sichert.",
       "criteria": [
-        { "id": "K1", "text": "Gebundenes Kristallwasser (ca. 20 %) genannt", "points": 1.5, "required": true, "keywords": ["kristallwasser", "20"], "synonyms": ["gebundenes wasser"], "misconception_codes": ["F1"] },
-        { "id": "K2", "text": "Wirkung: Verdampfen verbraucht Energie / Dampfschleier verzögert den Brandfortschritt", "points": 1.5, "required": true, "keywords": ["verdampf", "energie", "dampfschleier"], "synonyms": ["kühlt", "verzögert"], "misconception_codes": ["F3"] },
-        { "id": "K3", "text": "Entwässerte Gipsschicht wirkt als Isolator / GKF mit Glasfaserarmierung", "points": 1, "required": false, "keywords": ["isolator", "glasfaser", "armierung"], "synonyms": ["niedriger wärmeleitwert"], "misconception_codes": [] }
+        { "id": "K1", "text": "Gebundenes Kristallwasser (ca. 20 %) genannt", "points": 1.5, "required": true, "keywords": ["kristallwasser", "gebundenes wasser"], "synonyms": ["wasser im gips", "chemisch gebunden"], "misconception_codes": ["F1"] },
+        { "id": "K2", "text": "Wirkung: Verdampfen verbraucht Energie / Dampfschleier verzögert den Brandfortschritt", "points": 1.5, "required": true, "keywords": ["verdampf", "energie", "dampfschleier"], "synonyms": ["wasserdampf", "kühl", "verzöger"], "misconception_codes": ["F3"] },
+        { "id": "K3", "text": "Entwässerte Gipsschicht wirkt als Isolator / GKF mit Glasfaserarmierung", "points": 1, "required": false, "keywords": ["isolator", "glasfaser", "wärmeleitfähigkeit"], "synonyms": ["isolier", "armierung", "wärmeleitwert"], "misconception_codes": [] }
       ],
       "typical_errors": ["Nur 'Gips brennt nicht' ohne Kristallwasser-Mechanismus (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-006-A2",
@@ -409,20 +410,20 @@
       "prompt": "Worauf beruht die brandschutztechnische Schutzwirkung von Gipsbaustoffen in erster Linie?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Auf dem Gehalt von ca. 20 % gebundenem Kristallwasser, das im Brandfall verdampft.", "correct": true, "explanation": "Das Verdampfen verbraucht Energie und bildet einen Dampfschleier." },
-        { "id": "b", "text": "Auf der hohen Rohdichte des Gipskerns.", "correct": false, "error_code": "F3", "explanation": "Nicht die Masse, sondern das Kristallwasser ist entscheidend." },
-        { "id": "c", "text": "Auf der Kartonummantelung, die die Flammen abhält.", "correct": false, "error_code": "F3", "explanation": "Der Karton ist brennbar; er trägt nicht die Schutzwirkung." },
-        { "id": "d", "text": "Auf einer werkseitigen Imprägnierung gegen Hitze.", "correct": false, "error_code": "F2", "explanation": "Imprägnierung betrifft den Feuchteschutz." },
-        { "id": "e", "text": "Auf dem hohen Schmelzpunkt des Gipses.", "correct": false, "error_code": "F1", "explanation": "Gips schmilzt nicht — er entwässert." }
+        { "id": "a", "text": "Auf ca. 20 % gebundenem Kristallwasser, das bei Hitze verdampft", "correct": true, "explanation": "Das Verdampfen verbraucht Energie und bildet einen Dampfschleier." },
+        { "id": "b", "text": "Auf der hohen Rohdichte des Gipskerns, die das Feuer abhält", "correct": false, "error_code": "F3", "explanation": "Nicht die Masse, sondern das Kristallwasser ist entscheidend." },
+        { "id": "c", "text": "Auf der Kartonummantelung, die die Flammen abhält", "correct": false, "error_code": "F3", "explanation": "Der Karton ist brennbar; er trägt nicht die Schutzwirkung." },
+        { "id": "d", "text": "Auf einer werkseitigen Imprägnierung gegen Hitze", "correct": false, "error_code": "F2", "explanation": "Imprägnierung betrifft den Feuchteschutz." },
+        { "id": "e", "text": "Auf dem hohen Schmelzpunkt des Gipses von über 1000 °C", "correct": false, "error_code": "F1", "explanation": "Nicht ein Schmelzpunkt schützt, sondern die Entwässerung: Gips gibt schon weit darunter sein Kristallwasser ab." }
       ],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist a: Die Schutzwirkung beruht auf ca. 20 % gebundenem Kristallwasser, das im Brandfall unter Energieverbrauch verdampft.",
+      "model_answer": "Die Schutzwirkung beruht auf ca. 20 % gebundenem Kristallwasser, das im Brandfall unter Energieverbrauch verdampft.",
       "criteria": [],
       "typical_errors": ["Imprägnierung (Feuchteschutz) mit Brandschutz verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-007-A1",
@@ -441,19 +442,19 @@
       "context": null,
       "choices": [
         { "id": "a", "text": "feuerbeständig", "correct": true, "explanation": "GKL 5 (OKF 13–22 m) erfordert feuerbeständige Bauteile." },
-        { "id": "b", "text": "feuerhemmend", "correct": false, "error_code": "F2", "explanation": "Feuerhemmend gilt für GKL 2 und 3." },
+        { "id": "b", "text": "feuerhemmend", "correct": false, "error_code": "F2", "explanation": "Feuerhemmend gilt für GKL 2 und 3 (OKF max. 7 m)." },
         { "id": "c", "text": "hochfeuerhemmend", "correct": false, "error_code": "F2", "explanation": "Hochfeuerhemmend gilt für GKL 4 (OKF max. 13 m)." },
-        { "id": "d", "text": "keine Anforderungen", "correct": false, "error_code": "F2", "explanation": "Keine Anforderungen gelten nur für GKL 1." },
+        { "id": "d", "text": "keine Anforderungen", "correct": false, "error_code": "F2", "explanation": "Keine Anforderungen gelten nur für die tragenden Bauteile der GKL 1 (freistehend, OKF max. 7 m)." },
         { "id": "e", "text": "höchstfeuerbeständig", "correct": false, "error_code": "F1", "explanation": "Keine Anforderung der Gebäudeklassen-Systematik." }
       ],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist a: In Gebäudeklasse 5 (OKF 13 m bis 22 m) müssen die Bauteile feuerbeständig ausgeführt werden.",
+      "model_answer": "In Gebäudeklasse 5 (OKF 13 m bis 22 m) müssen die Bauteile feuerbeständig ausgeführt werden.",
       "criteria": [],
       "typical_errors": ["Gebäudeklassen und Anforderungsstufen vertauscht (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-007-A2",
@@ -476,12 +477,12 @@
       "matching_pairs": null,
       "model_answer": "Ab Gebäudeklasse 4 (OKF über 7 m) ist im Brandfall für die Rettung von Menschen aus den oberen Geschossen eine Drehleiter der Feuerwehr erforderlich; Drehleitern können bis ca. 22 m OKF eingesetzt werden. Die Rettung dauert damit länger und ist aufwendiger als über tragbare Leitern. Deshalb muss der Feuerwiderstand der Bauteile länger sein als bei den darunterliegenden Klassen, damit den Bewohnern genügend Zeit zur sicheren Evakuierung bleibt.",
       "criteria": [
-        { "id": "K1", "text": "Ursache: Rettung aus oberen Geschossen nur mit Drehleiter (bis OKF 22 m) möglich, dauert länger", "points": 2, "required": true, "keywords": ["drehleiter", "rettung", "22"], "synonyms": ["rettungsgeräte der feuerwehr"], "misconception_codes": [] },
-        { "id": "K2", "text": "Wirkung: Bauteile müssen dem Feuer länger standhalten, damit Zeit für Evakuierung bleibt", "points": 2, "required": true, "keywords": ["länger", "zeit", "evakuier"], "synonyms": ["feuerwiderstandsdauer", "flucht"], "misconception_codes": ["F3"] }
+        { "id": "K1", "text": "Ursache: Rettung aus oberen Geschossen nur mit Drehleiter (bis OKF 22 m) möglich, dauert länger", "points": 2, "required": true, "keywords": ["drehleiter", "hubrettung", "rettungsgerät"], "synonyms": ["tragbare leiter", "feuerwehrleiter", "leitern der feuerwehr", "leiter reicht"], "misconception_codes": [] },
+        { "id": "K2", "text": "Wirkung: Bauteile müssen dem Feuer länger standhalten, damit Zeit für Evakuierung bleibt", "points": 2, "required": true, "keywords": ["länger", "evakuier", "genügend zeit"], "synonyms": ["flucht", "flüchten", "mehr zeit", "genug zeit", "verlassen", "retten"], "misconception_codes": ["F3"] }
       ],
       "typical_errors": ["Nur 'weil das Gebäude höher ist' ohne Rettungsbezug (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-008-A1",
@@ -538,11 +539,11 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist c: R'w ist das bewertete Schalldämmmaß einer Wand — die Kenngröße für ihre Luftschalldämmung.",
+      "model_answer": "R'w ist das bewertete Schalldämmmaß einer Wand — die Kenngröße für ihre Luftschalldämmung.",
       "criteria": [],
       "typical_errors": ["Luftschall- und Trittschallkennwert verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-008-A3",
@@ -565,12 +566,12 @@
       "matching_pairs": null,
       "model_answer": "Luftschall entsteht in der Luft und breitet sich über sie aus, z. B. Sprache, Musik oder Fernseher, und wird durch Wände und Decken gedämmt (Kenngröße R'w). Trittschall wird durch Begehen, Stühlerücken oder Stöße direkt in die Decke eingeleitet, breitet sich als Körperschall im Bauteil aus und wird im Raum darunter als Geräusch abgestrahlt. Gegen Trittschall wirken entkoppelnde Schichten wie die Dämmschicht unter dem schwimmenden Estrich.",
       "criteria": [
-        { "id": "K1", "text": "Luftschall: Ausbreitung über die Luft, Beispiel (Sprache/Musik)", "points": 2, "required": true, "keywords": ["luft", "sprache", "musik"], "synonyms": ["fernseher", "stimmen"], "misconception_codes": ["F2"] },
-        { "id": "K2", "text": "Trittschall: Anregung des Bauteils durch Begehen/Stöße, Abstrahlung im Nachbarraum, Beispiel", "points": 2, "required": true, "keywords": ["begehen", "tritt", "körperschall"], "synonyms": ["schritte", "stühlerücken", "in die decke eingeleitet"], "misconception_codes": ["F2"] }
+        { "id": "K1", "text": "Luftschall: Ausbreitung über die Luft, Beispiel (Sprache/Musik)", "points": 2, "required": true, "keywords": ["sprache", "musik", "in der luft"], "synonyms": ["sprechen", "fernseher", "stimmen", "radio", "über die luft", "durch die luft", "gespräch", "unterhaltung"], "misconception_codes": ["F2"] },
+        { "id": "K2", "text": "Trittschall: Anregung des Bauteils durch Begehen/Stöße, Abstrahlung im Nachbarraum, Beispiel", "points": 2, "required": true, "keywords": ["begehen", "körperschall", "schritte"], "synonyms": ["gehen", "laufen", "stühle", "stöße", "klopfen", "hüpfen", "springen", "hüpfende", "möbelrücken"], "misconception_codes": ["F2"] }
       ],
       "typical_errors": ["Luftschall und Trittschall gleichgesetzt (F2)", "Kein Beispiel genannt (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-009-A1",
@@ -597,11 +598,11 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist c: Nach dem Massegesetz verbessert eine hohe flächenbezogene Masse die Luftschalldämmung einschaliger Bauteile.",
+      "model_answer": "Nach dem Massegesetz verbessert eine hohe flächenbezogene Masse die Luftschalldämmung einschaliger Bauteile.",
       "criteria": [],
       "typical_errors": ["Leichtigkeit mit guter Dämmung verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-009-A2",
@@ -624,12 +625,12 @@
       "matching_pairs": null,
       "model_answer": "Ursache: Auftreffender Luftschall regt ein Bauteil zu Schwingungen an; ein Bauteil mit hoher flächenbezogener Masse ist träge und lässt sich nur schwer in Schwingung versetzen. Wirkung: Es schwingt weniger mit, strahlt weniger Schall in den Nachbarraum ab — die Luftschalldämmung steigt mit der flächenbezogenen Masse. Deshalb dämmen schwere einschalige Bauteile besser als leichte gleicher Bauart.",
       "criteria": [
-        { "id": "K1", "text": "Ursache: schwere Bauteile sind träge und werden schwerer zu Schwingungen angeregt", "points": 2, "required": true, "keywords": ["masse", "schwing", "träge"], "synonyms": ["flächenbezogene masse", "mitschwingen"], "misconception_codes": ["F3"] },
-        { "id": "K2", "text": "Wirkung: geringere Schallabstrahlung, Luftschalldämmung steigt mit der Masse", "points": 2, "required": true, "keywords": ["abstrahl", "dämmung", "steigt"], "synonyms": ["besser gedämmt", "weniger schall im nachbarraum"], "misconception_codes": [] }
+        { "id": "K1", "text": "Ursache: schwere Bauteile sind träge und werden schwerer zu Schwingungen angeregt", "points": 2, "required": true, "keywords": ["schwing", "träge"], "synonyms": ["anregen", "angeregt", "in bewegung versetz"], "misconception_codes": ["F3"] },
+        { "id": "K2", "text": "Wirkung: geringere Schallabstrahlung, Luftschalldämmung steigt mit der Masse", "points": 2, "required": true, "keywords": ["abstrahl", "strahlt weniger", "steigt mit"], "synonyms": ["je schwerer", "je höher die masse", "je größer die masse", "je mehr masse", "weniger schall", "besser gedämmt", "dämmt besser", "dämmen besser", "nachbarraum"], "misconception_codes": [] }
       ],
       "typical_errors": ["Nur Regel genannt, keine Ursache-Wirkung (F10)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-010-A1",
@@ -650,15 +651,15 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Die beiden Beplankungsschalen bilden die 'Massen', der Hohlraum mit der weichen Mineralwolle wirkt als 'Feder'. Trifft Luftschall auf die erste Schale, wird deren Schwingung durch die federnde Luft-/Dämmschicht gedämpft und nur stark abgeschwächt auf die zweite Schale übertragen — die Schalen sind voneinander entkoppelt. Dadurch erreicht die leichte zweischalige Wand eine deutlich höhere Schalldämmung, als es ihre Masse nach dem Massegesetz erwarten ließe. Voraussetzung: keine starren Verbindungen (Schallbrücken) zwischen den Schalen.",
+      "model_answer": "Die beiden Schalen (Beplankungen) bilden die 'Massen', der Hohlraum mit der weichen Mineralwolle wirkt als 'Feder'. Trifft Luftschall auf die erste Schale, wird deren Schwingung durch die federnde Luft-/Dämmschicht gedämpft und nur stark abgeschwächt auf die zweite Schale übertragen — die Schalen sind voneinander entkoppelt. Dadurch erreicht die leichte zweischalige Wand eine deutlich höhere Schalldämmung, als es ihre Masse nach dem Massegesetz erwarten ließe. Voraussetzung: keine starren Verbindungen (Schallbrücken) zwischen den Schalen.",
       "criteria": [
-        { "id": "K1", "text": "Zwei biegeweiche Schalen als Massen benannt", "points": 1.5, "required": true, "keywords": ["schalen", "beplankung", "masse"], "synonyms": ["zwei massen"], "misconception_codes": [] },
-        { "id": "K2", "text": "Hohlraum mit weicher Mineralwolle als Feder/Dämpfung benannt", "points": 1.5, "required": true, "keywords": ["feder", "hohlraum", "mineralwolle"], "synonyms": ["dämpfung", "luftschicht"], "misconception_codes": ["F3"] },
-        { "id": "K3", "text": "Wirkung: Entkopplung der Schalen → hohe Schalldämmung trotz geringer Masse", "points": 2, "required": true, "keywords": ["entkoppel", "übertragung", "dämmung"], "synonyms": ["besser als massegesetz", "schwingung wird gedämpft"], "misconception_codes": ["F3"] }
+        { "id": "K1", "text": "Zwei biegeweiche Schalen als Massen benannt", "points": 1.5, "required": true, "keywords": ["schalen", "beplankungen", "beplankung bildet"], "synonyms": ["zwei massen", "beiden massen", "beide massen", "platten", "beplankung ist", "die massen"], "misconception_codes": [] },
+        { "id": "K2", "text": "Hohlraum mit weicher Mineralwolle als Feder/Dämpfung benannt", "points": 1.5, "required": true, "keywords": ["als 'feder'", "federnd", "dämpf"], "synonyms": ["die feder", "federt", "feder ist", "feder wirkt", "luftschicht", "luftpolster"], "misconception_codes": ["F3"] },
+        { "id": "K3", "text": "Wirkung: Entkopplung der Schalen → hohe Schalldämmung trotz geringer Masse", "points": 2, "required": true, "keywords": ["entkoppel", "entkoppl", "abgeschwächt"], "synonyms": ["weniger schall", "schwächt", "bessere schalldämm", "hohe schalldämm", "höhere schalldämm", "guter schallschutz", "hoher schallschutz", "trotz geringer", "geringem gewicht", "weniger übertragen", "nicht übertragen"], "misconception_codes": ["F3"] }
       ],
       "typical_errors": ["Dämmwirkung allein der Mineralwolle zugeschrieben (F3)", "Prinzip mit Massegesetz verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-010-A2",
@@ -676,20 +677,20 @@
       "prompt": "Warum wird in schallgedämmten Trennwänden eine weiche Mineralwolldämmung eingebaut, die den Hohlraum zu mindestens 80 % füllt?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Sie erhöht die Schallabsorption im Hohlraum und dämpft so die Schallübertragung zwischen den Schalen.", "correct": true, "explanation": "Die weiche Faserdämmung schluckt die Schallenergie im Hohlraum (Feder-Wirkung)." },
-        { "id": "b", "text": "Sie versteift die Wand und erhöht dadurch die Schalldämmung.", "correct": false, "error_code": "F3", "explanation": "Versteifung wäre kontraproduktiv — sie koppelt die Schalen." },
+        { "id": "a", "text": "Sie schluckt Schall im Hohlraum und dämpft die Übertragung zwischen den Schalen.", "correct": true, "explanation": "Die weiche Faserdämmung schluckt die Schallenergie im Hohlraum (Feder-Wirkung)." },
+        { "id": "b", "text": "Sie versteift die Wand und erhöht dadurch die Schalldämmung.", "correct": false, "error_code": "F3", "explanation": "Versteifung wäre ungünstig, denn sie koppelt die Schalen." },
         { "id": "c", "text": "Sie erhöht die flächenbezogene Masse der Wand entscheidend.", "correct": false, "error_code": "F2", "explanation": "Mineralwolle ist leicht; nicht die Masse, sondern die Absorption wirkt." },
-        { "id": "d", "text": "Sie dient nur dem Brandschutz; für den Schallschutz ist sie unwichtig.", "correct": false, "error_code": "F3", "explanation": "Sie wirkt für Brand-, Wärme- UND Schallschutz." },
-        { "id": "e", "text": "Sie verhindert, dass die Profile rosten.", "correct": false, "error_code": "F12", "explanation": "Kein fachlicher Zusammenhang." }
+        { "id": "d", "text": "Sie dient nur dem Brandschutz, für den Schallschutz ist sie ohne Bedeutung.", "correct": false, "error_code": "F3", "explanation": "Sie wirkt für Brand-, Wärme- und Schallschutz." },
+        { "id": "e", "text": "Sie schützt die Profile vor Rost und verhindert dadurch Knackgeräusche.", "correct": false, "error_code": "F12", "explanation": "Kein fachlicher Zusammenhang." }
       ],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist a: Die weiche Mineralwolle erhöht den Schallabsorptionsgrad im Hohlraum und dämpft die Übertragung zwischen den Schalen (Feder im Masse-Feder-Masse-System).",
+      "model_answer": "Die weiche Mineralwolle erhöht den Schallabsorptionsgrad im Hohlraum und dämpft die Übertragung zwischen den Schalen (Feder im Masse-Feder-Masse-System).",
       "criteria": [],
       "typical_errors": ["Steife Dämmung für besser gehalten (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-011-A1",
@@ -710,15 +711,15 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "1. UW-Profile ohne Dichtungsband: Körperschall wird über die starren Anschlüsse in Boden und flankierende Bauteile eingeleitet. Fachgerecht: Anschlussdichtung/Dichtungsband unter allen Anschlussprofilen. 2. Beplankung pressgestoßen an Boden und Decke: direkter Kontakt bildet eine Schallbrücke und kann Zwängungen verursachen. Fachgerecht: Beplankung mit Abstand montieren, Fuge mit Trennstreifen/Dichtstoff schließen. 3. Starre Direktabhänger zur Massivwand: Sie koppeln die Schale an die Wand und heben die Entkopplung der freistehenden Vorsatzschale weitgehend auf. Fachgerecht: freistehend ausführen bzw. nur entkoppelte Anschlüsse verwenden.",
+      "model_answer": "1. UW-Profile ohne Dichtungsband: Körperschall wird über die starren Anschlüsse in Boden und flankierende Bauteile eingeleitet. Fachgerecht: Anschlussdichtung/Dichtungsband unter allen Anschlussprofilen. 2. Beplankung pressgestoßen an Boden und Decke: direkter Kontakt bildet eine Schallbrücke und kann Zwängungen verursachen. Fachgerecht: Beplankung mit Abstand zu Boden und Decke montieren, Fuge mit Trennstreifen oder Dichtstoff schließen. 3. Starre Direktabhänger zur Massivwand: Sie koppeln die Schale an die Wand und heben die Entkopplung der freistehenden Vorsatzschale weitgehend auf. Fachgerecht: freistehend ausführen bzw. nur entkoppelte Anschlüsse verwenden.",
       "criteria": [
-        { "id": "K1", "text": "Fehlendes Dichtungsband unter den Anschlussprofilen erkannt und Lösung genannt", "points": 2, "required": true, "keywords": ["dichtungsband", "anschluss", "profil"], "synonyms": ["anschlussdichtung"], "misconception_codes": ["F3"] },
-        { "id": "K2", "text": "Pressgestoßene Beplankung an Boden/Decke als Schallbrücke erkannt und Lösung genannt", "points": 2, "required": true, "keywords": ["fuge", "kontakt", "beplankung"], "synonyms": ["abstand zu boden und decke", "trennstreifen"], "misconception_codes": ["F3"] },
-        { "id": "K3", "text": "Starre Verbindung zur Massivwand als Aufhebung der Entkopplung erkannt und Lösung genannt", "points": 2, "required": true, "keywords": ["starr", "entkoppl", "abhänger"], "synonyms": ["direktabhänger koppelt", "freistehend lassen"], "misconception_codes": ["F3"] }
+        { "id": "K1", "text": "Fehlendes Dichtungsband unter den Anschlussprofilen erkannt und Lösung genannt", "points": 2, "required": true, "keywords": ["anschlussdichtung", "dichtungsband unter", "mit dichtungsband"], "synonyms": ["dichtungsband verwenden", "dichtungsband einbauen", "dichtungsband ankleben", "dichtungsband anbringen", "dichtungsband aufkleben", "dichtungsband fehlt", "fehlendes dichtungsband", "dichtungsstreifen", "dichtband", "trennwandband", "trennwandkitt"], "misconception_codes": ["F3"] },
+        { "id": "K2", "text": "Pressgestoßene Beplankung an Boden/Decke als Schallbrücke erkannt und Lösung genannt", "points": 2, "required": true, "keywords": ["abstand zu", "trennstreifen", "dichtstoff"], "synonyms": ["mit abstand", "acryl", "luft lassen", "fuge lassen", "fuge ausbild", "anschlussfuge", "bewegungsfuge", "5 mm", "10 mm", "1 cm"], "misconception_codes": ["F3"] },
+        { "id": "K3", "text": "Starre Verbindung zur Massivwand als Aufhebung der Entkopplung erkannt und Lösung genannt", "points": 2, "required": true, "keywords": ["entkoppel", "entkoppl", "freistehend ausführen"], "synonyms": ["direktabhänger entfern", "abhänger weglassen", "ohne direktabhänger", "keine direktabhänger", "ohne verbindung", "keine verbindung", "freistehend lassen", "freistehend montieren", "freistehend aufstellen", "schwingabhänger", "nicht an der massivwand", "nicht starr"], "misconception_codes": ["F3"] }
       ],
       "typical_errors": ["Nur einen Fehler gefunden (F10)", "Starre Befestigung für zulässig gehalten, da 'stabiler' (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-011-A2",
@@ -736,20 +737,20 @@
       "prompt": "Welche Maßnahme verhindert Schallübertragung am Anschluss einer Montagewand an angrenzende Bauteile?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Anschlussdichtung (z. B. Dichtungsband) zwischen Anschlussprofil und angrenzendem Bauteil", "correct": true, "explanation": "Die Anschlussdichtung entkoppelt und verhindert Schall- und Rauchdurchgang." },
-        { "id": "b", "text": "Möglichst viele zusätzliche Dübel im Anschlussprofil", "correct": false, "error_code": "F3", "explanation": "Mehr starre Befestigungspunkte verbessern die Entkopplung nicht." },
-        { "id": "c", "text": "Vollflächiges Ansetzen des Profils mit Gipsmörtel", "correct": false, "error_code": "F3", "explanation": "Starre, vollflächige Verbindung überträgt Körperschall." },
+        { "id": "a", "text": "Anschlussdichtung zwischen Anschlussprofil und angrenzendem Bauteil", "correct": true, "explanation": "Die Anschlussdichtung (z. B. Dichtungsband) entkoppelt und dichtet die Fuge gegen Schall ab." },
+        { "id": "b", "text": "Möglichst viele zusätzliche Dübel im Anschlussprofil setzen", "correct": false, "error_code": "F3", "explanation": "Mehr starre Befestigungspunkte verbessern die Entkopplung nicht." },
+        { "id": "c", "text": "Vollflächiges Ansetzen des Profils mit Gipsmörtel am Bauteil", "correct": false, "error_code": "F3", "explanation": "Starre, vollflächige Verbindung überträgt Körperschall." },
         { "id": "d", "text": "Eine dickere Beplankung nur auf einer Wandseite", "correct": false, "error_code": "F4", "explanation": "Behebt das Anschlussproblem nicht." },
         { "id": "e", "text": "Offenlassen der Anschlussfuge ohne Verfüllung", "correct": false, "error_code": "F16", "explanation": "Offene Fugen lassen Luftschall und Rauch durch." }
       ],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist a: Zwischen Anschlussprofilen und angrenzendem Bauteil werden Anschlussdichtungen (Dichtungsbänder oder Dichtstoffe) eingebaut, die den Schall- und Rauchdurchgang verhindern.",
+      "model_answer": "Zwischen Anschlussprofilen und angrenzendem Bauteil werden Anschlussdichtungen (Dichtungsbänder oder Dichtstoffe) eingebaut, die den Schall- und Rauchdurchgang verhindern.",
       "criteria": [],
       "typical_errors": ["Offene Fuge als Entkopplung missverstanden (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-012-A1",
@@ -776,11 +777,11 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist d: Polystyrol-Hartschaum ist steif und geschlossenzellig, absorbiert kaum Schall und ist als Schalldämmstoff für Trennwände ungeeignet. Geeignet sind weiche, offenporige Faserdämmstoffe.",
+      "model_answer": "Polystyrol-Hartschaum ist steif und geschlossenzellig, absorbiert kaum Schall und ist als Schalldämmstoff für Trennwände ungeeignet. Geeignet sind weiche, offenporige Faserdämmstoffe.",
       "criteria": [],
       "typical_errors": ["Wärmedämmwirkung mit Schallabsorption gleichgesetzt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-012-A2",
@@ -807,11 +808,11 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist d: dB(A) ist der A-bewertete Schallpegel — das Maß für die vom menschlichen Ohr empfundene Lautstärke.",
+      "model_answer": "DB(A) ist der A-bewertete Schallpegel — das Maß für die vom menschlichen Ohr empfundene Lautstärke.",
       "criteria": [],
       "typical_errors": ["Lautstärkemaß mit Dämm- oder Absorptionsmaß verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-012-A3",
@@ -826,7 +827,7 @@
       "exam_relevance": 4,
       "time_seconds": 240,
       "points": 4,
-      "prompt": "Unterscheiden Sie Schalldämmung und Schallabsorption. Geben Sie an, wo im Trockenbau die Schallabsorption gezielt genutzt wird.",
+      "prompt": "Unterscheiden Sie Schalldämmung und Schallabsorption. Nennen Sie ein Beispiel, wo im Trockenbau die Schallabsorption gezielt genutzt wird.",
       "context": null,
       "choices": [],
       "number_answer": null,
@@ -834,13 +835,13 @@
       "matching_pairs": null,
       "model_answer": "Schalldämmung behindert die Schallübertragung von einem Raum in einen anderen (Bauteileigenschaft, Kenngröße R'w) — der Schall soll nicht 'durchkommen'. Schallabsorption schluckt Schallenergie im Raum selbst und verringert Nachhall und Lärmpegel (Kenngröße Schallabsorptionsgrad). Genutzt wird die Absorption z. B. bei Mineralplatten-Akustikdecken und gelochten Deckenbekleidungen sowie durch die Mineralwolle im Wandhohlraum.",
       "criteria": [
-        { "id": "K1", "text": "Schalldämmung = Behinderung der Übertragung zwischen Räumen (R'w)", "points": 1.5, "required": true, "keywords": ["dämmung", "übertragung", "raum"], "synonyms": ["schall kommt nicht durch"], "misconception_codes": ["F2"] },
-        { "id": "K2", "text": "Schallabsorption = Schallschluckung im Raum (Absorptionsgrad, Raumakustik/Nachhall)", "points": 1.5, "required": true, "keywords": ["absorption", "schluck", "nachhall"], "synonyms": ["raumakustik", "absorptionsgrad"], "misconception_codes": ["F2"] },
-        { "id": "K3", "text": "Anwendung genannt (Akustikdecke/Mineralplatten/Lochdecke/Hohlraumdämmung)", "points": 1, "required": false, "keywords": ["akustikdecke", "mineralplatte", "lochung"], "synonyms": ["unterdecke", "hohlraumdämmung"], "misconception_codes": [] }
+        { "id": "K1", "text": "Schalldämmung = Behinderung der Übertragung zwischen Räumen (R'w)", "points": 1.5, "required": true, "keywords": ["übertrag", "anderen raum", "nachbarraum"], "synonyms": ["andere räume", "zwischen räumen", "zwischen zwei räumen", "nebenraum", "kommt nicht durch", "durchkommen", "durchgang", "dringt"], "misconception_codes": ["F2"] },
+        { "id": "K2", "text": "Schallabsorption = Schallschluckung im Raum (Absorptionsgrad, Raumakustik/Nachhall)", "points": 1.5, "required": true, "keywords": ["schluck", "nachhall", "absorptionsgrad"], "synonyms": ["raumakustik", "hallig", "echo", "reflexion", "reflektier"], "misconception_codes": ["F2"] },
+        { "id": "K3", "text": "Anwendung genannt (Akustikdecke/Mineralplatten/Lochdecke/Hohlraumdämmung)", "points": 1, "required": false, "keywords": ["akustikdecke", "gelocht", "mineralwolle"], "synonyms": ["akustikplatte", "lochplatte", "lochdecke", "mineralplatte", "mineralfaser", "unterdecke", "hohlraum", "absorber"], "misconception_codes": [] }
       ],
       "typical_errors": ["Absorption und Dämmung gleichgesetzt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-013-A1",
@@ -867,11 +868,11 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist d: Der Wärmedurchgangswiderstand ist die Kenngröße für das Dämmvermögen eines gesamten Bauteils (alle Schichten einschließlich der Wärmeübergänge innen und außen).",
+      "model_answer": "Der Wärmedurchgangswiderstand ist die Kenngröße für das Dämmvermögen eines gesamten Bauteils (alle Schichten einschließlich der Wärmeübergänge innen und außen).",
       "criteria": [],
       "typical_errors": ["Mit Wärmedurchlasswiderstand (Schicht) oder Wärmeleitfähigkeit (Baustoff) verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-013-A2",
@@ -916,7 +917,7 @@
       "exam_relevance": 4,
       "time_seconds": 180,
       "points": 4,
-      "prompt": "Erklären Sie den Zusammenhang zwischen Wärmedurchgangswiderstand und U-Wert eines Bauteils.",
+      "prompt": "Erklären Sie den Zusammenhang zwischen Wärmedurchgangswiderstand und U-Wert eines Bauteils. Was bedeutet das für den Wärmeschutz?",
       "context": null,
       "choices": [],
       "number_answer": null,
@@ -924,12 +925,12 @@
       "matching_pairs": null,
       "model_answer": "Der U-Wert (Wärmedurchgangskoeffizient) ist der Kehrwert des Wärmedurchgangswiderstands. Ursache-Wirkung: Je größer der Wärmedurchgangswiderstand des Bauteils (z. B. durch dickere Dämmschichten mit niedriger Wärmeleitfähigkeit), desto kleiner wird der U-Wert und desto weniger Wärme strömt durch das Bauteil nach außen — der Wärmeschutz ist besser.",
       "criteria": [
-        { "id": "K1", "text": "U-Wert als Kehrwert des Wärmedurchgangswiderstands benannt", "points": 2, "required": true, "keywords": ["kehrwert", "u-wert", "wärmedurchgangswiderstand"], "synonyms": ["umgekehrt proportional"], "misconception_codes": ["F2"] },
-        { "id": "K2", "text": "Interpretation: großer Widerstand → kleiner U-Wert → geringerer Wärmeverlust / besserer Wärmeschutz", "points": 2, "required": true, "keywords": ["kleiner", "wärmeverlust", "besser"], "synonyms": ["weniger wärme strömt", "gut gedämmt"], "misconception_codes": ["F3"] }
+        { "id": "K1", "text": "U-Wert als Kehrwert des Wärmedurchgangswiderstands benannt", "points": 2, "required": true, "keywords": ["kehrwert", "umgekehrt"], "synonyms": ["1 geteilt durch", "1 durch", "eins durch", "reziprok"], "misconception_codes": ["F2"] },
+        { "id": "K2", "text": "Interpretation: großer Widerstand → kleiner U-Wert → geringerer Wärmeverlust / besserer Wärmeschutz", "points": 2, "required": true, "keywords": ["kleiner", "wärmeverlust", "weniger wärme"], "synonyms": ["niedriger", "geringer", "besser gedämmt", "bessere dämmung", "wärmeschutz ist besser"], "misconception_codes": ["F3"] }
       ],
       "typical_errors": ["Großer U-Wert als gut gedeutet (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-014-A1",
@@ -947,20 +948,20 @@
       "prompt": "Welche Aussage kennzeichnet eine Dampfsperre?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Sie ist praktisch diffusionsdicht (sd-Wert > 1500 m), z. B. eine Aluminiumfolie.", "correct": true, "explanation": "Dampfsperren sind praktisch diffusionsdichte Schichten." },
-        { "id": "b", "text": "Sie schränkt die Diffusion nur ein (sd-Wert > 2 m), z. B. Kraftpapier.", "correct": false, "error_code": "F2", "explanation": "Das beschreibt die Dampfbremse." },
-        { "id": "c", "text": "Sie ist diffusionsoffen (sd-Wert < 0,5 m), z. B. eine Unterspannbahn.", "correct": false, "error_code": "F2", "explanation": "Das ist eine diffusionsoffene Schicht." },
+        { "id": "a", "text": "Sie ist praktisch diffusionsdicht (sd-Wert ab 1500 m), z. B. Aluminiumfolie.", "correct": true, "explanation": "Als diffusionsdicht gelten nach DIN 4108-3 Schichten mit einem sd-Wert ab 1500 m." },
+        { "id": "b", "text": "Sie schränkt die Diffusion nur ein (sd-Wert z. B. 2 m bis 10 m), z. B. Kraftpapier.", "correct": false, "error_code": "F2", "explanation": "Das beschreibt die Dampfbremse." },
+        { "id": "c", "text": "Sie ist diffusionsoffen (sd-Wert bis 0,5 m), z. B. eine Unterspannbahn.", "correct": false, "error_code": "F2", "explanation": "Das ist eine diffusionsoffene Schicht." },
         { "id": "d", "text": "Sie verändert ihren Diffusionswiderstand je nach Feuchte.", "correct": false, "error_code": "F2", "explanation": "Das ist die feuchtevariable Klimamembran." },
-        { "id": "e", "text": "Sie wird immer auf der Außenseite der Dämmung verlegt.", "correct": false, "error_code": "F2", "explanation": "Dampfsperren liegen raumseitig/innen." }
+        { "id": "e", "text": "Sie wird immer auf der kalten Außenseite der Dämmung verlegt.", "correct": false, "error_code": "F2", "explanation": "Dampfsperren liegen raumseitig/innen." }
       ],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist a: Dampfsperren sind praktisch diffusionsdichte Schichten mit sd-Wert > 1500 m, z. B. Aluminiumfolien; sie werden raumseitig eingebaut.",
+      "model_answer": "Dampfsperren sind praktisch diffusionsdichte Schichten mit einem sd-Wert ab 1500 m, z. B. Aluminiumfolien; sie werden raumseitig eingebaut.",
       "criteria": [],
       "typical_errors": ["Dampfbremse und Dampfsperre verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-014-A2",
@@ -981,15 +982,16 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Dampfbremse: schränkt das Diffundieren von Wasserdampf in die Wärmedämmung ein, sd-Wert > 2 m; Beispiele: beschichtete Kraftpapiere/Pappen (sd 0,5–10 m), PE-Folie mind. 0,15 mm (sd > 15 m). Dampfsperre: praktisch diffusionsdichte Schicht, sd-Wert > 1500 m; Beispiel: Aluminiumfolie. Beide liegen raumseitig (innen) und können zugleich die Luftdichtheitsschicht bilden. Wirkung: Sie begrenzen bzw. verhindern den Feuchteeintrag in die Konstruktion und schützen so vor Tauwasser.",
+      "model_answer": "Dampfbremse: schränkt das Eindringen (Diffundieren) von Wasserdampf in die Wärmedämmung ein, lässt aber noch etwas Dampf durch. Der sd-Wert liegt deutlich unter 1500 m, im Unterricht wird meist sd > 2 m genannt; Beispiele: beschichtetes Kraftpapier, PE-Folie. Dampfsperre: praktisch diffusionsdicht, sd-Wert ab 1500 m; Beispiel: Aluminiumfolie. Beide liegen raumseitig (innen), schützen die Konstruktion vor Tauwasser und können zugleich die Luftdichtheitsschicht bilden.",
       "criteria": [
-        { "id": "K1", "text": "Dampfbremse: begrenzt Diffusion, sd > 2 m, Materialbeispiel", "points": 1.5, "required": true, "keywords": ["dampfbremse", "einschränk", "2 m"], "synonyms": ["pe-folie", "kraftpapier", "bremst"], "misconception_codes": ["F2"] },
-        { "id": "K2", "text": "Dampfsperre: praktisch diffusionsdicht, sd > 1500 m, Aluminiumfolie", "points": 1.5, "required": true, "keywords": ["dampfsperre", "diffusionsdicht", "1500"], "synonyms": ["alufolie", "sperrt"], "misconception_codes": ["F2"] },
-        { "id": "K3", "text": "Gemeinsame Lage raumseitig/innen und Schutz vor Tauwasser genannt", "points": 1, "required": false, "keywords": ["raumseitig", "innen", "tauwasser"], "synonyms": ["luftdichtheitsschicht", "feuchteschutz"], "misconception_codes": [] }
+        { "id": "K1", "text": "Funktion Dampfbremse: schränkt die Diffusion ein, lässt noch etwas Dampf durch", "points": 1, "required": true, "keywords": ["schränkt", "bremst", "begrenzt"], "synonyms": ["einschränk", "verringert", "reduziert", "vermindert", "etwas dampf", "teilweise"], "misconception_codes": ["F2"] },
+        { "id": "K2", "text": "Funktion Dampfsperre: praktisch diffusionsdicht", "points": 1, "required": true, "keywords": ["diffusionsdicht", "dampfdicht", "sperrt"], "synonyms": ["undurchlässig", "gar kein", "kein dampf", "keinen dampf", "keinen wasserdampf", "vollständig", "komplett"], "misconception_codes": ["F2"] },
+        { "id": "K3", "text": "sd-Werte: Dampfsperre ab 1500 m, Dampfbremse deutlich darunter (z. B. über 2 m)", "points": 1, "required": false, "keywords": ["1500", "1.500"], "synonyms": ["sd > 2 m", "sd-wert > 2 m", "sd über 2 m", "mehr als 2 m", "größer 2 m", "größer als 2 m"], "misconception_codes": ["F2"] },
+        { "id": "K4", "text": "Materialbeispiel: Kraftpapier oder PE-Folie (Bremse), Aluminiumfolie (Sperre)", "points": 1, "required": false, "keywords": ["aluminium", "pe-folie", "kraftpapier"], "synonyms": ["alufolie", "alu-folie", "alukaschiert", "polyethylen", "dampfbremspapier", "pappe"], "misconception_codes": [] }
       ],
       "typical_errors": ["Begriffe synonym verwendet (F2)", "sd-Werte vertauscht (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-014-A3",
@@ -1007,20 +1009,20 @@
       "prompt": "Wie funktioniert eine Klimamembran (feuchteadaptive Dampfbremse)?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Sie verändert ihren Diffusionswiderstand: Im Winter bremst sie den Dampfeintrag, im Sommer wird sie dampfdurchlässig und lässt die Konstruktion nach innen austrocknen.", "correct": true, "explanation": "Winter: hoher Diffusionswiderstand; Sommer: Widerstand sinkt, Rücktrocknung nach innen." },
-        { "id": "b", "text": "Sie ist im Winter dampfdurchlässig und sperrt im Sommer.", "correct": false, "error_code": "F2", "explanation": "Genau umgekehrt." },
-        { "id": "c", "text": "Sie ist ganzjährig diffusionsdicht wie eine Aluminiumfolie.", "correct": false, "error_code": "F2", "explanation": "Das wäre eine Dampfsperre." },
+        { "id": "a", "text": "Sie bremst im Winter den Dampf und lässt im Sommer die Feuchte nach innen austrocknen.", "correct": true, "explanation": "Winter: hoher Diffusionswiderstand; Sommer: Widerstand sinkt, Rücktrocknung nach innen." },
+        { "id": "b", "text": "Sie lässt im Winter den Dampf durch und sperrt im Sommer die Feuchte ab.", "correct": false, "error_code": "F2", "explanation": "Genau umgekehrt." },
+        { "id": "c", "text": "Sie ist ganzjährig diffusionsdicht und wirkt damit wie eine Aluminiumfolie.", "correct": false, "error_code": "F2", "explanation": "Das wäre eine Dampfsperre." },
         { "id": "d", "text": "Sie regelt die Raumtemperatur über eine reflektierende Beschichtung.", "correct": false, "error_code": "F1", "explanation": "Kein Funktionsprinzip der Klimamembran." },
         { "id": "e", "text": "Sie wird außen auf den Sparren als Unterspannbahn verlegt.", "correct": false, "error_code": "F2", "explanation": "Die Klimamembran liegt raumseitig." }
       ],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist a: Die Klimamembran verändert ihr Diffusionsverhalten. Winter: hoher Diffusionswiderstand, sie bremst den Dampfeintrag aus den Wohnräumen. Sommer: Der Widerstand sinkt, im Holz gespeicherte Feuchte kann als Dampf dem Dampfdruckgefälle folgend nach innen austrocknen.",
+      "model_answer": "Die Klimamembran verändert ihr Diffusionsverhalten. Winter: hoher Diffusionswiderstand, sie bremst den Dampfeintrag aus den Wohnräumen. Sommer: Der Widerstand sinkt, im Holz gespeicherte Feuchte kann als Dampf dem Dampfdruckgefälle folgend nach innen austrocknen.",
       "criteria": [],
       "typical_errors": ["Sommer- und Winterfunktion vertauscht (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-015-A1",
@@ -1043,13 +1045,13 @@
       "matching_pairs": null,
       "model_answer": "Luftdichte Schicht: immer auf der Innenseite (raumseitig), z. B. Dampfbremse/Dampfsperre. Sie verhindert das Durchströmen warmer Raumluft nach außen und damit Feuchtetransport in das Bauteil, Kondensation, Schimmelbildung, Energieverluste und Zugluft; geprüft wird sie z. B. mit dem Blower-Door-Test. Winddichte Schicht: immer auf der Außenseite der Dämmung, i. d. R. die Unterspannbahn. Sie verhindert, dass Außenluft die Dämmung durchströmt oder hinterströmt und sie auskühlt, und schützt vor Regen, Schnee und Ungeziefer; sie kann diffusionsoffen sein.",
       "criteria": [
-        { "id": "K1", "text": "Lage korrekt: luftdicht innen, winddicht außen", "points": 2, "required": true, "keywords": ["innen", "außen", "raumseitig"], "synonyms": ["außenseite der dämmung"], "misconception_codes": ["F2"] },
-        { "id": "K2", "text": "Aufgabe luftdichte Schicht: kein Durchströmen warmer Raumluft / kein Feuchtetransport / keine Kondensation", "points": 1.5, "required": true, "keywords": ["warmluft", "feuchtetransport", "kondensation"], "synonyms": ["konvektion", "energieverlust"], "misconception_codes": ["F3"] },
-        { "id": "K3", "text": "Aufgabe winddichte Schicht: kein Durchströmen/Auskühlen der Dämmung, darf diffusionsoffen sein (Unterspannbahn)", "points": 1.5, "required": true, "keywords": ["dämmung", "auskühl", "unterspannbahn"], "synonyms": ["hinterlüften verhindern", "diffusionsoffen"], "misconception_codes": ["F3"] }
+        { "id": "K1", "text": "Lage korrekt: luftdicht innen, winddicht außen", "points": 2, "required": true, "keywords": ["innenseite", "außenseite", "raumseitig"], "synonyms": ["innen", "außen", "warme seite", "warmen seite", "kalte seite"], "misconception_codes": ["F2"] },
+        { "id": "K2", "text": "Aufgabe luftdichte Schicht: kein Durchströmen warmer Raumluft / kein Feuchtetransport / keine Kondensation", "points": 1.5, "required": true, "keywords": ["raumluft", "feuchtetransport", "kondensation"], "synonyms": ["warmluft", "warme luft", "feuchte luft", "feuchtigkeit", "tauwasser", "konvektion", "energieverlust", "wärmeverlust", "schimmel", "zugluft"], "misconception_codes": ["F3"] },
+        { "id": "K3", "text": "Aufgabe winddichte Schicht: kein Durchströmen/Auskühlen der Dämmung, darf diffusionsoffen sein (Unterspannbahn)", "points": 1.5, "required": true, "keywords": ["auskühl", "unterspannbahn", "außenluft"], "synonyms": ["abkühl", "kalte luft", "kaltluft", "hinterström", "diffusionsoffen", "regen", "schnee"], "misconception_codes": ["F3"] }
       ],
       "typical_errors": ["Luft- und Winddichtheit gleichgesetzt (F2)", "Lagen vertauscht (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-015-A2",
@@ -1068,7 +1070,7 @@
       "context": null,
       "choices": [
         { "id": "a", "text": "Die Luftdichtheit des Gebäudes", "correct": true, "explanation": "Der Blower-Door-Test weist Leckagen in der Luftdichtheitsebene nach." },
-        { "id": "b", "text": "Die Winddichtheit der Unterspannbahn", "correct": false, "error_code": "F2", "explanation": "Winddichtheit ist nicht genormt und wird nicht per Blower-Door gemessen." },
+        { "id": "b", "text": "Die Winddichtheit der Unterspannbahn", "correct": false, "error_code": "F2", "explanation": "Der Test misst die Luftdichtheit der gesamten Gebäudehülle, nicht die Winddichtheit einer einzelnen Bahn." },
         { "id": "c", "text": "Die Wärmedämmung der Außenwände", "correct": false, "error_code": "F2", "explanation": "Wärmeschutz wird über U-Werte beschrieben." },
         { "id": "d", "text": "Die Schalldämmung der Fenster", "correct": false, "error_code": "F2", "explanation": "Kein Schallschutz-Messverfahren." },
         { "id": "e", "text": "Der Feuchtegehalt der Dämmung", "correct": false, "error_code": "F1", "explanation": "Dafür gibt es Feuchtemessungen, nicht den Blower-Door-Test." }
@@ -1076,11 +1078,11 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist a: Der Blower-Door-Test misst die Luftdichtheit des Gebäudes und macht Leckagen in der luftdichten Ebene auffindbar.",
+      "model_answer": "Der Blower-Door-Test misst die Luftdichtheit des Gebäudes und macht Leckagen in der luftdichten Ebene auffindbar.",
       "criteria": [],
       "typical_errors": ["Luftdichtheit mit Winddichtheit verwechselt (F2)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-015-A3",
@@ -1133,13 +1135,13 @@
       "matching_pairs": null,
       "model_answer": "Diffusion: Wasserdampf wandert langsam durch die Bauteilschichten, dem Dampfdruckgefälle von warm/feucht (innen) nach kalt (außen) folgend; sie wird durch Dampfbremsen/-sperren planmäßig begrenzt. Konvektion: Warme, feuchte Raumluft strömt durch Leckagen und undichte Anschlüsse der Luftdichtheitsebene in die Konstruktion; dabei werden erheblich größere Feuchtemengen transportiert als durch Diffusion. Tauwasser: Kühlt die feuchte Luft im Bauteil an kalten Flächen ab, kann sie den Wasserdampf nicht mehr halten — er kondensiert im Bauteil. Folgen sind Durchfeuchtung der Dämmung, Verlust der Dämmwirkung und Schimmelgefahr.",
       "criteria": [
-        { "id": "K1", "text": "Diffusion: langsamer Dampftransport durch die Schichten, durch Dampfbremse begrenzt", "points": 2, "required": true, "keywords": ["diffusion", "wasserdampf", "schicht"], "synonyms": ["dampfdruckgefälle", "wandert durch das material"], "misconception_codes": ["F2"] },
-        { "id": "K2", "text": "Konvektion: Luftströmung durch Leckagen, transportiert deutlich mehr Feuchte", "points": 2, "required": true, "keywords": ["konvektion", "leckage", "strömt"], "synonyms": ["undichte anschlüsse", "luftströmung"], "misconception_codes": ["F2"] },
-        { "id": "K3", "text": "Tauwasser: Kondensation feuchter Luft an kalten Flächen im Bauteil", "points": 1, "required": true, "keywords": ["tauwasser", "kondens", "kalt"], "synonyms": ["schlägt sich nieder"], "misconception_codes": ["F3"] }
+        { "id": "K1", "text": "Diffusion: langsamer Dampftransport durch die Schichten, durch Dampfbremse begrenzt", "points": 2, "required": true, "keywords": ["dampfdruck", "wandert", "durch die bauteilschicht"], "synonyms": ["durch die schichten", "durch das material", "durch den baustoff", "durch die baustoffe", "durch das bauteil", "moleküle", "poren"], "misconception_codes": ["F2"] },
+        { "id": "K2", "text": "Konvektion: Luftströmung durch Leckagen, transportiert deutlich mehr Feuchte", "points": 2, "required": true, "keywords": ["leckage", "strömt", "undicht"], "synonyms": ["strömung", "luftbewegung", "ritzen", "fugen", "löcher", "mit der luft"], "misconception_codes": ["F2"] },
+        { "id": "K3", "text": "Tauwasser: Kondensation feuchter Luft an kalten Flächen im Bauteil", "points": 1, "required": true, "keywords": ["kondens", "kalte", "abkühl"], "synonyms": ["kühlt", "taupunkt", "schlägt sich nieder"], "misconception_codes": ["F3"] }
       ],
       "typical_errors": ["Diffusion und Konvektion verwechselt (F2)", "Tauwasser ohne Temperaturbezug erklärt (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-016-A2",
@@ -1157,20 +1159,20 @@
       "prompt": "In einer Dampfbremse eines ausgebauten Dachgeschosses wurde eine nicht verklebte Überlappung entdeckt. Welche Folge ist bauphysikalisch am gravierendsten?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Warme, feuchte Raumluft strömt durch die Leckage in die Konstruktion und kondensiert dort (Tauwasser, Durchfeuchtung, Schimmelgefahr).", "correct": true, "explanation": "Konvektion durch Leckagen transportiert große Feuchtemengen in das Bauteil." },
-        { "id": "b", "text": "Es entsteht lediglich etwas Zugluft, was nur den Komfort betrifft.", "correct": false, "error_code": "F5", "explanation": "Die Feuchteschäden sind die eigentliche Gefahr." },
-        { "id": "c", "text": "Keine Folgen, da die Winddichtung außen die Feuchte abhält.", "correct": false, "error_code": "F3", "explanation": "Die Winddichtung ersetzt die innenliegende Luftdichtheit nicht." },
-        { "id": "d", "text": "Die Dämmung wird dicker, weil sie Feuchte aufnimmt.", "correct": false, "error_code": "F12", "explanation": "Durchfeuchtete Dämmung verliert ihre Dämmwirkung." },
-        { "id": "e", "text": "Nur der Schallschutz verschlechtert sich geringfügig.", "correct": false, "error_code": "F2", "explanation": "Es geht primär um Feuchteschutz, nicht Schallschutz." }
+        { "id": "a", "text": "Feuchte Raumluft strömt in die Konstruktion und kondensiert dort zu Tauwasser.", "correct": true, "explanation": "Konvektion durch Leckagen transportiert große Feuchtemengen in das Bauteil. Folgen: Durchfeuchtung und Schimmelgefahr." },
+        { "id": "b", "text": "Es entsteht lediglich etwas Zugluft, betroffen ist nur der Wohnkomfort.", "correct": false, "error_code": "F5", "explanation": "Die Feuchteschäden sind die eigentliche Gefahr." },
+        { "id": "c", "text": "Es gibt keine Folgen, da die Winddichtung außen die Feuchte abhält.", "correct": false, "error_code": "F3", "explanation": "Die Winddichtung ersetzt die innenliegende Luftdichtheit nicht." },
+        { "id": "d", "text": "Die Dämmung nimmt Feuchte auf, wird dicker und dämmt dadurch besser.", "correct": false, "error_code": "F12", "explanation": "Durchfeuchtete Dämmung verliert ihre Dämmwirkung." },
+        { "id": "e", "text": "Der Schallschutz verschlechtert sich, der Feuchteschutz bleibt erhalten.", "correct": false, "error_code": "F2", "explanation": "Betroffen ist vor allem der Feuchteschutz." }
       ],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist a: Durch die Leckage strömt warme, feuchte Raumluft (Konvektion) in das Bauteil, kühlt ab und kondensiert — Tauwasser durchfeuchtet die Dämmung, die Dämmwirkung sinkt und es droht Schimmel.",
+      "model_answer": "Durch die Leckage strömt warme, feuchte Raumluft (Konvektion) in das Bauteil, kühlt ab und kondensiert — Tauwasser durchfeuchtet die Dämmung, die Dämmwirkung sinkt und es droht Schimmel.",
       "criteria": [],
       "typical_errors": ["Leckage als reines Komfortproblem eingestuft (F5)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-017-A1",
@@ -1193,15 +1195,15 @@
       "matching_pairs": null,
       "model_answer": "Ursachenkette: Die luftdichte Ebene (Dampfbremse) wurde an Steckdosen, Kabeldurchführungen und Anschlussfugen durchstoßen bzw. nicht luftdicht angeschlossen. Durch diese Leckagen strömt warme, feuchte Raumluft (Konvektion) in die Konstruktion, kühlt an kalten Bauteilflächen ab, und der Wasserdampf kondensiert (Tauwasser). Die dauerhafte Feuchte durchfeuchtet Dämmung und Bekleidung — Feuchtigkeit ist die Voraussetzung für Schimmelwachstum, das sich an den kalten, feuchten Stellen zeigt. Maßnahmen: 1. Luftdichtheitsebene instand setzen — Stöße und Anschlüsse der Dampfbremse dauerhaft verkleben, Durchdringungen mit Manschetten/luftdichten Dosen abdichten; Erfolg per Blower-Door-Test prüfen. 2. Installationsebene zwischen Dampfbremse und Innenbeplankung vorsehen, damit Elektroinstallationen die luftdichte Ebene nicht mehr durchstoßen. Zusätzlich: geschädigte, durchfeuchtete Materialien austauschen und Konstruktion austrocknen lassen.",
       "criteria": [
-        { "id": "K1", "text": "Ursache: undichte/durchstoßene Luftdichtheitsebene an Steckdosen/Anschlüssen erkannt", "points": 2, "required": true, "keywords": ["luftdicht", "leckage", "durchsto"], "synonyms": ["dampfbremse undicht", "anschlüsse nicht verklebt"], "misconception_codes": ["F5"] },
-        { "id": "K2", "text": "Mechanismus: Konvektion feuchter Raumluft → Abkühlung → Tauwasser im Bauteil", "points": 2, "required": true, "keywords": ["konvektion", "tauwasser", "kondens"], "synonyms": ["feuchte luft strömt ein"], "misconception_codes": ["F3"] },
-        { "id": "K3", "text": "Wirkung: dauerhafte Feuchte ermöglicht Schimmelwachstum", "points": 1, "required": true, "keywords": ["feuchte", "schimmel"], "synonyms": ["durchfeuchtung"], "misconception_codes": [] },
-        { "id": "K4", "text": "Maßnahme 1: Anschlüsse/Stöße luftdicht verkleben, Durchdringungen abdichten (Blower-Door zur Kontrolle)", "points": 2, "required": true, "keywords": ["verkleb", "abdicht", "manschette"], "synonyms": ["blower-door", "luftdichte dosen"], "misconception_codes": [] },
-        { "id": "K5", "text": "Maßnahme 2: Installationsebene, damit die Dampfbremse nicht durchstoßen wird", "points": 1, "required": false, "keywords": ["installationsebene", "abstandshalter"], "synonyms": ["lattung vor der dampfbremse"], "misconception_codes": [] }
+        { "id": "K1", "text": "Ursache: undichte/durchstoßene Luftdichtheitsebene an Steckdosen/Anschlüssen erkannt", "points": 2, "required": true, "keywords": ["luftdicht", "leckage", "durchstoß"], "synonyms": ["undicht", "durchlöcher", "durchbohrt", "beschädigt", "perforiert", "nicht verklebt", "durchdringung"], "misconception_codes": ["F5"] },
+        { "id": "K2", "text": "Mechanismus: Konvektion feuchter Raumluft → Abkühlung → Tauwasser im Bauteil", "points": 2, "required": true, "keywords": ["konvektion", "tauwasser", "kondens"], "synonyms": ["feuchte luft", "feuchte raumluft", "warme luft"], "misconception_codes": ["F3"] },
+        { "id": "K3", "text": "Wirkung: dauerhafte Feuchte ermöglicht Schimmelwachstum", "points": 1, "required": true, "keywords": ["durchfeucht", "dauerhafte feuchte", "feuchtigkeit"], "synonyms": ["nährboden", "feuchte dämmung", "dauerhaft feucht", "ständig feucht", "nasse"], "misconception_codes": [] },
+        { "id": "K4", "text": "Maßnahme 1: Anschlüsse/Stöße luftdicht verkleben, Durchdringungen abdichten (Blower-Door zur Kontrolle)", "points": 2, "required": true, "keywords": ["verkleb", "abdicht", "manschette"], "synonyms": ["abkleb", "blower-door", "luftdichte dose", "luftdichten dose", "hohlwanddose"], "misconception_codes": [] },
+        { "id": "K5", "text": "Zweite Maßnahme: Installationsebene, damit die Dampfbremse nicht durchstoßen wird, oder durchfeuchtetes Material austauschen/trocknen", "points": 1, "required": false, "keywords": ["installationsebene", "lattung", "austausch"], "synonyms": ["installationsraum", "vorsatzebene", "erneuer", "austrocknen", "trocknen lassen"], "misconception_codes": [] }
       ],
       "typical_errors": ["Nur 'falsch gelüftet' als Ursache genannt (F5)", "Maßnahme ohne Ursachenbezug (F4)", "Anti-Schimmel-Farbe als Lösung (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-017-A2",
@@ -1219,20 +1221,20 @@
       "prompt": "Welche Grundvoraussetzung muss für Schimmelbildung an einem Bauteil erfüllt sein?",
       "context": null,
       "choices": [
-        { "id": "a", "text": "Dauerhafte Feuchtigkeit an der Bauteiloberfläche bzw. im Bauteil", "correct": true, "explanation": "Ohne Feuchte kein Schimmelwachstum — deshalb zielen alle Maßnahmen auf den Feuchteschutz." },
-        { "id": "b", "text": "Hohe Raumtemperatur über 25 °C", "correct": false, "error_code": "F3", "explanation": "Wärme allein verursacht keinen Schimmel." },
-        { "id": "c", "text": "Direkte Sonneneinstrahlung", "correct": false, "error_code": "F12", "explanation": "Sonneneinstrahlung trocknet eher aus." },
-        { "id": "d", "text": "Verwendung von Gipsplatten", "correct": false, "error_code": "F6", "explanation": "Der Baustoff allein ist nicht die Ursache." },
+        { "id": "a", "text": "Dauerhaft hohe Feuchte an der Oberfläche oder im Bauteil", "correct": true, "explanation": "Ohne Feuchte kein Schimmelwachstum. Auf Dauer genügen schon etwa 80 % relative Luftfeuchte an der Oberfläche, sichtbares Tauwasser ist nicht nötig." },
+        { "id": "b", "text": "Dauerhaft hohe Raumtemperatur von über 25 °C", "correct": false, "error_code": "F3", "explanation": "Wärme allein verursacht keinen Schimmel." },
+        { "id": "c", "text": "Direkte Sonneneinstrahlung auf die Bauteiloberfläche", "correct": false, "error_code": "F12", "explanation": "Sonneneinstrahlung trocknet eher aus." },
+        { "id": "d", "text": "Verwendung von Gipsplatten mit Kartonummantelung", "correct": false, "error_code": "F6", "explanation": "Der Baustoff allein ist nicht die Ursache." },
         { "id": "e", "text": "Zu trockene Raumluft im Winter", "correct": false, "error_code": "F3", "explanation": "Trockenheit verhindert Schimmel." }
       ],
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist a: Schimmel braucht dauerhafte Feuchtigkeit (z. B. durch Tauwasser oder Kondensation an kalten Flächen). Deshalb sind Luftdichtheit und Feuchteschutz die entscheidenden Vorbeugemaßnahmen.",
+      "model_answer": "Schimmel braucht dauerhaft hohe Feuchte, z. B. durch Tauwasser an kalten Flächen. Auf Dauer genügen schon etwa 80 % relative Luftfeuchte an der Bauteiloberfläche. Deshalb sind Luftdichtheit und Feuchteschutz die entscheidenden Vorbeugemaßnahmen.",
       "criteria": [],
       "typical_errors": ["Temperatur statt Feuchte als Hauptursache genannt (F3)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-018-A1",
@@ -1259,11 +1261,11 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist d: Mineralwollplatten werden mit einem scharfen Messer (Dämmstoffmesser) zugeschnitten — sauberer Schnitt bei geringer Staubentwicklung.",
+      "model_answer": "Mineralwollplatten werden mit einem scharfen Messer (Dämmstoffmesser) zugeschnitten — sauberer Schnitt bei geringer Staubentwicklung.",
       "criteria": [],
       "typical_errors": ["Sägen gewählt (Staubentwicklung) (F4)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-018-A2",
@@ -1290,11 +1292,11 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist b: Bei Augenreizungen durch Mineralwollfasern nicht reiben, sondern mit viel Wasser ausspülen.",
+      "model_answer": "Bei Augenreizungen durch Mineralwollfasern nicht reiben, sondern mit viel Wasser ausspülen.",
       "criteria": [],
       "typical_errors": ["Mineralwolle für brennbar gehalten (F1)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     },
     {
       "id": "Q-BPH-018-A3",
@@ -1321,11 +1323,11 @@
       "number_answer": null,
       "ordering_solution": null,
       "matching_pairs": null,
-      "model_answer": "Richtig ist c: Mineralwolle-Abfälle werden staubdicht verpackt und in geschlossenen Behältern abtransportiert, damit keine Fasern freigesetzt werden.",
+      "model_answer": "Mineralwolle-Abfälle werden staubdicht verpackt und in geschlossenen Behältern abtransportiert, damit keine Fasern freigesetzt werden.",
       "criteria": [],
       "typical_errors": ["Offene Entsorgung im Bauschutt (F16)"],
       "status": "freigegeben",
-      "version": 1
+      "version": 2
     }
   ]
 }

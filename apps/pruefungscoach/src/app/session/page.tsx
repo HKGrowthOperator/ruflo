@@ -3,6 +3,7 @@
 /** Adaptive Lernsession (§18): nächste Aufgabe vom Server, Hilfen erlaubt. */
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { api, type ApiError } from '@/lib/client-api';
 import { TaskCard, type AnswerPayloadDto, type FeedbackDto, type PublicQuestionDto } from '@/components/TaskCard';
 
 interface NextItem {
@@ -28,15 +29,20 @@ export default function SessionPage() {
 
   const loadNext = useCallback(() => {
     setItem(null);
-    fetch('/api/session/next')
-      .then(async (res) => {
-        if (res.status === 402) throw new Error('ZUGANG');
-        if (!res.ok) throw new Error((await res.json() as { error?: string }).error ?? 'Fehler');
-        return res.json() as Promise<NextItem>;
-      })
+    setError(null);
+    api<NextItem>('/api/session/next')
       .then(setItem)
-      .catch((e: Error) => setError(e.message));
+      .catch((e: ApiError) => setError(e.status === 402 ? 'ZUGANG' : e.message));
   }, []);
+
+  async function continueLearning() {
+    try {
+      await api('/api/session/extend', { method: 'POST' });
+      loadNext();
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
 
   useEffect(loadNext, [loadNext]);
 
@@ -55,6 +61,9 @@ export default function SessionPage() {
     return (
       <div className="card space-y-2 text-sm">
         <p className="text-red-700">{error}</p>
+        {!error.includes('Onboarding') && (
+          <button className="btn-secondary" onClick={loadNext}>Noch einmal versuchen</button>
+        )}
         {error.includes('Onboarding') && (
           <Link className="btn-primary inline-flex" href="/onboarding">Onboarding starten</Link>
         )}
@@ -66,23 +75,25 @@ export default function SessionPage() {
   if (item.done || !item.question) {
     return (
       <div className="card space-y-3 text-center">
-        <h1 className="text-xl font-bold">Tagesziel erreicht</h1>
+        <h1 className="text-xl font-bold">{item.progress.total === 0 ? 'Heute ist frei' : 'Tagesziel erreicht'}</h1>
         <p className="text-sm text-ink-600">
-          {item.progress.done} Aufgaben bearbeitet. Morgen stehen deine Wiederholungen bereit.
+          {item.progress.total === 0
+            ? 'Für heute hast du keine Lernzeit eingeplant. Du kannst trotzdem eine kleine Runde machen.'
+            : `${item.progress.done} Aufgaben bearbeitet. Deine Wiederholungen kommen automatisch, sobald sie fällig sind.`}
         </p>
-        <div className="flex justify-center gap-2">
+        <div className="flex flex-wrap justify-center gap-2">
+          <button className="btn-primary" onClick={continueLearning}>{item.progress.total === 0 ? 'Kleine Runde lernen' : 'Weiterlernen'}</button>
           <Link href="/dashboard" className="btn-secondary">Zum Lernstand</Link>
-          <Link href="/simulation" className="btn-primary">Mini-Simulation starten</Link>
+          <Link href="/simulation" className="btn-secondary">Mini-Simulation starten</Link>
         </div>
       </div>
     );
   }
 
   async function submit(answer: AnswerPayloadDto, meta: { helpLevel: number; confidence: string | null; timeTakenSeconds: number }): Promise<FeedbackDto | null> {
-    const res = await fetch('/api/attempt', {
+    return api<FeedbackDto>('/api/attempt', {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
+      body: {
         questionId: item!.question!.id,
         context: item!.kind === 'review' ? 'review' : 'session',
         answer,
@@ -90,10 +101,8 @@ export default function SessionPage() {
         confidence: meta.confidence,
         timeTakenSeconds: meta.timeTakenSeconds,
         planItemId: item!.planItemId,
-      }),
+      },
     });
-    if (!res.ok) return null;
-    return res.json() as Promise<FeedbackDto>;
   }
 
   return (

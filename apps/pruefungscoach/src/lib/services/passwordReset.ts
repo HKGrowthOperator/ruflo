@@ -68,7 +68,8 @@ export function consumeReset(token: string, newPassword: string): ConsumeResult 
 
   const tx = db.transaction(() => {
     db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hashPassword(newPassword), row.user_id);
-    db.prepare("UPDATE password_resets SET used_at = datetime('now') WHERE token_hash = ?").run(th);
+    // Auch alle weiteren offenen Links entwerten
+    db.prepare("UPDATE password_resets SET used_at = datetime('now') WHERE user_id = ? AND used_at IS NULL").run(row.user_id);
     // Alle bestehenden Sitzungen des Nutzers beenden (Sicherheit)
     db.prepare('DELETE FROM auth_sessions WHERE user_id = ?').run(row.user_id);
   });

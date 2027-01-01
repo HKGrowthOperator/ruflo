@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { api } from '@/lib/client-api';
 
 export function CheckoutButton({ label }: { label: string }) {
   const [busy, setBusy] = useState(false);
@@ -13,13 +14,12 @@ export function CheckoutButton({ label }: { label: string }) {
         onClick={async () => {
           setBusy(true);
           setError(null);
-          const res = await fetch('/api/checkout', { method: 'POST' });
-          if (res.ok) {
-            const { url } = (await res.json()) as { url: string };
+          try {
+            const { url } = await api<{ url: string }>('/api/checkout', { method: 'POST' });
             window.location.href = url;
-          } else {
+          } catch (e) {
             setBusy(false);
-            setError((await res.json() as { error?: string }).error ?? 'Fehler beim Start der Zahlung');
+            setError((e as Error).message);
           }
         }}
       >

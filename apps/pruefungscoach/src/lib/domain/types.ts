@@ -283,6 +283,7 @@ export interface AttemptResult {
   errorCodes: ErrorCode[];
   helpLevel: HelpLevel;
   confidence: Confidence | null;
-  timeTakenSeconds: number;
+  /** null = Einzelzeit nicht gemessen (Simulation) */
+  timeTakenSeconds: number | null;
   overTime: boolean;
 }

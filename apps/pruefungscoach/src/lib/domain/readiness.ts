@@ -3,24 +3,30 @@
  */
 import { MAIN_AREA_WEIGHTS, type MainArea, type ReadinessStatus } from './types';
 
+/** Bestehensgrenze der IHK-Prüfung in Prozent. */
+export const PASS_PERCENT = 50;
+
 export interface AreaState {
   area: MainArea;
-  avgMastery: number; // 0–1 über Kompetenzen des Bereichs
+  /** erwarteter Punkteanteil 0–1 aus tatsächlich erzielten Punkten (performanceEstimate) */
+  performance: number;
   coverage: number; // Anteil getesteter Kompetenzen 0–1
   avgStability: number;
 }
 
 export interface ReadinessInput {
   areas: AreaState[];
-  /** Kernkompetenzen (criticality=1) mit Mastery < 0.4 */
+  /** geprüfte Kernkompetenzen (criticality=1) mit Leistung < 40 % */
   weakCoreCompetencies: number;
+  /** noch nie geprüfte Kernkompetenzen — kein Risiko-Beleg, aber auch keine Prüfungsreife */
+  untestedCoreCompetencies: number;
   diagnosed: boolean;
   passedSimulations: number;
   lastSimulationWithoutHelp: boolean;
-  planlesenMastery: number;
-  rechnenMastery: number;
-  konstruktionenMastery: number;
-  bauphysikMastery: number;
+  planlesen: number;
+  rechnen: number;
+  konstruktionen: number;
+  bauphysik: number;
 }
 
 export interface ReadinessResult {
@@ -33,6 +39,21 @@ export interface ReadinessResult {
   prognosisConfidence: number;
 }
 
+/**
+ * Erwarteter Punkteanteil aus den bisherigen Ergebnissen. Wenige Belege werden
+ * zur Vorannahme (Selbsteinschätzung) gezogen, damit eine einzelne Aufgabe
+ * weder 0 % noch 100 % ergibt.
+ */
+export function performanceEstimate(qualities: number[], prior: number, priorWeight = 2): number {
+  const sum = qualities.reduce((s, q) => s + q, 0);
+  return (sum + prior * priorWeight) / (qualities.length + priorWeight);
+}
+
+/** Selbsteinschätzung 1–5 → vorsichtige Vorannahme 25–45 %. */
+export function priorFromSelfAssessment(selfAssessment: number): number {
+  return 0.2 + 0.05 * Math.min(5, Math.max(1, selfAssessment));
+}
+
 export function computeReadiness(input: ReadinessInput): ReadinessResult {
   let weighted = 0;
   let coverageWeighted = 0;
@@ -41,17 +62,17 @@ export function computeReadiness(input: ReadinessInput): ReadinessResult {
   for (const a of input.areas) {
     const w = MAIN_AREA_WEIGHTS[a.area];
     totalWeight += w;
-    weighted += w * a.avgMastery;
+    weighted += w * a.performance;
     coverageWeighted += w * a.coverage;
     stabilityWeighted += w * a.avgStability;
   }
-  const mastery = totalWeight > 0 ? weighted / totalWeight : 0;
+  const performance = totalWeight > 0 ? weighted / totalWeight : 0;
   const coverage = totalWeight > 0 ? coverageWeighted / totalWeight : 0;
   const stability = totalWeight > 0 ? stabilityWeighted / totalWeight : 0;
 
-  // Punkteprognose: Mastery in Prozentpunkte, ungetestete Bereiche drücken
+  // Punkteprognose aus erzielten Punkten, ungetestete Bereiche drücken
   // die Untergrenze (Unsicherheit), Stabilität verengt das Band.
-  const expected = Math.round(mastery * 100);
+  const expected = Math.round(performance * 100);
   const uncertainty = Math.round(25 * (1 - coverage) + 12 * (1 - stability));
   const low = Math.max(0, expected - uncertainty);
   const high = Math.min(100, expected + Math.round(uncertainty * 0.6));
@@ -64,10 +85,11 @@ export function computeReadiness(input: ReadinessInput): ReadinessResult {
   else if (
     expected >= 60 &&
     input.weakCoreCompetencies === 0 &&
-    input.planlesenMastery >= 0.55 &&
-    input.rechnenMastery >= 0.65 &&
-    input.konstruktionenMastery >= 0.55 &&
-    input.bauphysikMastery >= 0.55 &&
+    input.untestedCoreCompetencies === 0 &&
+    input.planlesen >= 0.55 &&
+    input.rechnen >= 0.65 &&
+    input.konstruktionen >= 0.55 &&
+    input.bauphysik >= 0.55 &&
     coverage >= 0.8 &&
     input.passedSimulations >= 2 &&
     input.lastSimulationWithoutHelp

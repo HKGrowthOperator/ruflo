@@ -69,7 +69,7 @@ export default async function SimulationListPage() {
                   </span>
                   {s.submitted_at ? (
                     <Link href={`/simulation/${s.id}/auswertung`} className="font-semibold text-brand-700 hover:underline">
-                      {score?.percent ?? '–'} % → Auswertung
+                      {score?.percent ?? '–'} % · Auswertung
                     </Link>
                   ) : (
                     <Link href={`/simulation/${s.id}`} className="font-semibold text-amber-700 hover:underline">

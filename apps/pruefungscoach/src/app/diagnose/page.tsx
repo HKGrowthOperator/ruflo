@@ -1,37 +1,50 @@
 'use client';
 
-/** Eingangsdiagnose (§17): Schnelltest ohne Hilfen, mit Confidence-Abfrage. */
-import { useEffect, useState } from 'react';
+/** Eingangsdiagnose (§17): Schnelltest ohne Hilfen, setzt nach Abbruch an derselben Stelle fort. */
+import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { api, ApiError } from '@/lib/client-api';
 import { TaskCard, type AnswerPayloadDto, type FeedbackDto, type PublicQuestionDto } from '@/components/TaskCard';
+
+interface DiagnosisDto {
+  total: number;
+  done: number;
+  completed: boolean;
+  questions: PublicQuestionDto[];
+}
 
 export default function DiagnosePage() {
   const router = useRouter();
-  const [questions, setQuestions] = useState<PublicQuestionDto[] | null>(null);
+  const [state, setState] = useState<DiagnosisDto | null>(null);
   const [index, setIndex] = useState(0);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetch('/api/diagnose')
-      .then(async (res) => {
-        if (!res.ok) throw new Error((await res.json() as { error?: string }).error ?? 'Fehler');
-        return res.json() as Promise<{ questions: PublicQuestionDto[] }>;
+  const load = useCallback(() => {
+    setError(null);
+    api<DiagnosisDto>('/api/diagnose')
+      .then((data) => {
+        setState(data);
+        setIndex(0);
       })
-      .then((data) => setQuestions(data.questions))
       .catch((e: Error) => setError(e.message));
   }, []);
 
-  if (error) return <p className="card text-sm text-red-700">{error}</p>;
-  if (!questions) return <p className="text-sm text-ink-500">Diagnose wird zusammengestellt…</p>;
-  if (questions.length === 0) {
+  useEffect(load, [load]);
+
+  if (error) {
     return (
-      <div className="card text-sm">
-        Noch keine freigegebenen Fragen vorhanden. Bitte zuerst Inhalte seeden (npm run seed).
+      <div className="card space-y-2 text-sm">
+        <p className="text-red-700">{error}</p>
+        <button className="btn-secondary" onClick={load}>Noch einmal versuchen</button>
       </div>
     );
   }
+  if (!state) return <p className="text-sm text-ink-500">Diagnose wird zusammengestellt…</p>;
+  if (state.total === 0 && !state.completed) {
+    return <div className="card text-sm">Im Moment sind keine Aufgaben verfügbar. Bitte versuche es später noch einmal.</div>;
+  }
 
-  const question = questions[index];
+  const question = state.questions[index];
   if (!question) {
     return (
       <div className="card space-y-3 text-center">
@@ -44,24 +57,26 @@ export default function DiagnosePage() {
     );
   }
 
-  const isLast = index === questions.length - 1;
+  const position = state.done + index;
 
   async function submit(answer: AnswerPayloadDto, meta: { helpLevel: number; confidence: string | null; timeTakenSeconds: number }): Promise<FeedbackDto | null> {
-    const res = await fetch('/api/attempt', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        questionId: question!.id,
-        context: 'diagnose',
-        answer,
-        helpLevel: 0,
-        confidence: meta.confidence,
-        timeTakenSeconds: meta.timeTakenSeconds,
-        diagnosisComplete: isLast,
-      }),
-    });
-    if (!res.ok) return null;
-    return res.json() as Promise<FeedbackDto>;
+    try {
+      return await api<FeedbackDto>('/api/attempt', {
+        method: 'POST',
+        body: {
+          questionId: question!.id,
+          context: 'diagnose',
+          answer,
+          helpLevel: 0,
+          confidence: meta.confidence,
+          timeTakenSeconds: meta.timeTakenSeconds,
+        },
+      });
+    } catch (e) {
+      // In einem anderen Fenster schon beantwortet: Stand neu laden
+      if (e instanceof ApiError && e.status === 409) load();
+      throw e;
+    }
   }
 
   return (
@@ -69,11 +84,12 @@ export default function DiagnosePage() {
       <div>
         <div className="mb-1 flex items-center justify-between text-sm text-ink-600">
           <span className="font-semibold">Eingangsdiagnose</span>
-          <span>{index + 1} / {questions.length}</span>
+          <span>{position + 1} / {state.total}</span>
         </div>
         <div className="h-1.5 overflow-hidden rounded-full bg-ink-200">
-          <div className="h-full bg-brand-500 transition-all" style={{ width: `${(index / questions.length) * 100}%` }} />
+          <div className="h-full bg-brand-500 transition-all" style={{ width: `${(position / state.total) * 100}%` }} />
         </div>
+        <p className="mt-2 text-xs text-ink-500">Du kannst jederzeit unterbrechen und später hier weitermachen.</p>
       </div>
       <TaskCard
         question={question}
